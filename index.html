@@ -17,7 +17,7 @@
     :root {
       --card-bg: #FFFFFF;
       --text-main: #1D221E;
-      --text-muted: #525B54;
+      --text-muted: #4E5650;
       --accent-sage: #35533D;
       --accent-gold: #B48A28;
       --border-crisp: #CCD8D0;
@@ -42,8 +42,9 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      line-height: 1.2;
+      line-height: 1.25;
       transition: background-color 0.4s ease;
+      touch-action: pan-y; /* Allows vertical scrolling while listening for horizontal swipes */
     }
 
     .app-viewport {
@@ -54,14 +55,14 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 75px;
+      padding-bottom: 80px;
     }
 
     /* =========================================================
-       1. HEADER
+       1. HEADER (Larger, Authoritative Typography)
        ========================================================= */
     header {
-      padding: 24px 18px 18px;
+      padding: 26px 18px 20px;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -87,31 +88,31 @@
 
     .brand-title {
       font-family: var(--font-display);
-      font-size: 1.22rem;
+      font-size: 1.45rem; /* Scaled up */
       letter-spacing: 0.16em;
       color: var(--accent-sage);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       text-align: center;
     }
 
     .brand-subtitle {
-      font-size: 0.68rem;
+      font-size: 0.78rem; /* Scaled up */
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       color: var(--accent-gold);
       font-weight: 700;
       line-height: 1.2;
-      margin-top: 4px;
+      margin-top: 5px;
       text-align: center;
     }
 
     .header-date {
-      font-size: 0.78rem;
+      font-size: 0.88rem; /* Scaled up */
       font-weight: 600;
       color: var(--text-muted);
       letter-spacing: 0.02em;
-      margin-top: 5px;
+      margin-top: 6px;
       text-align: center;
       line-height: 1.2;
     }
@@ -119,12 +120,12 @@
     .streak-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      background: rgba(255, 255, 255, 0.85);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border-crisp);
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 16px;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent-sage);
       white-space: nowrap;
@@ -137,15 +138,15 @@
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       background: var(--card-bg);
       border: 1px solid var(--border-crisp);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       color: var(--accent-sage);
       cursor: pointer;
       box-shadow: var(--shadow-soft);
@@ -164,13 +165,13 @@
     }
 
     /* =========================================================
-       MAIN BODY
+       MAIN BODY CONTENT
        ========================================================= */
     main {
-      padding: 20px 18px 12px;
+      padding: 22px 18px 12px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 30px;
     }
 
     /* 2. INSTRUCTION CARD */
@@ -179,14 +180,14 @@
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-crisp);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .instruction-header {
-      font-size: 0.72rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent-sage);
@@ -195,34 +196,42 @@
     }
 
     .instruction-subtext {
-      font-size: 0.84rem;
+      font-size: 0.92rem; /* Scaled up */
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.3;
+      line-height: 1.35;
+    }
+
+    /* Scaled down John 10:10 citation */
+    .instruction-citation {
+      font-size: 0.78rem;
+      color: var(--accent-sage);
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .routine-steps {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       margin-top: 4px;
     }
 
     .step-item {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      font-size: 0.85rem;
-      line-height: 1.25;
+      gap: 10px;
+      font-size: 0.94rem; /* Scaled up */
+      line-height: 1.3;
     }
 
     .step-num {
       background: var(--accent-sage);
       color: #FFF;
       font-weight: 700;
-      font-size: 0.72rem;
-      width: 18px;
-      height: 18px;
+      font-size: 0.78rem;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -241,13 +250,13 @@
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 22px 18px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: var(--shadow-soft);
     }
 
     .verse-label {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent-sage);
@@ -258,32 +267,32 @@
 
     .verse-text {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.35rem; /* Scaled up */
       font-style: italic;
       color: var(--text-main);
       margin-bottom: 12px;
-      line-height: 1.28;
+      line-height: 1.32;
     }
 
     .verse-ref {
-      font-size: 0.88rem;
+      font-size: 0.96rem; /* Scaled up */
       font-weight: 700;
       color: var(--accent-gold);
       line-height: 1.2;
     }
 
-    /* 4. PEPTALK */
+    /* 4. PEPTALK (ENCOURAGEMENT) */
     .encouragement-card {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      font-size: 1.02rem;
+      gap: 18px;
+      font-size: 1.12rem; /* Scaled up */
       color: var(--text-main);
     }
 
     .encouragement-card p {
       font-weight: 400;
-      line-height: 1.22;
+      line-height: 1.28;
       text-align: left;
     }
 
@@ -295,7 +304,7 @@
     .scripture-citation {
       color: var(--accent-sage);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.98rem;
     }
 
     /* 5. QUOTE */
@@ -305,7 +314,7 @@
 
     .quote-box {
       border-left: 5px solid var(--accent-gold);
-      padding: 16px 18px 14px;
+      padding: 18px 20px 16px;
       background: rgba(180, 138, 40, 0.08);
       border-radius: 0 10px 10px 0;
       margin-top: 4px;
@@ -315,14 +324,14 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.22rem; /* Scaled up */
       color: var(--text-main);
-      line-height: 1.32;
+      line-height: 1.34;
     }
 
     .quote-author {
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.92rem; /* Scaled up */
       font-weight: 700;
       color: var(--accent-gold);
       text-align: right;
@@ -342,12 +351,12 @@
       text-align: center;
       background: rgba(255, 255, 255, 0.9);
       border: 1.5px dashed var(--accent-gold);
-      padding: 14px 16px;
+      padding: 16px 18px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       color: var(--text-main);
-      line-height: 1.3;
+      line-height: 1.35;
       box-shadow: var(--shadow-soft);
     }
 
@@ -360,27 +369,27 @@
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       box-shadow: var(--shadow-soft);
       margin-bottom: 4px;
     }
 
     .meditation-heading {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .meditation-timer-display {
-      font-size: 1.75rem;
+      font-size: 2rem; /* Scaled up */
       font-family: var(--font-display);
       color: var(--accent-sage);
       font-weight: 700;
@@ -391,7 +400,7 @@
       display: flex;
       gap: 8px;
       width: 100%;
-      max-width: 300px;
+      max-width: 320px;
     }
 
     .meditation-btn {
@@ -399,9 +408,9 @@
       background: var(--accent-sage);
       color: #FFF;
       border: none;
-      padding: 9px 12px;
+      padding: 11px 14px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.92rem; /* Scaled up */
       font-weight: 600;
       cursor: pointer;
     }
@@ -412,9 +421,9 @@
       background: #DEE9E2;
       color: var(--text-muted);
       border: 1px solid var(--border-crisp);
-      padding: 9px 12px;
+      padding: 11px 14px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       display: none;
@@ -428,8 +437,8 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      height: 64px;
-      background: rgba(255, 255, 255, 0.94);
+      height: 68px;
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       border-top: 1.5px solid var(--border-crisp);
       display: flex;
@@ -442,18 +451,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-family: var(--font-sans);
       font-weight: 600;
       cursor: pointer;
     }
 
     .nav-item.active { color: var(--accent-sage); }
-    .nav-icon { font-size: 1.25rem; }
+    .nav-icon { font-size: 1.35rem; }
   </style>
 </head>
 <body>
@@ -462,7 +471,7 @@
   <button class="nav-arrow nav-arrow-left" id="prevDayBtn" onclick="navigateDay(-1)" aria-label="Previous Day">‹</button>
   <button class="nav-arrow nav-arrow-right" id="nextDayBtn" onclick="navigateDay(1)" aria-label="Next Day">›</button>
 
-  <div class="app-viewport">
+  <div class="app-viewport" id="swipeArea">
     
     <!-- 1. HEADER -->
     <header>
@@ -712,7 +721,11 @@
           <!-- 2. INSTRUCTION: Exactly 3 Minutes (1:30 + 0:30 + 1:00) -->
           <section class="instruction-card">
             <div class="instruction-header">The 3-Minute Daily Routine</div>
-            <div class="instruction-subtext">Jesus came so that you can have life and have it more abundantly (<span class='scripture-citation'>John 10:10</span>). Build the daily habit of renewing your mind:</div>
+            <div class="instruction-subtext">
+              Jesus came so that you can have life and have it more abundantly 
+              <span class="instruction-citation">(John 10:10)</span>. 
+              Build the daily habit of renewing your mind:
+            </div>
             <div class="routine-steps">
               <div class="step-item">
                 <div class="step-num">1</div>
@@ -786,6 +799,37 @@
       currentDayIndex = 7;
       renderCurrentDay();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       TOUCH SWIPE LOGIC FOR MOBILE (SWIPE LEFT / RIGHT)
+       ========================================================= */
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const swipeZone = document.getElementById('swipeArea');
+
+    swipeZone.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    swipeZone.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const swipeThreshold = 55; // Minimum travel distance in pixels
+      const diff = touchEndX - touchStartX;
+
+      if (Math.abs(diff) > swipeThreshold) {
+        if (diff < 0) {
+          // Swiped Left -> Advance to next day
+          navigateDay(1);
+        } else {
+          // Swiped Right -> Go back to previous day
+          navigateDay(-1);
+        }
+      }
     }
 
     /* =========================================================
