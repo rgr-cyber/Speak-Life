@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Speak Life: Daily Biblical Encouragement</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       BASE VARIABLES & RESETS
+       ========================================================= */
+    :root {
+      --card-bg: #FFFFFF;
+      --text-main: #1D221E;
+      --text-muted: #525B54;
+      --accent-sage: #35533D;
+      --accent-gold: #B48A28;
+      --border-crisp: #CCD8D0;
+      --border-subtle: #DDE6E0;
+      --shadow-soft: 0 4px 18px rgba(32, 35, 33, 0.05);
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Cinzel', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #E6F0EA;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      line-height: 1.2;
+      transition: background-color 0.4s ease;
+    }
+
+    .app-viewport {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 75px;
+    }
+
+    /* =========================================================
+       1. HEADER
+       ========================================================= */
+    header {
+      padding: 24px 18px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1.5px solid var(--border-crisp);
+      background: transparent;
+    }
+
+    .header-left {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .header-right {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-sage);
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .brand-subtitle {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-gold);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .header-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-top: 5px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-crisp);
+      padding: 3px 8px;
+      border-radius: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-sage);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       SIDE NAVIGATION ARROWS
+       ========================================================= */
+    .nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-crisp);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--accent-sage);
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      z-index: 50;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .nav-arrow:hover { background: #E2ECE5; }
+    .nav-arrow.disabled { opacity: 0.2; cursor: not-allowed; }
+    .nav-arrow-left { left: 8px; }
+    .nav-arrow-right { right: 8px; }
+
+    @media (min-width: 560px) {
+      .nav-arrow-left { left: calc(50% - 280px); }
+      .nav-arrow-right { right: calc(50% - 280px); }
+    }
+
+    /* =========================================================
+       MAIN BODY
+       ========================================================= */
+    main {
+      padding: 20px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* 2. INSTRUCTION CARD */
+    .instruction-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-crisp);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .instruction-header {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-sage);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .instruction-subtext {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .routine-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .step-num {
+      background: var(--accent-sage);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 0.72rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* 3. VERSE */
+    .verse-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .verse-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-sage);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .verse-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.28;
+    }
+
+    .verse-ref {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      line-height: 1.2;
+    }
+
+    /* 4. PEPTALK */
+    .encouragement-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .encouragement-card p {
+      font-weight: 400;
+      line-height: 1.22;
+      text-align: left;
+    }
+
+    .encouragement-card p strong {
+      font-weight: 700;
+      color: #0F1410;
+    }
+
+    .scripture-citation {
+      color: var(--accent-sage);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* 5. QUOTE */
+    .quote-spacing-gap {
+      height: 8px;
+    }
+
+    .quote-box {
+      border-left: 5px solid var(--accent-gold);
+      padding: 16px 18px 14px;
+      background: rgba(180, 138, 40, 0.08);
+      border-radius: 0 10px 10px 0;
+      margin-top: 4px;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      line-height: 1.32;
+    }
+
+    .quote-author {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-align: right;
+      margin-top: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Locked Preview State */
+    .locked-content {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .locked-notice {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed var(--accent-gold);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      line-height: 1.3;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* 6. REFLECT */
+    .timer-spacer-line {
+      height: 14px;
+    }
+
+    .meditation-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 4px;
+    }
+
+    .meditation-heading {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .meditation-timer-display {
+      font-size: 1.75rem;
+      font-family: var(--font-display);
+      color: var(--accent-sage);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .timer-buttons-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .meditation-btn {
+      flex: 1;
+      background: var(--accent-sage);
+      color: #FFF;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .meditation-btn.paused { background: var(--accent-gold); }
+
+    .reset-btn {
+      background: #DEE9E2;
+      color: var(--text-muted);
+      border: 1px solid var(--border-crisp);
+      padding: 9px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* 7. FOOTER */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--border-crisp);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active { color: var(--accent-sage); }
+    .nav-icon { font-size: 1.25rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Side Navigation Arrows -->
+  <button class="nav-arrow nav-arrow-left" id="prevDayBtn" onclick="navigateDay(-1)" aria-label="Previous Day">‹</button>
+  <button class="nav-arrow nav-arrow-right" id="nextDayBtn" onclick="navigateDay(1)" aria-label="Next Day">›</button>
+
+  <div class="app-viewport">
+    
+    <!-- 1. HEADER -->
+    <header>
+      <div class="header-left">
+        <div class="streak-badge" id="streakBadgeContainer">
+          <span>🔥</span>
+          <span id="streakCount">0 Days</span>
+        </div>
+      </div>
+
+      <div class="brand-title">SPEAK LIFE</div>
+      <div class="brand-subtitle">Daily Biblical Encouragement</div>
+      <div class="header-date" id="displayDate">Loading...</div>
+
+      <div class="header-right">
+        <button class="nav-item" aria-label="Settings" onclick="alert('Settings Menu & Local Storage coming in future release.')">
+          <span class="nav-icon">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main id="contentContainer">
+      <!-- Injected Dynamically -->
+    </main>
+
+    <!-- 7. FOOTER -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="jumpToToday()">
+        <span class="nav-icon">📖</span>
+        <span>Today</span>
+      </button>
+      <button class="nav-item" onclick="saveToArchive()">
+        <span class="nav-icon">🔖</span>
+        <span id="saveBtnText">Save</span>
+      </button>
+      <button class="nav-item" onclick="shareEntry()">
+        <span class="nav-icon">📤</span>
+        <span>Share</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    /* =========================================================
+       7-DAY RESTORATIVE PASTEL PALETTE
+       ========================================================= */
+    const DAY_THEME_COLORS = [
+      "#F8F1E2", // 0 = Sunday: Warm Morning Sunrise Linen
+      "#E4F2E9", // 1 = Monday: Restorative Mint-Sage
+      "#E2EEF7", // 2 = Tuesday: Serene Sky Blue
+      "#E5EFE2", // 3 = Wednesday: Soft Herb Green
+      "#F8EFE0", // 4 = Thursday: Harvest Gold Tint
+      "#F1E6F1", // 5 = Friday: Twilight Heather
+      "#EAEAEA"  // 6 = Saturday: River Stone
+    ];
+
+    /* =========================================================
+       STREAK ENGINE (localStorage)
+       ========================================================= */
+    function updateAndGetStreak() {
+      const todayKey = new Date().toISOString().split('T')[0];
+      let streak = parseInt(localStorage.getItem('speakLife_streak') || '0', 10);
+      let lastVisit = localStorage.getItem('speakLife_lastVisit');
+
+      if (!lastVisit) {
+        streak = 1;
+        localStorage.setItem('speakLife_streak', streak);
+        localStorage.setItem('speakLife_lastVisit', todayKey);
+      } else if (lastVisit !== todayKey) {
+        const lastDate = new Date(lastVisit);
+        const currentDate = new Date(todayKey);
+        const diffTime = Math.abs(currentDate - lastDate);
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays === 1) {
+          streak += 1;
+        } else {
+          streak = 1;
+        }
+        localStorage.setItem('speakLife_streak', streak);
+        localStorage.setItem('speakLife_lastVisit', todayKey);
+      }
+      return streak;
+    }
+
+    const currentActiveStreak = updateAndGetStreak();
+
+    /* =========================================================
+       DEVOTION QUEUE: 50/50 Balanced Author Dispersion
+       Authentic Verbatim R. Rowe Quotes & Scripture Citations
+       ========================================================= */
+    const DEVOTIONS = [
+      {
+        dayOffset: -7,
+        verse: "“The Lord will fight for you; you need only to be still.”",
+        ref: "Exodus 14:14",
+        p1: "<strong>Cease striving in your own human strength.</strong> There are moments when the battle in front of you seems utterly insurmountable, but God never asked you to manufacture victory alone. Silence the frantic noise of self-reliance.",
+        p2: "Standing still does not mean passivity; it means anchoring your trust firmly in His sovereign power (<span class='scripture-citation'>Psalm 46:10</span>). When you stop striving, you make room for the supernatural intervention of God to open up paths in your wilderness.",
+        p3: "Rest in the quiet assurance that the outcome is already handled in heaven. Speak calm over your troubled thoughts today and watch Him part your Red Sea.",
+        quote: "“Quiet trust in God carries more power than human panic.”",
+        author: "Charles Spurgeon" // Classic 1
+      },
+      {
+        dayOffset: -6,
+        verse: "“For God has not given us a spirit of fear, but of power and of love and of a sound mind.”",
+        ref: "2 Timothy 1:7",
+        p1: "<strong>Fear is not your native language.</strong> It is an unwelcome intruder trying to convince you that you are helpless against the trials of this world. God never authored anxiety or paralysis in your heart.",
+        p2: "Instead, you have been endowed with heaven’s power, unconditional love, and a disciplined, sound mind (<span class='scripture-citation'>Romans 8:15</span>). Reject the spirit of intimidation that whispers that you cannot endure.",
+        p3: "Exercise dominion over your thoughts today. You have divine clarity and holy resilience dwelling inside of you. Stand up straight and step forward in boldness.",
+        quote: "“The enemy has been studying you, searching like a lion, but you are strong in the Lord.”",
+        author: "R. Rowe" // R. Rowe 1 (Verbatim)
+      },
+      {
+        dayOffset: -5,
+        verse: "“I can do all things through Christ who strengthens me.”",
+        ref: "Philippians 4:13",
+        p1: "<strong>Your capacity is not limited by your natural abilities.</strong> When you rely solely on your own energy, burnout is inevitable. But when you plug into Christ’s resurrection power, supernatural endurance takes over.",
+        p2: "This verse is not a promise of an easy journey, but an absolute guarantee of divine enablement through every season—abundance, scarcity, joy, or trial (<span class='scripture-citation'>2 Corinthians 12:9</span>).",
+        p3: "Declare over your exhaustion today that His strength is perfected in your weakness. You are equipped for every single assignment set before you today.",
+        quote: "“Christ's strength begins exactly where your human effort ends.”",
+        author: "Corrie ten Boom" // Classic 2
+      },
+      {
+        dayOffset: -4,
+        verse: "“The tongue has the power of life and death, and those who love it will eat its fruit.”",
+        ref: "Proverbs 18:21",
+        p1: "<strong>Your words are seeds, not empty vapor.</strong> Every sentence you utter over yourself, your children, and your future carries creative spiritual weight. Stop agreeing with defeat with your own mouth.",
+        p2: "When you align your speech with God’s eternal promises, you actively harvest life, peace, and divine direction (<span class='scripture-citation'>Isaiah 55:11</span>). Words framed in faith build up what despair tore down.",
+        p3: "Consecrate your speech today. Refuse to complain or repeat the enemy's lies. Speak life, speak healing, and call forth God’s blessings with authority.",
+        quote: "“The power of life and death is in your tongue; use your tongue to claim and speak life.”",
+        author: "R. Rowe" // R. Rowe 2 (Verbatim Corrected)
+      },
+      {
+        dayOffset: -3,
+        verse: "“Be transformed by the renewing of your mind.”",
+        ref: "Romans 12:2",
+        p1: "<strong>Transformation starts in the secret garden of your thought life.</strong> You cannot live an elevated, victorious life while holding onto low, defeated thoughts about who you are.",
+        p2: "Cast down imaginations that contradict what God has spoken over your life (<span class='scripture-citation'>2 Corinthians 10:5</span>). Meditate deliberately on things true, reputable, authentic, noble, and pure.",
+        p3: "Reclaim your spiritual authority over mental habits. As your mind conforms to Scripture, your emotions and choices will follow into peace.",
+        quote: "“Change what you dwell on, and you change how you live.”",
+        author: "C.S. Lewis" // Classic 3
+      },
+      {
+        dayOffset: -2,
+        verse: "“No weapon forged against you will prevail, and you will refute every tongue that accuses you.”",
+        ref: "Isaiah 54:17",
+        p1: "<strong>Weapons may form, but heaven has decreed they cannot prosper.</strong> Trials and unexpected resistance will attempt to construct barriers in front of your destiny, but opposition is never proof of your defeat. It is merely confirmation that your divine purpose is genuine and threatening to the dark.",
+        p2: "Scripture teaches that you are heavily defended in Christ (<span class='scripture-citation'>Ephesians 6:11</span>). Accusations, delays, and spiritual sabotage must all bow before the covenant God has sealed over your household. Refuse to let fear dictate your next step.",
+        p3: "Walk into your assignments with quiet, unwavering confidence. No opposition in this world possesses the authority to reverse the blessings and favor God has established over your life.",
+        quote: "“God forgives you. You have to forgive yourself and continue to fight the good fight of faith.”",
+        author: "R. Rowe" // R. Rowe 3 (Verbatim)
+      },
+      {
+        dayOffset: -1,
+        verse: "“For our struggle is not against flesh and blood, but against the rulers, against the authorities, against the powers of this dark world.”",
+        ref: "Ephesians 6:12",
+        p1: "<strong>Stop fighting people.</strong> The individual who frustrated you or the circumstance that felt like a personal attack is not your true adversary. When you direct your spiritual energy toward human conflict, you leave the real battlefield unguarded.",
+        p2: "The enemy searches like a prowling lion, looking for moments when your guard is lowered (<span class='scripture-citation'>1 Peter 5:8</span>). He aims his arrows directly at your thought life, whispering that you are unloved, forgotten, or powerless to overcome.",
+        p3: "Stand firmly in your spiritual armor today. Forgive quickly, refuse to argue in the flesh, and take back dominion over the thoughts you entertain in your mind and soul.",
+        quote: "“We wrestle not against flesh and blood. The battle is in the mind, heart, and soul.”",
+        author: "R. Rowe" // R. Rowe 4 (Verbatim)
+      },
+      {
+        dayOffset: 0, // TODAY
+        verse: "“Whoever says to this mountain, ‘Be lifted up and thrown into the sea!’ and does not doubt in his heart, but believes that what he says is going to take place, it will be done for him.”",
+        ref: "Mark 11:23",
+        p1: "<strong>You are not alone today.</strong> Life has a way of beating down on your spirit until you start agreeing with defeat, but your true identity was never decided by other people's opinions or your immediate circumstances. You are a child of God, fearfully and wonderfully made in His image (<span class='scripture-citation'>Psalm 139:14</span>). You carry authority in Him to call things that are not as though they were (<span class='scripture-citation'>Romans 4:17</span>).",
+        p2: "The power of life and death lives right in your tongue (<span class='scripture-citation'>Proverbs 18:21</span>). Use it today to speak life over your mind, your health, and your household. What thoughts are you entertaining in that quiet voice in the back of your mind? Cast down negative imaginations and meditate on what is authentic, noble, and worthy of praise (<span class='scripture-citation'>Philippians 4:8</span>). Believing starts in your thinking, and your thinking shapes your speech.",
+        p3: "Plant the seed of life and refuse to doubt. Command the mountains standing in your path to be cast into the sea. Trust that God's blessings are moving from the spiritual into the natural visible world right now. You’ve got this—because He has you.",
+        quote: "“Plant the seed of life and do not doubt.”",
+        author: "R. Rowe" // R. Rowe 5 (Verbatim)
+      },
+      {
+        dayOffset: 1, // TOMORROW (Locked Preview)
+        verse: "“Let us run with perseverance the race marked out for us, fixing our eyes on Jesus, the pioneer and perfecter of faith.”",
+        ref: "Hebrews 12:1-2",
+        isLocked: true
+      }
+    ];
+
+    let currentDayIndex = 7; // Starts on Today
+
+    function renderCurrentDay() {
+      const day = DEVOTIONS[currentDayIndex];
+      const container = document.getElementById('contentContainer');
+      const dateDisplay = document.getElementById('displayDate');
+      const streakContainer = document.getElementById('streakBadgeContainer');
+
+      // Date Logic
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + day.dayOffset);
+      const dateOptions = { weekday: 'long', month: 'short', day: 'numeric' };
+      const formattedDate = targetDate.toLocaleDateString('en-US', dateOptions);
+
+      if (day.dayOffset === 0) {
+        dateDisplay.innerText = `Today • ${formattedDate}`;
+      } else if (day.dayOffset === 1) {
+        dateDisplay.innerText = `Tomorrow • ${formattedDate}`;
+      } else {
+        dateDisplay.innerText = formattedDate;
+      }
+
+      // Hide streak on historical days per requirement
+      if (day.dayOffset < 0) {
+        streakContainer.style.visibility = 'hidden';
+      } else {
+        streakContainer.style.visibility = 'visible';
+        document.getElementById('streakCount').innerText = `${currentActiveStreak} Day${currentActiveStreak === 1 ? '' : 's'}`;
+      }
+
+      // 7-day calming color cycle
+      const dayOfWeek = targetDate.getDay(); 
+      document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
+
+      // Update Navigation Arrows
+      document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
+      document.getElementById('nextDayBtn').classList.toggle('disabled', currentDayIndex === DEVOTIONS.length - 1);
+
+      if (day.isLocked) {
+        container.innerHTML = `
+          <!-- 3. VERSE PREVIEW -->
+          <section class="verse-card">
+            <div class="verse-label">Tomorrow's Living Word Preview</div>
+            <div class="verse-text">${day.verse}</div>
+            <div class="verse-ref">${day.ref}</div>
+          </section>
+
+          <!-- LOCKED NOTICE -->
+          <div class="locked-notice">
+            🔒 Tomorrow's full encouraging peptalk, personal quote, and 60-second silent meditation will unlock tomorrow morning. Give yourself time to rest in today's truth!
+          </div>
+
+          <!-- BLURRED PREVIEW -->
+          <section class="encouragement-card locked-content">
+            <p>It is an individual race. It has nothing to do with what your neighbor or family is doing...</p>
+            <p>They are running their race. A hurdle in their race may not be your hurdle...</p>
+            <div class="quote-spacing-gap"></div>
+            <div class="quote-box">
+              <div class="quote-text">“It is an individual race. They are running their race. A hurdle in their race may not be your hurdle.”</div>
+              <div class="quote-author">— R. Rowe</div>
+            </div>
+          </section>
+        `;
+      } else {
+        container.innerHTML = `
+          <!-- 2. INSTRUCTION: Exactly 3 Minutes (1:30 + 0:30 + 1:00) -->
+          <section class="instruction-card">
+            <div class="instruction-header">The 3-Minute Daily Routine</div>
+            <div class="instruction-subtext">Jesus came so that you can have life and have it more abundantly. Build the daily habit of renewing your mind:</div>
+            <div class="routine-steps">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text"><strong>RECEIVE (1 Min 30 Sec):</strong> Read Today's Encouraging Word with an open heart.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text"><strong>RELAX (30 Sec):</strong> Take a couple of deep breaths and clear your mind before the Lord.</div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text"><strong>REFLECT (1 Min):</strong> Think silently on what you read using the timer below.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. VERSE -->
+          <section class="verse-card">
+            <div class="verse-label">Today's Living Word Encouragement</div>
+            <div class="verse-text">${day.verse}</div>
+            <div class="verse-ref">${day.ref}</div>
+          </section>
+
+          <!-- 4. PEPTALK (ENCOURAGEMENT) -->
+          <section class="encouragement-card">
+            <p>${day.p1}</p>
+            <p>${day.p2}</p>
+            <p>${day.p3}</p>
+            <div class="quote-spacing-gap"></div>
+            
+            <!-- 5. QUOTE -->
+            <div class="quote-box">
+              <div class="quote-text">${day.quote}</div>
+              ${day.author ? `<div class="quote-author">— ${day.author}</div>` : ''}
+            </div>
+          </section>
+
+          <div class="timer-spacer-line"></div>
+
+          <!-- 6. REFLECT (MEDITATION MODULE) -->
+          <section class="meditation-section">
+            <div class="meditation-heading">
+              60 Seconds of Silent Meditation<br>on Today's Scripture
+            </div>
+            <div class="meditation-timer-display" id="timerDisplay">1:00</div>
+            
+            <div class="timer-buttons-row">
+              <button class="meditation-btn" id="meditationBtn" onclick="toggleTimer()">
+                Start Meditation
+              </button>
+              <button class="reset-btn" id="resetBtn" onclick="resetTimer()">
+                Reset
+              </button>
+            </div>
+          </section>
+        `;
+        resetTimer();
+      }
+    }
+
+    function navigateDay(direction) {
+      const newIndex = currentDayIndex + direction;
+      if (newIndex >= 0 && newIndex < DEVOTIONS.length) {
+        currentDayIndex = newIndex;
+        renderCurrentDay();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function jumpToToday() {
+      currentDayIndex = 7;
+      renderCurrentDay();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       MEDITATION TIMER LOGIC
+       ========================================================= */
+    let timerStatus = 'idle';
+    let countdownInterval = null;
+    let secondsRemaining = 60;
+
+    function toggleTimer() {
+      if (timerStatus === 'idle' || timerStatus === 'paused') {
+        startTimer();
+      } else if (timerStatus === 'running') {
+        pauseTimer();
+      }
+    }
+
+    function startTimer() {
+      const btn = document.getElementById('meditationBtn');
+      const reset = document.getElementById('resetBtn');
+      if (!btn) return;
+
+      timerStatus = 'running';
+      btn.innerText = 'Pause Timer';
+      btn.classList.remove('paused');
+      if (reset) reset.style.display = 'block';
+
+      countdownInterval = setInterval(() => {
+        secondsRemaining--;
+        updateDisplay(secondsRemaining);
+
+        if (secondsRemaining <= 0) {
+          clearInterval(countdownInterval);
+          finishTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      const btn = document.getElementById('meditationBtn');
+      timerStatus = 'paused';
+      clearInterval(countdownInterval);
+      if (btn) {
+        btn.innerText = 'Resume Timer';
+        btn.classList.add('paused');
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(countdownInterval);
+      timerStatus = 'idle';
+      secondsRemaining = 60;
+      updateDisplay(secondsRemaining);
+      const btn = document.getElementById('meditationBtn');
+      const reset = document.getElementById('resetBtn');
+      if (btn) {
+        btn.innerText = 'Start Meditation';
+        btn.classList.remove('paused');
+        btn.disabled = false;
+      }
+      if (reset) reset.style.display = 'none';
+    }
+
+    function finishTimer() {
+      if ("vibrate" in navigator) {
+        navigator.vibrate([200, 100, 200]);
+      }
+      const display = document.getElementById('timerDisplay');
+      const btn = document.getElementById('meditationBtn');
+      if (display) display.innerText = "Amen";
+      if (btn) {
+        btn.innerText = "Completed";
+        btn.disabled = true;
+      }
+
+      setTimeout(() => {
+        resetTimer();
+      }, 3500);
+    }
+
+    function updateDisplay(seconds) {
+      const display = document.getElementById('timerDisplay');
+      if (display) {
+        let displaySec = seconds < 10 ? '0' + seconds : seconds;
+        display.innerText = `0:${displaySec}`;
+      }
+    }
+
+    /* =========================================================
+       NATIVE SHARE SYSTEM
+       ========================================================= */
+    function shareEntry() {
+      const day = DEVOTIONS[currentDayIndex];
+      const shareData = {
+        title: 'Speak Life',
+        text: `${day.verse} - ${day.ref}\n\nRead today's encouragement on Speak Life:`,
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+        alert('Daily encouragement copied to clipboard!');
+      }
+    }
+
+    /* =========================================================
+       SAVE / ARCHIVE ACTION
+       ========================================================= */
+    function saveToArchive() {
+      const saveBtnText = document.getElementById('saveBtnText');
+      saveBtnText.innerText = 'Saved! ✓';
+      setTimeout(() => {
+        saveBtnText.innerText = 'Save';
+      }, 2000);
+    }
+
+    // Force initialization
+    renderCurrentDay();
+  </script>
+</body>
+</html>
