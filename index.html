@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================
@@ -44,7 +44,7 @@
       min-height: 100vh;
       line-height: 1.25;
       transition: background-color 0.4s ease;
-      touch-action: pan-y; /* Allows vertical scrolling while listening for horizontal swipes */
+      touch-action: pan-y;
     }
 
     .app-viewport {
@@ -55,80 +55,113 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 80px;
+      padding-bottom: 85px;
     }
 
     /* =========================================================
-       1. HEADER (Larger, Authoritative Typography)
+       1. MAIN HEADER
        ========================================================= */
     header {
-      padding: 26px 18px 20px;
-      position: relative;
+      padding: 16px 18px 16px;
+      border-bottom: 1.5px solid var(--border-crisp);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      min-height: 28px;
+    }
+
+    .top-badge-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .streak-mode {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-crisp);
+      color: var(--accent-sage);
+    }
+
+    .btn-return-badge {
+      background: var(--accent-sage);
+      color: #FFF;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .header-center-stack {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      border-bottom: 1.5px solid var(--border-crisp);
-      background: transparent;
-    }
-
-    .header-left {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .header-right {
-      position: absolute;
-      right: 18px;
-      top: 50%;
-      transform: translateY(-50%);
+      text-align: center;
+      width: 100%;
     }
 
     .brand-title {
       font-family: var(--font-display);
-      font-size: 1.45rem; /* Scaled up */
+      font-size: 1.45rem;
       letter-spacing: 0.16em;
       color: var(--accent-sage);
       font-weight: 700;
       line-height: 1.15;
-      text-align: center;
     }
 
     .brand-subtitle {
-      font-size: 0.78rem; /* Scaled up */
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.13em;
       color: var(--accent-gold);
       font-weight: 700;
       line-height: 1.2;
-      margin-top: 5px;
-      text-align: center;
+      margin-top: 4px;
     }
 
     .header-date {
-      font-size: 0.88rem; /* Scaled up */
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-muted);
       letter-spacing: 0.02em;
-      margin-top: 6px;
-      text-align: center;
-      line-height: 1.2;
+      margin-top: 5px;
     }
 
-    .streak-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border-crisp);
-      padding: 4px 10px;
-      border-radius: 16px;
+    /* Saved Entry Highlight Indicator */
+    .saved-entry-indicator {
+      display: none;
+      justify-content: center;
+      padding: 10px 18px 0;
+    }
+
+    .saved-entry-pill {
+      background: #FEF9E7;
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
       font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-sage);
-      white-space: nowrap;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 4px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
     }
 
     /* =========================================================
@@ -138,15 +171,15 @@
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       background: var(--card-bg);
       border: 1px solid var(--border-crisp);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       color: var(--accent-sage);
       cursor: pointer;
       box-shadow: var(--shadow-soft);
@@ -156,12 +189,12 @@
 
     .nav-arrow:hover { background: #E2ECE5; }
     .nav-arrow.disabled { opacity: 0.2; cursor: not-allowed; }
-    .nav-arrow-left { left: 8px; }
-    .nav-arrow-right { right: 8px; }
+    .nav-arrow-left { left: 6px; }
+    .nav-arrow-right { right: 6px; }
 
-    @media (min-width: 560px) {
-      .nav-arrow-left { left: calc(50% - 280px); }
-      .nav-arrow-right { right: calc(50% - 280px); }
+    @media (min-width: 540px) {
+      .nav-arrow-left { left: calc(50% - 275px); }
+      .nav-arrow-right { right: calc(50% - 275px); }
     }
 
     /* =========================================================
@@ -171,12 +204,20 @@
       padding: 22px 18px 12px;
       display: flex;
       flex-direction: column;
-      gap: 30px;
+      gap: 28px;
     }
 
-    /* 2. INSTRUCTION CARD */
+    .content-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* 2. INSTRUCTION CARD (TODAY ONLY) */
     .instruction-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-crisp);
       border-radius: 14px;
@@ -196,13 +237,12 @@
     }
 
     .instruction-subtext {
-      font-size: 0.92rem; /* Scaled up */
+      font-size: 0.92rem;
       color: var(--text-muted);
       text-align: center;
       line-height: 1.35;
     }
 
-    /* Scaled down John 10:10 citation */
     .instruction-citation {
       font-size: 0.78rem;
       color: var(--accent-sage);
@@ -221,7 +261,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.94rem; /* Scaled up */
+      font-size: 0.94rem;
       line-height: 1.3;
     }
 
@@ -240,19 +280,50 @@
       margin-top: 1px;
     }
 
-    .step-text strong {
-      color: var(--text-main);
+    /* YELLOW-GOLD PAST BOOK CARDS */
+    .dive-deeper-card {
+      background: #FEF9E7;
+      border: 1.5px solid #F0DA8B;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dive-deeper-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .dive-deeper-title {
+      font-size: 1rem;
       font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .dive-deeper-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.32;
+    }
+
+    .dive-deeper-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-sage);
+      text-decoration: none;
+      margin-top: 4px;
+      display: inline-block;
     }
 
     /* 3. VERSE */
     .verse-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px 20px;
       text-align: center;
-      box-shadow: var(--shadow-soft);
     }
 
     .verse-label {
@@ -267,7 +338,7 @@
 
     .verse-text {
       font-family: var(--font-serif);
-      font-size: 1.35rem; /* Scaled up */
+      font-size: 1.35rem;
       font-style: italic;
       color: var(--text-main);
       margin-bottom: 12px;
@@ -275,18 +346,18 @@
     }
 
     .verse-ref {
-      font-size: 0.96rem; /* Scaled up */
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--accent-gold);
       line-height: 1.2;
     }
 
-    /* 4. PEPTALK (ENCOURAGEMENT) */
+    /* 4. PEPTALK */
     .encouragement-card {
       display: flex;
       flex-direction: column;
       gap: 18px;
-      font-size: 1.12rem; /* Scaled up */
+      font-size: 1.12rem;
       color: var(--text-main);
     }
 
@@ -324,40 +395,19 @@
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 700;
-      font-size: 1.22rem; /* Scaled up */
+      font-size: 1.22rem;
       color: var(--text-main);
       line-height: 1.34;
     }
 
     .quote-author {
       font-family: var(--font-sans);
-      font-size: 0.92rem; /* Scaled up */
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent-gold);
       text-align: right;
       margin-top: 10px;
       letter-spacing: 0.02em;
-    }
-
-    /* Locked Preview State */
-    .locked-content {
-      filter: blur(5px);
-      user-select: none;
-      pointer-events: none;
-      opacity: 0.4;
-    }
-
-    .locked-notice {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px dashed var(--accent-gold);
-      padding: 16px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text-main);
-      line-height: 1.35;
-      box-shadow: var(--shadow-soft);
     }
 
     /* 6. REFLECT */
@@ -389,7 +439,7 @@
     }
 
     .meditation-timer-display {
-      font-size: 2rem; /* Scaled up */
+      font-size: 2rem;
       font-family: var(--font-display);
       color: var(--accent-sage);
       font-weight: 700;
@@ -410,7 +460,7 @@
       border: none;
       padding: 11px 14px;
       border-radius: 20px;
-      font-size: 0.92rem; /* Scaled up */
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -429,7 +479,250 @@
       display: none;
     }
 
-    /* 7. FOOTER */
+    /* =========================================================
+       VIBRANT DISTINCT SECONDARY HEADERS (Teal, Ocean, Red)
+       ========================================================= */
+    .view-container {
+      display: none;
+      padding: 20px 18px;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .vibrant-banner {
+      border-radius: 22px;
+      padding: 18px 22px;
+      text-align: center;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .banner-title {
+      font-family: var(--font-sans);
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+
+    .banner-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* 1. Saved Library: Royal Deep Teal */
+    .banner-teal {
+      background: linear-gradient(135deg, #0E6E64 0%, #168B7E 100%);
+      box-shadow: 0 6px 20px rgba(14, 110, 100, 0.28);
+    }
+
+    /* 2. Bookstore: Vibrant Ocean Spray */
+    .banner-ocean {
+      background: linear-gradient(135deg, #0B7285 0%, #15AABF 100%);
+      box-shadow: 0 6px 20px rgba(11, 114, 133, 0.28);
+    }
+
+    /* 3. Wall Art: Inspiring Warm Crimson Red Tone */
+    .banner-red {
+      background: linear-gradient(135deg, #C24138 0%, #D9483B 100%);
+      box-shadow: 0 6px 20px rgba(194, 65, 56, 0.28);
+    }
+
+    .disclaimer-box {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed var(--border-crisp);
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* SAVED LIST */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .saved-item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item-ref {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .saved-item-verse {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.32;
+    }
+
+    .saved-item-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+    }
+
+    .btn-text {
+      background: none;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-read { color: var(--accent-sage); }
+    .btn-delete { color: #A84242; }
+
+    /* BOOKSTORE STYLING */
+    .bookstore-section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-sage);
+      font-weight: 700;
+      margin-top: 14px;
+      margin-bottom: 2px;
+    }
+
+    .book-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 8px;
+    }
+
+    .book-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .book-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .book-btn {
+      align-self: flex-start;
+      background: var(--accent-sage);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 16px;
+      margin-top: 6px;
+    }
+
+    /* WALL ART STYLING */
+    .art-showcase-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .art-item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-crisp);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .art-item-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .art-item-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .art-item-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .art-item-btn {
+      align-self: flex-start;
+      background: var(--accent-sage);
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 16px;
+      margin-top: 6px;
+    }
+
+    .art-btn-main {
+      background: #C24138;
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 25px;
+      text-align: center;
+      display: block;
+      box-shadow: 0 4px 14px rgba(194, 65, 56, 0.28);
+      margin-top: 8px;
+    }
+
+    /* =========================================================
+       7. FOOTER
+       ========================================================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -437,13 +730,14 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      height: 68px;
-      background: rgba(255, 255, 255, 0.95);
+      height: 70px;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-top: 1.5px solid var(--border-crisp);
       display: flex;
       justify-content: space-around;
       align-items: center;
+      padding: 0 2px;
       z-index: 100;
     }
 
@@ -451,18 +745,33 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       font-family: var(--font-sans);
       font-weight: 600;
       cursor: pointer;
+      flex: 1;
+      transition: opacity 0.2s, color 0.2s;
     }
 
-    .nav-item.active { color: var(--accent-sage); }
-    .nav-icon { font-size: 1.35rem; }
+    .nav-item.current-screen {
+      opacity: 0.3;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .nav-item.active { color: var(--accent-sage); font-weight: 700; }
+    
+    .nav-item.disabled-tab {
+      opacity: 0.25;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    .nav-icon { font-size: 1.25rem; }
   </style>
 </head>
 <body>
@@ -473,42 +782,161 @@
 
   <div class="app-viewport" id="swipeArea">
     
-    <!-- 1. HEADER -->
-    <header>
-      <div class="header-left">
-        <div class="streak-badge" id="streakBadgeContainer">
-          <span>🔥</span>
-          <span id="streakCount">0 Days</span>
+    <!-- 1. MAIN HEADER -->
+    <header id="mainHeader">
+      <div class="header-top-bar">
+        <div id="topBadgeContainer">
+          <div class="top-badge-slot streak-mode" id="streakBadge">
+            <span>🔥</span>
+            <span id="streakCount">1 Day</span>
+          </div>
+          <button class="btn-return-badge" id="btnReturnSaved" style="display:none;" onclick="switchView('saved')">
+            ← Back to Saved
+          </button>
         </div>
+
+        <button class="nav-item" style="flex:0;" aria-label="Settings" onclick="alert('Settings Menu & Local Storage coming in future release.')">
+          <span class="nav-icon" style="font-size:1.15rem;">⚙️</span>
+        </button>
       </div>
 
-      <div class="brand-title">SPEAK LIFE</div>
-      <div class="brand-subtitle">Daily Biblical Encouragement</div>
-      <div class="header-date" id="displayDate">Loading...</div>
-
-      <div class="header-right">
-        <button class="nav-item" aria-label="Settings" onclick="alert('Settings Menu & Local Storage coming in future release.')">
-          <span class="nav-icon">⚙️</span>
-        </button>
+      <div class="header-center-stack">
+        <div class="brand-title">SPEAK LIFE</div>
+        <div class="brand-subtitle" id="brandSub">Daily Biblical Encouragement</div>
+        <div class="header-date" id="displayDate">Loading...</div>
       </div>
     </header>
 
-    <!-- MAIN BODY -->
-    <main id="contentContainer">
+    <!-- CENTERED SAVED ENTRY PILL -->
+    <div class="saved-entry-indicator" id="savedEntryPill">
+      <div class="saved-entry-pill">⭐ SAVED ENTRY ⭐</div>
+    </div>
+
+    <!-- VIEW 1: DAILY FEED -->
+    <main id="dailyFeedView">
       <!-- Injected Dynamically -->
     </main>
 
-    <!-- 7. FOOTER -->
+    <!-- VIEW 2: SAVED LIBRARY (Royal Deep Teal Banner) -->
+    <section class="view-container" id="savedLibraryView">
+      <div class="vibrant-banner banner-teal">
+        <div class="banner-title">SAVED LIBRARY</div>
+        <div class="banner-subtitle">Your Personal Collection of Faith</div>
+      </div>
+      <div class="disclaimer-box">
+        Your favorites are stored locally on this device. Clearing your browser data will clear this list.
+      </div>
+      <div class="saved-list" id="savedListContainer">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: BOOKSTORE (Vibrant Ocean Spray Banner) -->
+    <section class="view-container" id="bookstoreView">
+      <div class="vibrant-banner banner-ocean">
+        <div class="banner-title">BOOKSTORE</div>
+        <div class="banner-subtitle">Curated Bibles & Resources To Strengthen Your Walk</div>
+      </div>
+
+      <div class="bookstore-section-title">Study Bibles</div>
+      <div class="book-card">
+        <div class="book-card-title">The ESV Study Bible (Hardcover)</div>
+        <div class="book-card-desc">Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.</div>
+        <a href="https://www.amazon.com/s?k=ESV+Study+Bible" target="_blank" class="book-btn">View on Amazon ↗</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-card-title">The MacArthur Study Bible (NKJV)</div>
+        <div class="book-card-desc">Uncompromising verse-by-verse theological explanations from one of the most trusted pastors of our generation.</div>
+        <a href="https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV" target="_blank" class="book-btn">View on Amazon ↗</a>
+      </div>
+
+      <div class="bookstore-section-title">Prayer & Reflection</div>
+      <div class="book-card">
+        <div class="book-card-title">Daily Faith & Prayer Gratitude Journal</div>
+        <div class="book-card-desc">A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.</div>
+        <a href="https://www.amazon.com/s?k=Christian+Prayer+Journal" target="_blank" class="book-btn">View on Amazon ↗</a>
+      </div>
+
+      <div class="bookstore-section-title">Additional Books</div>
+      <div class="book-card">
+        <div class="book-card-title">Mere Christianity — C.S. Lewis</div>
+        <div class="book-card-desc">The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.</div>
+        <a href="https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis" target="_blank" class="book-btn">View on Amazon ↗</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-card-title">The Pursuit of God — A.W. Tozer</div>
+        <div class="book-card-desc">A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</div>
+        <a href="https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer" target="_blank" class="book-btn">View on Amazon ↗</a>
+      </div>
+
+      <div class="disclaimer-box">
+        As an affiliate partner, Speak Life may earn a small commission from qualifying book purchases at zero extra cost to you.
+      </div>
+    </section>
+
+    <!-- VIEW 4: WALL ART (Inspiring Red Banner) -->
+    <section class="view-container" id="wallArtView">
+      <div class="vibrant-banner banner-red">
+        <div class="banner-title">INSPIRED FAITH PRINTS</div>
+        <div class="banner-subtitle">Scripture Art & Inspiring Decor For Your Home</div>
+      </div>
+
+      <p style="font-size:0.92rem; color:var(--text-muted); text-align:center; line-height:1.4; margin-bottom:8px;">
+        Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
+      </p>
+
+      <div class="art-showcase-grid">
+        <!-- Piece 1: Real Photo -->
+        <div class="art-item-card">
+          <img src="./art1.jpg" alt="Be Of Good Cheer John 16:33 Art" class="art-img">
+          <div class="art-item-body">
+            <div class="art-item-title">Be Of Good Cheer — John 16:33</div>
+            <div class="art-item-desc">Floral geometric watercolor printable scripture decor declaring Christ's victory over the world.</div>
+            <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" target="_blank" class="art-item-btn">🖼️ View on Etsy ↗</a>
+          </div>
+        </div>
+
+        <!-- Piece 2: Real Photo -->
+        <div class="art-item-card">
+          <img src="./art2.jpg" alt="LOVE 1 Corinthians 13 Art" class="art-img">
+          <div class="art-item-body">
+            <div class="art-item-title">"LOVE" — 1 Corinthians 13:4-8</div>
+            <div class="art-item-desc">Serene botanical wall art print with the timeless scripture declaration that love never fails.</div>
+            <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based" target="_blank" class="art-item-btn">🖼️ View on Etsy ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" class="art-btn-main">
+        🛍️ Explore The Entire Wall Art Collection on Etsy ↗
+      </a>
+    </section>
+
+    <!-- 7. FOOTER (All 6 Actions Available) -->
     <nav class="bottom-nav">
-      <button class="nav-item active" onclick="jumpToToday()">
+      <button class="nav-item active" id="tabToday" onclick="switchView('today')">
         <span class="nav-icon">📖</span>
         <span>Today</span>
       </button>
-      <button class="nav-item" onclick="saveToArchive()">
-        <span class="nav-icon">🔖</span>
-        <span id="saveBtnText">Save</span>
+      <button class="nav-item" id="tabBookmark" onclick="toggleSaveCurrentDay()">
+        <span class="nav-icon" id="bookmarkIcon">🔖</span>
+        <span id="bookmarkText">Save</span>
       </button>
-      <button class="nav-item" onclick="shareEntry()">
+      <button class="nav-item" id="tabLibrary" onclick="switchView('saved')">
+        <span class="nav-icon">📂</span>
+        <span>Saved</span>
+      </button>
+      <button class="nav-item" id="tabBookstore" onclick="switchView('bookstore')">
+        <span class="nav-icon">📚</span>
+        <span>Bookstore</span>
+      </button>
+      <button class="nav-item" id="tabArt" onclick="switchView('wallart')">
+        <span class="nav-icon">🖼️</span>
+        <span>Wall Art</span>
+      </button>
+      <button class="nav-item" id="tabShare" onclick="shareEntry()">
         <span class="nav-icon">📤</span>
         <span>Share</span>
       </button>
@@ -518,43 +946,85 @@
 
   <script>
     /* =========================================================
-       7-DAY RESTORATIVE PASTEL PALETTE
+       PALETTES
        ========================================================= */
     const DAY_THEME_COLORS = [
-      "#F8F1E2", // 0 = Sunday: Warm Morning Sunrise Linen
-      "#E4F2E9", // 1 = Monday: Restorative Mint-Sage
-      "#E2EEF7", // 2 = Tuesday: Serene Sky Blue
-      "#E5EFE2", // 3 = Wednesday: Soft Herb Green
-      "#F8EFE0", // 4 = Thursday: Harvest Gold Tint
-      "#F1E6F1", // 5 = Friday: Twilight Heather
-      "#EAEAEA"  // 6 = Saturday: River Stone
+      "#F8F1E2", // Sunday: Warm Sunrise Linen
+      "#E4F2E9", // Monday: Restorative Mint-Sage
+      "#E2EEF7", // Tuesday: Serene Sky Blue
+      "#E5EFE2", // Wednesday: Soft Herb Green
+      "#F8EFE0", // Thursday: Harvest Gold Tint
+      "#F1E6F1", // Friday: Twilight Heather
+      "#EAEAEA"  // Saturday: River Stone
+    ];
+
+    const COLOR_BOOKSTORE = "#F4E8D1";
+    const COLOR_WALL_ART = "#ECEFEF";
+
+    /* =========================================================
+       ROTATING DIVE-DEEPER RESOURCES (FOR PAST DAYS)
+       ========================================================= */
+    const ROTATING_RESOURCES = [
+      {
+        tag: "📖 Dive Deeper Into God's Word",
+        title: "The ESV Study Bible (Hardcover)",
+        desc: "Over 20,000 study notes, full-color maps, and theological commentary to anchor your daily reading.",
+        link: "https://www.amazon.com/s?k=ESV+Study+Bible"
+      },
+      {
+        tag: "✍️ Prayer & Daily Reflection",
+        title: "Daily Faith & Gratitude Prayer Journal",
+        desc: "A guided space to record scripture revelations and track what God is doing in your life.",
+        link: "https://www.amazon.com/s?k=Christian+Prayer+Journal"
+      },
+      {
+        tag: "📚 Recommended Christian Classic",
+        title: "Mere Christianity — C.S. Lewis",
+        desc: "A foundational, articulate exploration of why faith in Christ transforms everything.",
+        link: "https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis"
+      },
+      {
+        tag: "📖 Verse-By-Verse Commentary",
+        title: "The MacArthur Study Bible (NKJV)",
+        desc: "Rich, uncompromised textual insights to unlock the historical depth of today's scripture.",
+        link: "https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV"
+      },
+      {
+        tag: "🌿 Spiritual Grounding",
+        title: "The Pursuit of God — A.W. Tozer",
+        desc: "A spiritual compass for anyone desiring a deeper, unhurried relationship with the Creator.",
+        link: "https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer"
+      }
     ];
 
     /* =========================================================
-       STREAK ENGINE (localStorage)
+       LOCAL-TIME STREAK ENGINE
        ========================================================= */
     function updateAndGetStreak() {
-      const todayKey = new Date().toISOString().split('T')[0];
+      const now = new Date();
+      const localDateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      
       let streak = parseInt(localStorage.getItem('speakLife_streak') || '0', 10);
       let lastVisit = localStorage.getItem('speakLife_lastVisit');
 
       if (!lastVisit) {
         streak = 1;
         localStorage.setItem('speakLife_streak', streak);
-        localStorage.setItem('speakLife_lastVisit', todayKey);
-      } else if (lastVisit !== todayKey) {
-        const lastDate = new Date(lastVisit);
-        const currentDate = new Date(todayKey);
-        const diffTime = Math.abs(currentDate - lastDate);
-        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+        localStorage.setItem('speakLife_lastVisit', localDateKey);
+      } else if (lastVisit !== localDateKey) {
+        const lastParts = lastVisit.split('-').map(Number);
+        const lastDate = new Date(lastParts[0], lastParts[1] - 1, lastParts[2]);
+        const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        
+        const diffDays = Math.round((currentDate - lastDate) / (1000 * 60 * 60 * 24));
 
         if (diffDays === 1) {
           streak += 1;
-        } else {
+        } else if (diffDays > 1) {
           streak = 1;
         }
         localStorage.setItem('speakLife_streak', streak);
-        localStorage.setItem('speakLife_lastVisit', todayKey);
+        localStorage.setItem('speakLife_lastVisit', localDateKey);
       }
       return streak;
     }
@@ -562,10 +1032,11 @@
     const currentActiveStreak = updateAndGetStreak();
 
     /* =========================================================
-       DEVOTION QUEUE: Thorough Cross-References & Citations
+       DEVOTIONS QUEUE
        ========================================================= */
     const DEVOTIONS = [
       {
+        id: "day-m7",
         dayOffset: -7,
         verse: "“The Lord will fight for you; you need only to be still.”",
         ref: "Exodus 14:14",
@@ -576,6 +1047,7 @@
         author: "Charles Spurgeon"
       },
       {
+        id: "day-m6",
         dayOffset: -6,
         verse: "“For God has not given us a spirit of fear, but of power and of love and of a sound mind.”",
         ref: "2 Timothy 1:7",
@@ -586,6 +1058,7 @@
         author: "R. Rowe"
       },
       {
+        id: "day-m5",
         dayOffset: -5,
         verse: "“I can do all things through Christ who strengthens me.”",
         ref: "Philippians 4:13",
@@ -596,6 +1069,7 @@
         author: "Corrie ten Boom"
       },
       {
+        id: "day-m4",
         dayOffset: -4,
         verse: "“The tongue has the power of life and death, and those who love it will eat its fruit.”",
         ref: "Proverbs 18:21",
@@ -606,6 +1080,7 @@
         author: "R. Rowe"
       },
       {
+        id: "day-m3",
         dayOffset: -3,
         verse: "“Be transformed by the renewing of your mind.”",
         ref: "Romans 12:2",
@@ -616,6 +1091,7 @@
         author: "C.S. Lewis"
       },
       {
+        id: "day-m2",
         dayOffset: -2,
         verse: "“No weapon forged against you will prevail, and you will refute every tongue that accuses you.”",
         ref: "Isaiah 54:17",
@@ -626,6 +1102,7 @@
         author: "R. Rowe"
       },
       {
+        id: "day-m1",
         dayOffset: -1,
         verse: "“For our struggle is not against flesh and blood, but against the rulers, against the authorities, against the powers of this dark world.”",
         ref: "Ephesians 6:12",
@@ -636,7 +1113,8 @@
         author: "R. Rowe"
       },
       {
-        dayOffset: 0, // TODAY
+        id: "day-0", // TODAY
+        dayOffset: 0,
         verse: "“Whoever says to this mountain, ‘Be lifted up and thrown into the sea!’ and does not doubt in his heart, but believes that what he says is going to take place, it will be done for him.”",
         ref: "Mark 11:23",
         p1: "<strong>You are not alone today.</strong> Life has a way of beating down on your spirit until you start agreeing with defeat, but your true identity was never decided by other people's opinions or your immediate circumstances. You are a child of God, fearfully and wonderfully made in His image (<span class='scripture-citation'>Psalm 139:14</span>). You carry authority in Him to call things that are not as though they were (<span class='scripture-citation'>Romans 4:17</span>).",
@@ -646,7 +1124,8 @@
         author: "R. Rowe"
       },
       {
-        dayOffset: 1, // TOMORROW (Locked Preview)
+        id: "day-p1", // TOMORROW
+        dayOffset: 1,
         verse: "“Let us run with perseverance the race marked out for us, fixing our eyes on Jesus, the pioneer and perfecter of faith.”",
         ref: "Hebrews 12:1-2",
         isLocked: true
@@ -654,14 +1133,16 @@
     ];
 
     let currentDayIndex = 7; // Starts on Today
+    let isReadingSavedEntry = false;
 
     function renderCurrentDay() {
       const day = DEVOTIONS[currentDayIndex];
-      const container = document.getElementById('contentContainer');
+      const container = document.getElementById('dailyFeedView');
       const dateDisplay = document.getElementById('displayDate');
-      const streakContainer = document.getElementById('streakBadgeContainer');
+      const streakBadge = document.getElementById('streakBadge');
+      const btnReturnSaved = document.getElementById('btnReturnSaved');
+      const savedEntryPill = document.getElementById('savedEntryPill');
 
-      // Date Logic
       const targetDate = new Date();
       targetDate.setDate(targetDate.getDate() + day.dayOffset);
       const dateOptions = { weekday: 'long', month: 'short', day: 'numeric' };
@@ -675,81 +1156,99 @@
         dateDisplay.innerText = formattedDate;
       }
 
-      // Hide streak on historical days per requirement
-      if (day.dayOffset < 0) {
-        streakContainer.style.visibility = 'hidden';
+      if (isReadingSavedEntry) {
+        streakBadge.style.display = 'none';
+        btnReturnSaved.style.display = 'inline-flex';
+        savedEntryPill.style.display = 'flex';
       } else {
-        streakContainer.style.visibility = 'visible';
-        document.getElementById('streakCount').innerText = `${currentActiveStreak} Day${currentActiveStreak === 1 ? '' : 's'}`;
+        btnReturnSaved.style.display = 'none';
+        savedEntryPill.style.display = 'none';
+        if (day.dayOffset === 0) {
+          streakBadge.style.display = 'inline-flex';
+          document.getElementById('streakCount').innerText = `${currentActiveStreak} Day${currentActiveStreak === 1 ? '' : 's'}`;
+        } else {
+          streakBadge.style.display = 'none';
+        }
       }
 
-      // 7-day calming color cycle
       const dayOfWeek = targetDate.getDay(); 
       document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
 
-      // Update Navigation Arrows
       document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
       document.getElementById('nextDayBtn').classList.toggle('disabled', currentDayIndex === DEVOTIONS.length - 1);
 
+      updateBookmarkBtnState();
+
       if (day.isLocked) {
         container.innerHTML = `
-          <!-- 3. VERSE PREVIEW -->
-          <section class="verse-card">
+          <section class="content-card verse-card">
             <div class="verse-label">Tomorrow's Living Word Preview</div>
             <div class="verse-text">${day.verse}</div>
             <div class="verse-ref">${day.ref}</div>
           </section>
 
-          <!-- LOCKED NOTICE -->
-          <div class="locked-notice">
-            🔒 Tomorrow's full encouraging peptalk, personal quote, and 60-second silent meditation will unlock tomorrow morning. Give yourself time to rest in today's truth!
+          <div class="disclaimer-box" style="border:1.5px dashed var(--accent-gold); font-size:0.92rem; padding:16px;">
+            🔒 Tomorrow's full encouraging peptalk, personal quote, and 60-second silent meditation will unlock tomorrow morning. Rest in today's truth!
           </div>
 
-          <!-- BLURRED PREVIEW -->
-          <section class="encouragement-card locked-content">
-            <p>It is an individual race (<span class='scripture-citation'>Galatians 6:4</span>). It has nothing to do with what your neighbor or family is doing...</p>
-            <p>They are running their race. A hurdle in their race may not be your hurdle...</p>
-            <div class="quote-spacing-gap"></div>
+          <section class="encouragement-card" style="filter:blur(5px); opacity:0.4; user-select:none;">
+            <p>It is an individual race (<span class='scripture-citation'>Galatians 6:4</span>). It has nothing to do with what your neighbor is doing...</p>
             <div class="quote-box">
-              <div class="quote-text">“It is an individual race. They are running their race. A hurdle in their race may not be your hurdle.”</div>
+              <div class="quote-text">“It is an individual race. Someone else's hurdle is not your standard.”</div>
               <div class="quote-author">— R. Rowe</div>
             </div>
           </section>
         `;
       } else {
+        let topCardHTML = '';
+        if (day.dayOffset === 0) {
+          topCardHTML = `
+            <section class="instruction-card">
+              <div class="instruction-header">The 3-Minute Daily Routine</div>
+              <div class="instruction-subtext">
+                Jesus came so that you can have life and have it more abundantly 
+                <span class="instruction-citation">(John 10:10)</span>. 
+                Build the daily habit of renewing your mind:
+              </div>
+              <div class="routine-steps">
+                <div class="step-item">
+                  <div class="step-num">1</div>
+                  <div class="step-text"><strong>RECEIVE (1 Min 30 Sec):</strong> Read Today's Encouraging Word with an open heart.</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">2</div>
+                  <div class="step-text"><strong>RELAX (30 Sec):</strong> Take a couple of deep breaths and quiet your mind before the Lord.</div>
+                </div>
+                <div class="step-item">
+                  <div class="step-num">3</div>
+                  <div class="step-text"><strong>REFLECT (1 Min):</strong> Think silently on what you read using the timer below.</div>
+                </div>
+              </div>
+            </section>
+          `;
+        } else {
+          const res = ROTATING_RESOURCES[Math.abs(day.dayOffset) % ROTATING_RESOURCES.length];
+          topCardHTML = `
+            <section class="dive-deeper-card">
+              <div class="dive-deeper-tag">${res.tag}</div>
+              <div class="dive-deeper-title">${res.title}</div>
+              <div class="dive-deeper-desc">${res.desc}</div>
+              <a href="${res.link}" target="_blank" class="dive-deeper-link">View on Amazon ↗</a>
+            </section>
+          `;
+        }
+
         container.innerHTML = `
-          <!-- 2. INSTRUCTION: Exactly 3 Minutes (1:30 + 0:30 + 1:00) -->
-          <section class="instruction-card">
-            <div class="instruction-header">The 3-Minute Daily Routine</div>
-            <div class="instruction-subtext">
-              Jesus came so that you can have life and have it more abundantly 
-              <span class="instruction-citation">(John 10:10)</span>. 
-              Build the daily habit of renewing your mind:
-            </div>
-            <div class="routine-steps">
-              <div class="step-item">
-                <div class="step-num">1</div>
-                <div class="step-text"><strong>RECEIVE (1 Min 30 Sec):</strong> Read Today's Encouraging Word with an open heart.</div>
-              </div>
-              <div class="step-item">
-                <div class="step-num">2</div>
-                <div class="step-text"><strong>RELAX (30 Sec):</strong> Take a couple of deep breaths and quiet your mind before the Lord.</div>
-              </div>
-              <div class="step-item">
-                <div class="step-num">3</div>
-                <div class="step-text"><strong>REFLECT (1 Min):</strong> Think silently on what you read using the timer below.</div>
-              </div>
-            </div>
-          </section>
+          ${topCardHTML}
 
           <!-- 3. VERSE -->
-          <section class="verse-card">
+          <section class="content-card verse-card">
             <div class="verse-label">Today's Living Word Encouragement</div>
             <div class="verse-text">${day.verse}</div>
             <div class="verse-ref">${day.ref}</div>
           </section>
 
-          <!-- 4. PEPTALK (ENCOURAGEMENT) -->
+          <!-- 4. PEPTALK -->
           <section class="encouragement-card">
             <p>${day.p1}</p>
             <p>${day.p2}</p>
@@ -765,7 +1264,7 @@
 
           <div class="timer-spacer-line"></div>
 
-          <!-- 6. REFLECT (MEDITATION MODULE) -->
+          <!-- 6. REFLECT -->
           <section class="meditation-section">
             <div class="meditation-heading">
               60 Seconds of Silent Meditation<br>on Today's Scripture
@@ -787,6 +1286,7 @@
     }
 
     function navigateDay(direction) {
+      isReadingSavedEntry = false;
       const newIndex = currentDayIndex + direction;
       if (newIndex >= 0 && newIndex < DEVOTIONS.length) {
         currentDayIndex = newIndex;
@@ -795,14 +1295,168 @@
       }
     }
 
-    function jumpToToday() {
-      currentDayIndex = 7;
-      renderCurrentDay();
+    /* =========================================================
+       VIEW ROUTING
+       ========================================================= */
+    function switchView(viewName) {
+      if (viewName !== 'today') {
+        isReadingSavedEntry = false;
+      }
+
+      document.getElementById('dailyFeedView').style.display = 'none';
+      document.getElementById('savedLibraryView').style.display = 'none';
+      document.getElementById('bookstoreView').style.display = 'none';
+      document.getElementById('wallArtView').style.display = 'none';
+      document.getElementById('savedEntryPill').style.display = 'none';
+
+      const arrows = document.querySelectorAll('.nav-arrow');
+      arrows.forEach(a => a.style.display = (viewName === 'today') ? 'flex' : 'none');
+
+      const allTabs = ['tabToday', 'tabBookmark', 'tabLibrary', 'tabBookstore', 'tabArt'];
+      allTabs.forEach(id => {
+        document.getElementById(id).classList.remove('active', 'current-screen', 'disabled-tab');
+      });
+
+      const bookmarkTab = document.getElementById('tabBookmark');
+
+      if (viewName === 'today') {
+        document.getElementById('dailyFeedView').style.display = 'flex';
+        document.getElementById('tabToday').classList.add('current-screen');
+        renderCurrentDay();
+      } else {
+        bookmarkTab.classList.add('disabled-tab');
+
+        if (viewName === 'saved') {
+          document.getElementById('savedLibraryView').style.display = 'flex';
+          document.getElementById('tabLibrary').classList.add('current-screen');
+          document.body.style.backgroundColor = DAY_THEME_COLORS[1];
+          renderSavedLibrary();
+        } else if (viewName === 'bookstore') {
+          document.getElementById('bookstoreView').style.display = 'flex';
+          document.getElementById('tabBookstore').classList.add('current-screen');
+          document.body.style.backgroundColor = COLOR_BOOKSTORE;
+        } else if (viewName === 'wallart') {
+          document.getElementById('wallArtView').style.display = 'flex';
+          document.getElementById('tabArt').classList.add('current-screen');
+          document.body.style.backgroundColor = COLOR_WALL_ART;
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /* =========================================================
-       TOUCH SWIPE LOGIC FOR MOBILE (SWIPE LEFT / RIGHT)
+       SAVED LIBRARY STORAGE
+       ========================================================= */
+    function getSavedItems() {
+      return JSON.parse(localStorage.getItem('speakLife_savedItems') || '[]');
+    }
+
+    function toggleSaveCurrentDay() {
+      const day = DEVOTIONS[currentDayIndex];
+      if (day.isLocked) return;
+
+      let saved = getSavedItems();
+      const existingIndex = saved.findIndex(item => item.id === day.id);
+
+      if (existingIndex > -1) {
+        saved.splice(existingIndex, 1);
+      } else {
+        saved.push({
+          id: day.id,
+          verse: day.verse,
+          ref: day.ref,
+          quote: day.quote,
+          author: day.author,
+          dayOffset: day.dayOffset
+        });
+      }
+
+      localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
+      updateBookmarkBtnState();
+    }
+
+    function updateBookmarkBtnState() {
+      const day = DEVOTIONS[currentDayIndex];
+      const saved = getSavedItems();
+      const isSaved = saved.some(item => item.id === day.id);
+      
+      const icon = document.getElementById('bookmarkIcon');
+      const text = document.getElementById('bookmarkText');
+      if (isSaved) {
+        icon.innerText = '⭐';
+        text.innerText = 'Saved';
+      } else {
+        icon.innerText = '🔖';
+        text.innerText = 'Save';
+      }
+    }
+
+    function renderSavedLibrary() {
+      const container = document.getElementById('savedListContainer');
+      const saved = getSavedItems();
+
+      if (saved.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:0.95rem;">
+            No saved devotions yet. Tap the <strong>🔖 Save</strong> button while reading any daily word to keep it here in your library!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = saved.map((item, idx) => `
+        <div class="saved-item-card">
+          <div class="saved-item-ref">${item.ref}</div>
+          <div class="saved-item-verse">${item.verse}</div>
+          <div style="font-size:0.86rem; color:var(--text-muted); font-style:italic;">
+            ${item.quote} ${item.author ? `— ${item.author}` : ''}
+          </div>
+          <div class="saved-item-actions">
+            <button class="btn-text btn-read" onclick="jumpToSavedDay(${item.dayOffset})">Read Full Day ↗</button>
+            <button class="btn-text btn-delete" onclick="removeSavedItem(${idx})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeSavedItem(index) {
+      let saved = getSavedItems();
+      saved.splice(index, 1);
+      localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
+      renderSavedLibrary();
+      updateBookmarkBtnState();
+    }
+
+    function jumpToSavedDay(dayOffset) {
+      const targetIndex = DEVOTIONS.findIndex(d => d.dayOffset === dayOffset);
+      if (targetIndex > -1) {
+        currentDayIndex = targetIndex;
+        isReadingSavedEntry = true;
+        switchView('today');
+      }
+    }
+
+    /* =========================================================
+       NATIVE SHARE SYSTEM
+       ========================================================= */
+    function shareEntry() {
+      const day = DEVOTIONS[currentDayIndex];
+      const shareData = {
+        title: 'Speak Life Devotional',
+        text: `Today's Word on Speak Life:\n\n${day.verse} (${day.ref})\n\n"${day.quote}" — ${day.author || 'Speak Life'}\n\nRead today's full encouragement here:`,
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+        alert('Daily scripture, quote, and app link copied to clipboard!');
+      }
+    }
+
+    /* =========================================================
+       TOUCH SWIPING (LEFT / RIGHT)
        ========================================================= */
     let touchStartX = 0;
     let touchEndX = 0;
@@ -814,23 +1468,12 @@
 
     swipeZone.addEventListener('touchend', (e) => {
       touchEndX = e.changedTouches[0].screenX;
-      handleSwipe();
-    }, { passive: true });
-
-    function handleSwipe() {
-      const swipeThreshold = 55; // Minimum travel distance in pixels
       const diff = touchEndX - touchStartX;
-
-      if (Math.abs(diff) > swipeThreshold) {
-        if (diff < 0) {
-          // Swiped Left -> Advance to next day
-          navigateDay(1);
-        } else {
-          // Swiped Right -> Go back to previous day
-          navigateDay(-1);
-        }
+      if (Math.abs(diff) > 55) {
+        if (diff < 0) navigateDay(1);
+        else navigateDay(-1);
       }
-    }
+    }, { passive: true });
 
     /* =========================================================
        MEDITATION TIMER LOGIC
@@ -916,36 +1559,6 @@
         let displaySec = seconds < 10 ? '0' + seconds : seconds;
         display.innerText = `0:${displaySec}`;
       }
-    }
-
-    /* =========================================================
-       NATIVE SHARE SYSTEM
-       ========================================================= */
-    function shareEntry() {
-      const day = DEVOTIONS[currentDayIndex];
-      const shareData = {
-        title: 'Speak Life',
-        text: `${day.verse} - ${day.ref}\n\nRead today's encouragement on Speak Life:`,
-        url: window.location.href
-      };
-
-      if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-        alert('Daily encouragement copied to clipboard!');
-      }
-    }
-
-    /* =========================================================
-       SAVE / ARCHIVE ACTION
-       ========================================================= */
-    function saveToArchive() {
-      const saveBtnText = document.getElementById('saveBtnText');
-      saveBtnText.innerText = 'Saved! ✓';
-      setTimeout(() => {
-        saveBtnText.innerText = 'Save';
-      }, 2000);
     }
 
     // Initialize View
