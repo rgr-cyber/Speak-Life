@@ -513,7 +513,7 @@
     }
 
     /* =========================================================
-       SECONDARY HEADERS (Soft, Airier Pastel Pill Banners)
+       SECONDARY HEADERS (Balanced High-Contrast Pill Banners)
        ========================================================= */
     .view-container {
       display: none;
@@ -554,33 +554,34 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
 
-    /* 1. Saved Library: Fresh Mint-Teal */
+    /* 1. Saved Library: Balanced Sage-Teal */
     .banner-teal {
-      background: linear-gradient(135deg, #56B7AC 0%, #72CBC0 100%);
-      box-shadow: 0 6px 18px rgba(86, 183, 172, 0.22);
+      background: linear-gradient(135deg, #42A69A 0%, #5CBFB4 100%);
+      box-shadow: 0 6px 18px rgba(66, 166, 154, 0.22);
     }
 
-    /* 2. Bookstore: Soft Sky-Azure */
+    /* 2. Bookstore: Soft Sky-Marine */
     .banner-ocean {
-      background: linear-gradient(135deg, #53BDCE 0%, #78D5E5 100%);
-      box-shadow: 0 6px 18px rgba(83, 189, 206, 0.22);
+      background: linear-gradient(135deg, #3FAEC3 0%, #62CCE0 100%);
+      box-shadow: 0 6px 18px rgba(63, 174, 195, 0.22);
     }
 
-    /* 3. Wall Art: Gentle Warm Peach-Coral */
+    /* 3. Wall Art: Uplifting Warm Coral-Rose */
     .banner-red {
-      background: linear-gradient(135deg, #E88C84 0%, #F3A49C 100%);
-      box-shadow: 0 6px 18px rgba(232, 140, 132, 0.22);
+      background: linear-gradient(135deg, #E07870 0%, #EE9188 100%);
+      box-shadow: 0 6px 18px rgba(224, 120, 112, 0.22);
     }
 
+    /* Enlarged, Highly Legible Disclaimer Box */
     .disclaimer-box {
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.75);
       border: 1px dashed var(--border-crisp);
       padding: 12px 14px;
       border-radius: 12px;
       text-align: center;
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     /* SAVED LIST */
@@ -742,7 +743,7 @@
     }
 
     .art-btn-main {
-      background: #E88C84;
+      background: #E07870;
       color: #FFF;
       text-decoration: none;
       font-size: 0.96rem;
@@ -751,7 +752,7 @@
       border-radius: 25px;
       text-align: center;
       display: block;
-      box-shadow: 0 4px 14px rgba(232, 140, 132, 0.28);
+      box-shadow: 0 4px 14px rgba(224, 120, 112, 0.28);
       margin-top: 8px;
     }
 
@@ -872,7 +873,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: BOOKSTORE (Sky-Azure Banner) -->
+    <!-- VIEW 3: BOOKSTORE (Sky-Marine Banner) -->
     <section class="view-container" id="bookstoreView">
       <div class="vibrant-banner banner-ocean">
         <div class="banner-title">BOOKSTORE</div>
@@ -917,7 +918,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WALL ART (Warm Peach-Coral Banner) -->
+    <!-- VIEW 4: WALL ART (Warm Coral-Rose Banner) -->
     <section class="view-container" id="wallArtView">
       <div class="vibrant-banner banner-red">
         <div class="banner-title">INSPIRED FAITH PRINTS</div>
@@ -1001,6 +1002,9 @@
 
     const COLOR_BOOKSTORE = "#F4E8D1";
     const COLOR_WALL_ART = "#ECEFEF";
+
+    // Track active screen view
+    let activeView = 'today';
 
     /* =========================================================
        ROTATING DIVE-DEEPER RESOURCES (FOR PAST & SAVED DAYS)
@@ -1197,7 +1201,7 @@
         dateDisplay.innerText = formattedDate;
       }
 
-      // Breadcrumb control: Visible EXCLUSIVELY when reading a saved entry
+      // Breadcrumb control: Visible EXCLUSIVELY when actively reading a saved entry
       if (isReadingSavedEntry) {
         streakBadge.style.display = 'none';
         btnReturnSaved.style.display = 'inline-flex';
@@ -1327,6 +1331,9 @@
     }
 
     function navigateDay(direction) {
+      // Swipe and arrow navigation ONLY allowed on the devotional view
+      if (activeView !== 'today') return;
+
       isReadingSavedEntry = false;
       const newIndex = currentDayIndex + direction;
       if (newIndex >= 0 && newIndex < DEVOTIONS.length) {
@@ -1337,16 +1344,20 @@
     }
 
     /* =========================================================
-       VIEW ROUTING (Streamlined)
+       VIEW ROUTING
        ========================================================= */
     function switchView(viewName) {
+      activeView = viewName;
       if (viewName !== 'today') {
         isReadingSavedEntry = false;
       }
 
       const views = ['dailyFeedView', 'savedLibraryView', 'bookstoreView', 'wallArtView'];
       views.forEach(v => document.getElementById(v).style.display = 'none');
+      
+      // Unconditionally hide saved indicators and breadcrumb button
       document.getElementById('savedEntryPill').style.display = 'none';
+      document.getElementById('btnReturnSaved').style.display = 'none';
 
       const arrows = document.querySelectorAll('.nav-arrow');
       arrows.forEach(a => a.style.display = (viewName === 'today') ? 'flex' : 'none');
@@ -1507,7 +1518,7 @@
     }
 
     /* =========================================================
-       TOUCH SWIPING (LEFT / RIGHT)
+       TOUCH SWIPING (STRICTLY LOCKED TO DEVOTIONAL VIEW)
        ========================================================= */
     let touchStartX = 0;
     let touchEndX = 0;
@@ -1518,6 +1529,9 @@
     }, { passive: true });
 
     swipeZone.addEventListener('touchend', (e) => {
+      // Ignore all swiping unless on the devotional reading view
+      if (activeView !== 'today') return;
+
       touchEndX = e.changedTouches[0].screenX;
       const diff = touchEndX - touchStartX;
       if (Math.abs(diff) > 55) {
