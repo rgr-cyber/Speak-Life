@@ -96,7 +96,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* Breadcrumb Button: Appears EXCLUSIVELY when reading a saved devotion */
+    /* Breadcrumb Button: Appears ONLY when reading a saved entry */
     .btn-return-badge {
       background: var(--accent-sage);
       color: #FFF;
@@ -118,7 +118,7 @@
       transform: scale(1.02);
     }
 
-    /* High-contrast Utility Settings Button */
+    /* Settings Button */
     .settings-btn {
       width: 32px;
       height: 32px;
@@ -175,7 +175,7 @@
       margin-top: 5px;
     }
 
-    /* Saved Entry Highlight Indicator */
+    /* Saved Entry Highlight Pill */
     .saved-entry-indicator {
       display: none;
       justify-content: center;
@@ -195,7 +195,7 @@
     }
 
     /* =========================================================
-       SIDE NAVIGATION ARROWS (Frosted Glass on Mobile)
+       SIDE NAVIGATION ARROWS
        ========================================================= */
     .nav-arrow {
       position: fixed;
@@ -513,20 +513,20 @@
     }
 
     /* =========================================================
-       SECONDARY HEADERS (Balanced High-Contrast Pill Banners)
+       SECONDARY HEADERS & DISCLOSURES
        ========================================================= */
     .view-container {
       display: none;
       padding: 20px 18px;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
     .vibrant-banner {
       border-radius: 22px;
       padding: 18px 22px;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -554,29 +554,27 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
 
-    /* 1. Saved Library: Balanced Sage-Teal */
+    /* Banners */
     .banner-teal {
       background: linear-gradient(135deg, #42A69A 0%, #5CBFB4 100%);
       box-shadow: 0 6px 18px rgba(66, 166, 154, 0.22);
     }
 
-    /* 2. Bookstore: Soft Sky-Marine */
     .banner-ocean {
       background: linear-gradient(135deg, #3FAEC3 0%, #62CCE0 100%);
       box-shadow: 0 6px 18px rgba(63, 174, 195, 0.22);
     }
 
-    /* 3. Wall Art: Uplifting Warm Coral-Rose */
     .banner-red {
       background: linear-gradient(135deg, #E07870 0%, #EE9188 100%);
       box-shadow: 0 6px 18px rgba(224, 120, 112, 0.22);
     }
 
-    /* Enlarged, Highly Legible Disclaimer Box */
+    /* Disclaimer Box */
     .disclaimer-box {
       font-size: 0.88rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
       border: 1px dashed var(--border-crisp);
       padding: 12px 14px;
       border-radius: 12px;
@@ -642,8 +640,8 @@
       letter-spacing: 0.08em;
       color: #16281D;
       font-weight: 800;
-      margin-top: 18px;
-      margin-bottom: 4px;
+      margin-top: 14px;
+      margin-bottom: 2px;
     }
 
     .book-card {
@@ -655,7 +653,7 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: var(--shadow-soft);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .book-card-title {
@@ -688,7 +686,7 @@
       flex-direction: column;
       gap: 22px;
       margin-top: 4px;
-      margin-bottom: 12px;
+      margin-bottom: 6px;
     }
 
     .art-item-card {
@@ -753,7 +751,7 @@
       text-align: center;
       display: block;
       box-shadow: 0 4px 14px rgba(224, 120, 112, 0.28);
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     /* =========================================================
@@ -813,7 +811,7 @@
 </head>
 <body>
 
-  <!-- Side Navigation Chevrons (Frosted Glass on Mobile) -->
+  <!-- Side Navigation Chevrons -->
   <button class="nav-arrow nav-arrow-left" id="prevDayBtn" onclick="navigateDay(-1)" aria-label="Previous Day">‹</button>
   <button class="nav-arrow nav-arrow-right" id="nextDayBtn" onclick="navigateDay(1)" aria-label="Next Day">›</button>
 
@@ -880,6 +878,11 @@
         <div class="banner-subtitle">Curated Bibles & Resources To Strengthen Your Walk</div>
       </div>
 
+      <!-- New Amazon Disclaimer at Top of Bookstore -->
+      <div class="disclaimer-box">
+        As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
+      </div>
+
       <div class="bookstore-section-title">Study Bibles</div>
       <div class="book-card">
         <div class="book-card-title">The ESV Study Bible (Hardcover)</div>
@@ -912,10 +915,6 @@
         <div class="book-card-desc">A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</div>
         <a href="https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
-
-      <div class="disclaimer-box">
-        As an affiliate partner, Speak Life may earn a small commission from qualifying book purchases at zero extra cost to you.
-      </div>
     </section>
 
     <!-- VIEW 4: WALL ART (Warm Coral-Rose Banner) -->
@@ -925,7 +924,7 @@
         <div class="banner-subtitle">Scripture Art & Inspiring Decor For Your Home</div>
       </div>
 
-      <p style="font-size:0.92rem; color:var(--text-muted); text-align:center; line-height:1.4; margin-bottom:8px;">
+      <p style="font-size:0.92rem; color:var(--text-muted); text-align:center; line-height:1.4; margin-bottom:4px;">
         Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
       </p>
 
@@ -954,6 +953,11 @@
       <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" rel="noopener noreferrer" class="art-btn-main">
         🛍️ Explore The Entire Wall Art Collection on Etsy ↗
       </a>
+
+      <!-- New Wall Art Creator Disclaimer -->
+      <div class="disclaimer-box" style="margin-top: 10px;">
+        This link goes to an Etsy shop operated by the creator of the Speak Life app.
+      </div>
     </section>
 
     <!-- 7. FOOTER (Devotional Tab) -->
@@ -1201,7 +1205,7 @@
         dateDisplay.innerText = formattedDate;
       }
 
-      // Breadcrumb control: Visible EXCLUSIVELY when actively reading a saved entry
+      // Breadcrumb control: Visible ONLY when actively reading a saved entry
       if (isReadingSavedEntry) {
         streakBadge.style.display = 'none';
         btnReturnSaved.style.display = 'inline-flex';
@@ -1248,7 +1252,6 @@
       } else {
         let topCardHTML = '';
 
-        // If opened from Saved Library, always display the Amazon card for visual consistency!
         if (day.dayOffset === 0 && !isReadingSavedEntry) {
           topCardHTML = `
             <section class="instruction-card">
@@ -1282,6 +1285,11 @@
               <div class="dive-deeper-title">${res.title}</div>
               <div class="dive-deeper-desc">${res.desc}</div>
               <a href="${res.link}" target="_blank" rel="noopener noreferrer" class="dive-deeper-link">View on Amazon ↗</a>
+              
+              <!-- Amazon Associate Disclaimer for Past / Saved Recommendation Cards -->
+              <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.8rem; background: rgba(255,255,255,0.65);">
+                As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
+              </div>
             </section>
           `;
         }
@@ -1331,7 +1339,7 @@
     }
 
     function navigateDay(direction) {
-      // Swipe and arrow navigation ONLY allowed on the devotional view
+      // Swiping and arrows strictly locked to devotional view
       if (activeView !== 'today') return;
 
       isReadingSavedEntry = false;
@@ -1355,9 +1363,12 @@
       const views = ['dailyFeedView', 'savedLibraryView', 'bookstoreView', 'wallArtView'];
       views.forEach(v => document.getElementById(v).style.display = 'none');
       
-      // Unconditionally hide saved indicators and breadcrumb button
+      // Unconditionally hide saved indicators and breadcrumbs
       document.getElementById('savedEntryPill').style.display = 'none';
       document.getElementById('btnReturnSaved').style.display = 'none';
+
+      // Hide the header date on Saved, Bookstore, and Wall Art
+      document.getElementById('displayDate').style.display = (viewName === 'today') ? 'block' : 'none';
 
       const arrows = document.querySelectorAll('.nav-arrow');
       arrows.forEach(a => a.style.display = (viewName === 'today') ? 'flex' : 'none');
@@ -1529,7 +1540,7 @@
     }, { passive: true });
 
     swipeZone.addEventListener('touchend', (e) => {
-      // Ignore all swiping unless on the devotional reading view
+      // Ignore all swiping unless on devotional view
       if (activeView !== 'today') return;
 
       touchEndX = e.changedTouches[0].screenX;
