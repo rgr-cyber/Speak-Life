@@ -55,19 +55,19 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 85px;
+      padding-bottom: 90px;
     }
 
     /* =========================================================
        1. MAIN HEADER
        ========================================================= */
     header {
-      padding: 16px 18px 16px;
+      padding: 16px 20px 14px;
       border-bottom: 1.5px solid var(--border-crisp);
       background: transparent;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .header-top-bar {
@@ -76,6 +76,7 @@
       align-items: center;
       width: 100%;
       min-height: 32px;
+      padding: 2px 4px 0;
     }
 
     .top-badge-slot {
@@ -96,7 +97,6 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* Breadcrumb Button: Appears ONLY when reading a saved entry */
     .btn-return-badge {
       background: var(--accent-sage);
       color: #FFF;
@@ -110,33 +110,26 @@
       align-items: center;
       gap: 4px;
       box-shadow: var(--shadow-soft);
-      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-return-badge:hover {
-      background: #28412F;
-      transform: scale(1.02);
-    }
-
-    /* Settings Button */
+    /* Gear Button: Clean & Tucked Inwards */
     .settings-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border-crisp);
+      background: transparent;
+      border: none;
+      color: var(--accent-sage);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent-sage);
-      box-shadow: var(--shadow-soft);
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
+      padding: 4px;
+      margin-right: 6px;
+      margin-top: 4px;
+      transition: transform 0.15s ease, opacity 0.2s;
     }
 
     .settings-btn:hover {
-      background: #FFFFFF;
-      transform: scale(1.05);
+      transform: rotate(20deg);
+      opacity: 0.8;
     }
 
     .header-center-stack {
@@ -145,6 +138,7 @@
       align-items: center;
       text-align: center;
       width: 100%;
+      margin-top: 2px;
     }
 
     .brand-title {
@@ -157,9 +151,9 @@
     }
 
     .brand-subtitle {
-      font-size: 0.75rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.10em;
       color: var(--accent-gold);
       font-weight: 700;
       line-height: 1.25;
@@ -256,7 +250,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* 2. INSTRUCTION CARD (TODAY NON-SAVED ONLY) */
+    /* INSTRUCTION CARD */
     .instruction-card {
       background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
@@ -321,7 +315,7 @@
       margin-top: 1px;
     }
 
-    /* YELLOW-GOLD PAST & SAVED BOOK CARDS */
+    /* DIVE DEEPER CARD */
     .dive-deeper-card {
       background: #FEF9E7;
       border: 1.5px solid #F0DA8B;
@@ -362,7 +356,7 @@
       display: inline-block;
     }
 
-    /* 3. VERSE */
+    /* VERSE CARD */
     .verse-card {
       text-align: center;
     }
@@ -393,7 +387,7 @@
       line-height: 1.2;
     }
 
-    /* 4. PEPTALK */
+    /* PEPTALK */
     .encouragement-card {
       display: flex;
       flex-direction: column;
@@ -419,7 +413,7 @@
       font-size: 0.98rem;
     }
 
-    /* 5. QUOTE */
+    /* QUOTE */
     .quote-box {
       border-left: 5px solid var(--accent-gold);
       padding: 18px 20px 16px;
@@ -447,7 +441,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* 6. REFLECT */
+    /* REFLECT */
     .meditation-section {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -519,14 +513,14 @@
       display: none;
       padding: 20px 18px;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .vibrant-banner {
       border-radius: 22px;
       padding: 18px 22px;
       text-align: center;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -554,7 +548,6 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
     }
 
-    /* Banners */
     .banner-teal {
       background: linear-gradient(135deg, #42A69A 0%, #5CBFB4 100%);
       box-shadow: 0 6px 18px rgba(66, 166, 154, 0.22);
@@ -570,11 +563,12 @@
       box-shadow: 0 6px 18px rgba(224, 120, 112, 0.22);
     }
 
-    /* Disclaimer Box */
+    /* Sharp Black Disclaimer Text */
     .disclaimer-box {
       font-size: 0.88rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.8);
+      color: #000000 !important;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.85);
       border: 1px dashed var(--border-crisp);
       padding: 12px 14px;
       border-radius: 12px;
@@ -640,7 +634,7 @@
       letter-spacing: 0.08em;
       color: #16281D;
       font-weight: 800;
-      margin-top: 14px;
+      margin-top: 10px;
       margin-bottom: 2px;
     }
 
@@ -653,7 +647,6 @@
       flex-direction: column;
       gap: 8px;
       box-shadow: var(--shadow-soft);
-      margin-bottom: 4px;
     }
 
     .book-card-title {
@@ -677,16 +670,15 @@
       font-weight: 700;
       padding: 8px 16px;
       border-radius: 16px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     /* WALL ART STYLING */
     .art-showcase-grid {
       display: flex;
       flex-direction: column;
-      gap: 22px;
-      margin-top: 4px;
-      margin-bottom: 6px;
+      gap: 18px;
+      margin-top: 2px;
     }
 
     .art-item-card {
@@ -737,7 +729,7 @@
       font-weight: 700;
       padding: 8px 16px;
       border-radius: 16px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .art-btn-main {
@@ -751,11 +743,117 @@
       text-align: center;
       display: block;
       box-shadow: 0 4px 14px rgba(224, 120, 112, 0.28);
-      margin-top: 6px;
     }
 
     /* =========================================================
-       7. FOOTER
+       SETTINGS & INFO MODAL (Mirrors BST Design)
+       ========================================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .settings-modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalSlide 0.2s ease-out;
+    }
+
+    @keyframes modalSlide {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-crisp);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #8B263E; /* Matching BST Burgundy/Plum header tone */
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    .modal-body {
+      padding: 16px 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .modal-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #F0F4F2;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .modal-item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .modal-item-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .modal-item-icon {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-left: 10px;
+    }
+
+    /* =========================================================
+       7. FOOTER (Slimmed, Rounded, Safe-Area Padded)
        ========================================================= */
     .bottom-nav {
       position: fixed;
@@ -764,14 +862,16 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      height: 70px;
-      background: rgba(255, 255, 255, 0.96);
+      height: 64px;
+      background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       border-top: 1.5px solid var(--border-crisp);
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.04);
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding: 0 2px;
+      padding: 0 4px env(safe-area-inset-bottom, 6px);
       z-index: 100;
     }
 
@@ -783,7 +883,7 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-family: var(--font-sans);
       font-weight: 600;
       cursor: pointer;
@@ -806,7 +906,7 @@
       cursor: not-allowed !important;
     }
 
-    .nav-icon { font-size: 1.25rem; }
+    .nav-icon { font-size: 1.2rem; }
   </style>
 </head>
 <body>
@@ -825,15 +925,14 @@
             <span>🔥</span>
             <span id="streakCount">1 Day</span>
           </div>
-          <!-- Returns directly to Saved Library directory when reviewing a saved devotion -->
           <button class="btn-return-badge" id="btnReturnSaved" style="display:none;" onclick="switchView('saved')">
             ← Back to Saved
           </button>
         </div>
 
-        <!-- High-Contrast Vector SVG Gear -->
-        <button class="settings-btn" aria-label="Settings" onclick="alert('Settings Menu & Local Storage coming in future release.')">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Standalone Gear (Tucked In & Down) -->
+        <button class="settings-btn" id="openSettingsBtn" onclick="openSettingsModal()" aria-label="Settings and Info">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
@@ -847,7 +946,7 @@
       </div>
     </header>
 
-    <!-- CENTERED SAVED ENTRY PILL -->
+    <!-- SAVED ENTRY PILL -->
     <div class="saved-entry-indicator" id="savedEntryPill">
       <div class="saved-entry-pill">⭐ SAVED ENTRY ⭐</div>
     </div>
@@ -857,7 +956,7 @@
       <!-- Injected Dynamically -->
     </main>
 
-    <!-- VIEW 2: SAVED LIBRARY (Mint-Teal Banner) -->
+    <!-- VIEW 2: FAVORITES (SAVED LIBRARY) -->
     <section class="view-container" id="savedLibraryView">
       <div class="vibrant-banner banner-teal">
         <div class="banner-title">SAVED LIBRARY</div>
@@ -871,14 +970,13 @@
       </div>
     </section>
 
-    <!-- VIEW 3: BOOKSTORE (Sky-Marine Banner) -->
+    <!-- VIEW 3: BOOKSTORE -->
     <section class="view-container" id="bookstoreView">
       <div class="vibrant-banner banner-ocean">
         <div class="banner-title">BOOKSTORE</div>
         <div class="banner-subtitle">Curated Bibles & Resources To Strengthen Your Walk</div>
       </div>
 
-      <!-- New Amazon Disclaimer at Top of Bookstore -->
       <div class="disclaimer-box">
         As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
       </div>
@@ -917,19 +1015,23 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WALL ART (Warm Coral-Rose Banner) -->
+    <!-- VIEW 4: WALL ART -->
     <section class="view-container" id="wallArtView">
       <div class="vibrant-banner banner-red">
         <div class="banner-title">INSPIRED FAITH PRINTS</div>
         <div class="banner-subtitle">Scripture Art & Inspiring Decor For Your Home</div>
       </div>
 
-      <p style="font-size:0.92rem; color:var(--text-muted); text-align:center; line-height:1.4; margin-bottom:4px;">
+      <p style="font-size:1.02rem; font-weight:700; color:#000000; text-align:center; line-height:1.4;">
         Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
       </p>
 
+      <div class="disclaimer-box">
+        This link goes to an Etsy shop operated by the creator of the Speak Life app.
+      </div>
+
       <div class="art-showcase-grid">
-        <!-- Piece 1: Real Photo -->
+        <!-- Piece 1 -->
         <div class="art-item-card">
           <img src="./art1.jpg" alt="Be Of Good Cheer John 16:33 Art" class="art-img">
           <div class="art-item-body">
@@ -939,7 +1041,7 @@
           </div>
         </div>
 
-        <!-- Piece 2: Real Photo -->
+        <!-- Piece 2 -->
         <div class="art-item-card">
           <img src="./art2.jpg" alt="LOVE 1 Corinthians 13 Art" class="art-img">
           <div class="art-item-body">
@@ -953,14 +1055,84 @@
       <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" rel="noopener noreferrer" class="art-btn-main">
         🛍️ Explore The Entire Wall Art Collection on Etsy ↗
       </a>
-
-      <!-- New Wall Art Creator Disclaimer -->
-      <div class="disclaimer-box" style="margin-top: 10px;">
-        This link goes to an Etsy shop operated by the creator of the Speak Life app.
-      </div>
     </section>
 
-    <!-- 7. FOOTER (Devotional Tab) -->
+    <!-- SETTINGS & INFO MODAL (BST Style) -->
+    <div class="modal-overlay" id="settingsModal" onclick="closeSettingsModal(event)">
+      <div class="settings-modal-card" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title">Settings & Info</div>
+          <button class="modal-close-btn" onclick="closeSettingsModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-section-label">App Settings</div>
+          
+          <div class="modal-item-row" onclick="alert('App rating link will activate upon App Store launch!')">
+            <div>
+              <div class="modal-item-title">Rate the App ★★★★★</div>
+            </div>
+            <div class="modal-item-icon">↗</div>
+          </div>
+
+          <div class="modal-item-row" onclick="toggleReminderCheckbox()">
+            <div>
+              <div class="modal-item-title">Daily Reminders</div>
+              <div class="modal-item-desc">Receive gentle daily reminders to spend time in God's Word.</div>
+            </div>
+            <input type="checkbox" id="reminderCheckbox" style="cursor:pointer; width:18px; height:18px;">
+          </div>
+
+          <div class="modal-item-row" onclick="clearSavedDataConfirm()">
+            <div>
+              <div class="modal-item-title" style="color:#C24138;">Clear Saved Local Data</div>
+              <div class="modal-item-desc">Resets daily reading streak and saved bookmarks.</div>
+            </div>
+            <div class="modal-item-icon">🗑</div>
+          </div>
+
+          <div class="modal-section-label" style="margin-top:10px;">Policies & Disclosures</div>
+
+          <div class="modal-item-row" onclick="openOfflineCheckedLink('https://yourbrandplaceholder.com/privacy')">
+            <div>
+              <div class="modal-item-title">Privacy Policy</div>
+            </div>
+            <div class="modal-item-icon">↗</div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
+            <div class="modal-item-title">Affiliate & Shop Disclosures</div>
+            <div class="modal-item-desc">
+              Speak Life participates in affiliate partner programs with Amazon and Etsy, earning a small commission on qualifying purchases at no extra cost to you.
+            </div>
+          </div>
+
+          <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
+            <div class="modal-item-title">Copyright Notice</div>
+            <div class="modal-item-desc">
+              © 2025 Speak Life. All Scripture quotations are used for educational and devotional purposes.
+            </div>
+          </div>
+
+          <div class="modal-section-label" style="margin-top:10px;">Feedback & Contact</div>
+
+          <div class="modal-item-row" onclick="openOfflineCheckedLink('https://forms.google.com')">
+            <div>
+              <div class="modal-item-title">Send Feedback / Bug Report</div>
+            </div>
+            <div class="modal-item-icon">↗</div>
+          </div>
+
+          <div class="modal-item-row" onclick="openOfflineCheckedLink('mailto:support@yourdomain.com')">
+            <div>
+              <div class="modal-item-title">Support Email</div>
+            </div>
+            <div class="modal-item-icon">✉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. FOOTER (With "Save/Saved" & "Favorites") -->
     <nav class="bottom-nav">
       <button class="nav-item active" id="tabToday" onclick="switchView('today')">
         <span class="nav-icon">📖</span>
@@ -972,7 +1144,7 @@
       </button>
       <button class="nav-item" id="tabLibrary" onclick="switchView('saved')">
         <span class="nav-icon">📂</span>
-        <span>Saved</span>
+        <span>Favorites</span>
       </button>
       <button class="nav-item" id="tabBookstore" onclick="switchView('bookstore')">
         <span class="nav-icon">📚</span>
@@ -992,7 +1164,7 @@
 
   <script>
     /* =========================================================
-       PALETTES
+       PALETTES & THEMES
        ========================================================= */
     const DAY_THEME_COLORS = [
       "#F8F1E2", // Sunday: Warm Sunrise Linen
@@ -1007,47 +1179,43 @@
     const COLOR_BOOKSTORE = "#F4E8D1";
     const COLOR_WALL_ART = "#ECEFEF";
 
-    // Track active screen view
     let activeView = 'today';
 
-    /* =========================================================
-       ROTATING DIVE-DEEPER RESOURCES (FOR PAST & SAVED DAYS)
-       ========================================================= */
     const ROTATING_RESOURCES = [
       {
         tag: "📖 Dive Deeper Into God's Word",
         title: "The ESV Study Bible (Hardcover)",
-        desc: "Over 20,000 study notes, full-color maps, and theological commentary to anchor your daily reading.",
+        desc: "Over 20,000 study notes, full-color maps, and commentary to anchor your reading.",
         link: "https://www.amazon.com/s?k=ESV+Study+Bible"
       },
       {
         tag: "✍️ Prayer & Daily Reflection",
         title: "Daily Faith & Gratitude Prayer Journal",
-        desc: "A guided space to record scripture revelations and track what God is doing in your life.",
+        desc: "A guided space to record scripture revelations and track answered prayers.",
         link: "https://www.amazon.com/s?k=Christian+Prayer+Journal"
       },
       {
         tag: "📚 Recommended Christian Classic",
         title: "Mere Christianity — C.S. Lewis",
-        desc: "A foundational, articulate exploration of why faith in Christ transforms everything.",
+        desc: "A foundational exploration of why faith in Christ transforms everything.",
         link: "https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis"
       },
       {
         tag: "📖 Verse-By-Verse Commentary",
         title: "The MacArthur Study Bible (NKJV)",
-        desc: "Rich, uncompromised textual insights to unlock the historical depth of today's scripture.",
+        desc: "Rich, uncompromised textual insights to unlock the historical depth of Scripture.",
         link: "https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV"
       },
       {
         tag: "🌿 Spiritual Grounding",
         title: "The Pursuit of God — A.W. Tozer",
-        desc: "A spiritual compass for anyone desiring a deeper, unhurried relationship with the Creator.",
+        desc: "A spiritual compass for anyone desiring a deeper, unhurried walk with God.",
         link: "https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer"
       }
     ];
 
     /* =========================================================
-       LOCAL-TIME STREAK ENGINE
+       LOCAL-TIME STREAK ENGINE WITH WAKE-UP SENSOR
        ========================================================= */
     function updateAndGetStreak() {
       const now = new Date();
@@ -1078,7 +1246,16 @@
       return streak;
     }
 
-    const currentActiveStreak = updateAndGetStreak();
+    // Auto-advance streak when waking from phone sleep
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const streak = updateAndGetStreak();
+        const streakDisplay = document.getElementById('streakCount');
+        if (streakDisplay) {
+          streakDisplay.innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
+        }
+      }
+    });
 
     /* =========================================================
        DEVOTIONS QUEUE
@@ -1144,9 +1321,9 @@
         dayOffset: -2,
         verse: "“No weapon forged against you will prevail, and you will refute every tongue that accuses you.”",
         ref: "Isaiah 54:17",
-        p1: "<strong>Weapons may form, but heaven has decreed they cannot prosper.</strong> Trials and unexpected resistance will attempt to construct barriers in front of your destiny, but opposition is never proof of your defeat. It is merely confirmation that your divine purpose is genuine and threatening to the dark.",
-        p2: "Scripture teaches that you are heavily defended in Christ (<span class='scripture-citation'>Ephesians 6:11</span>). Accusations, delays, and spiritual sabotage must all bow before the covenant God has sealed over your household (<span class='scripture-citation'>Hebrews 13:20</span>). Refuse to let fear dictate your next step.",
-        p3: "Walk into your assignments with quiet, unwavering confidence. Under angelic defense (<span class='scripture-citation'>Psalm 91:11</span>), no opposition in this world possesses the authority to reverse the blessings and favor God has established over your life.",
+        p1: "<strong>Weapons may form, but heaven has decreed they cannot prosper.</strong> Trials and unexpected resistance will attempt to construct barriers in front of your destiny, but opposition is never proof of your defeat.",
+        p2: "Scripture teaches that you are heavily defended in Christ (<span class='scripture-citation'>Ephesians 6:11</span>). Accusations, delays, and spiritual sabotage must all bow before God's covenant (<span class='scripture-citation'>Hebrews 13:20</span>).",
+        p3: "Walk into your assignments with quiet confidence. Under angelic defense (<span class='scripture-citation'>Psalm 91:11</span>), no opposition possesses the authority to reverse God's favor over your life.",
         quote: "“God forgives you. You have to forgive yourself and continue to fight the good fight of faith.”",
         author: "R. Rowe"
       },
@@ -1155,9 +1332,9 @@
         dayOffset: -1,
         verse: "“For our struggle is not against flesh and blood, but against the rulers, against the authorities, against the powers of this dark world.”",
         ref: "Ephesians 6:12",
-        p1: "<strong>Stop fighting people.</strong> The individual who frustrated you or the circumstance that felt like a personal attack is not your true adversary. When you direct your spiritual energy toward human conflict, you leave the real battlefield unguarded.",
-        p2: "The enemy searches like a prowling lion, looking for moments when your guard is lowered (<span class='scripture-citation'>1 Peter 5:8</span>). He aims his arrows directly at your thought life, whispering that you are unloved, forgotten, or powerless to overcome.",
-        p3: "Stand firmly in your full spiritual armor today (<span class='scripture-citation'>Ephesians 6:13-17</span>). Forgive quickly, refuse to argue in the flesh, and take back dominion over the thoughts you entertain in your mind and soul.",
+        p1: "<strong>Stop fighting people.</strong> The individual who frustrated you or the circumstance that felt like a personal attack is not your true adversary. Direct your energy where it matters.",
+        p2: "The enemy searches like a prowling lion, looking for moments when your guard is lowered (<span class='scripture-citation'>1 Peter 5:8</span>). He aims arrows at your thought life, whispering that you are unloved.",
+        p3: "Stand firmly in your full spiritual armor today (<span class='scripture-citation'>Ephesians 6:13-17</span>). Forgive quickly, refuse to argue in the flesh, and take back dominion over the thoughts you entertain.",
         quote: "“We wrestle not against flesh and blood. The battle is in the mind, heart, and soul.”",
         author: "R. Rowe"
       },
@@ -1166,14 +1343,14 @@
         dayOffset: 0,
         verse: "“Whoever says to this mountain, ‘Be lifted up and thrown into the sea!’ and does not doubt in his heart, but believes that what he says is going to take place, it will be done for him.”",
         ref: "Mark 11:23",
-        p1: "<strong>You are not alone today.</strong> Life has a way of beating down on your spirit until you start agreeing with defeat, but your true identity was never decided by other people's opinions or your immediate circumstances. You are a child of God, fearfully and wonderfully made in His image (<span class='scripture-citation'>Psalm 139:14</span>). You carry authority in Him to call things that are not as though they were (<span class='scripture-citation'>Romans 4:17</span>).",
-        p2: "The power of life and death lives right in your tongue (<span class='scripture-citation'>Proverbs 18:21</span>). Use it today to speak life over your mind, your health, and your household. What thoughts are you entertaining in that quiet voice in the back of your mind? Cast down negative imaginations and meditate on what is authentic, noble, and worthy of praise (<span class='scripture-citation'>Philippians 4:8</span>). Believing starts in your thinking, and your thinking shapes your speech.",
-        p3: "Plant the seed of life and refuse to doubt. Command the mountains standing in your path to be cast into the sea (<span class='scripture-citation'>Matthew 17:20</span>). Trust that God's blessings are moving from the spiritual into the natural visible world right now. You’ve got this—because He has you.",
+        p1: "<strong>You are not alone today.</strong> Life has a way of beating down on your spirit until you start agreeing with defeat, but your true identity was never decided by other people's opinions. You are a child of God, fearfully and wonderfully made (<span class='scripture-citation'>Psalm 139:14</span>). You carry authority in Him (<span class='scripture-citation'>Romans 4:17</span>).",
+        p2: "The power of life and death lives right in your tongue (<span class='scripture-citation'>Proverbs 18:21</span>). Use it today to speak life over your mind, your health, and your household. Cast down negative imaginations and meditate on what is noble and authentic (<span class='scripture-citation'>Philippians 4:8</span>).",
+        p3: "Plant the seed of life and refuse to doubt. Command the mountains standing in your path to be cast into the sea (<span class='scripture-citation'>Matthew 17:20</span>). Trust that God's blessings are moving right now. You’ve got this—because He has you.",
         quote: "“Plant the seed of life and do not doubt.”",
         author: "R. Rowe"
       },
       {
-        id: "day-p1", // TOMORROW
+        id: "day-p1", // TOMORROW PREVIEW
         dayOffset: 1,
         verse: "“Let us run with perseverance the race marked out for us, fixing our eyes on Jesus, the pioneer and perfecter of faith.”",
         ref: "Hebrews 12:1-2",
@@ -1205,7 +1382,6 @@
         dateDisplay.innerText = formattedDate;
       }
 
-      // Breadcrumb control: Visible ONLY when actively reading a saved entry
       if (isReadingSavedEntry) {
         streakBadge.style.display = 'none';
         btnReturnSaved.style.display = 'inline-flex';
@@ -1215,7 +1391,8 @@
         savedEntryPill.style.display = 'none';
         if (day.dayOffset === 0) {
           streakBadge.style.display = 'inline-flex';
-          document.getElementById('streakCount').innerText = `${currentActiveStreak} Day${currentActiveStreak === 1 ? '' : 's'}`;
+          const streak = updateAndGetStreak();
+          document.getElementById('streakCount').innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
         } else {
           streakBadge.style.display = 'none';
         }
@@ -1237,8 +1414,9 @@
             <div class="verse-ref">${day.ref}</div>
           </section>
 
-          <div class="disclaimer-box" style="border:1.5px dashed var(--accent-gold); font-size:0.92rem; padding:16px;">
-            🔒 Tomorrow's full encouraging peptalk, personal quote, and 60-second silent meditation will unlock tomorrow morning. Rest in today's truth!
+          <!-- Sharp Black Notice -->
+          <div class="disclaimer-box" style="border:1.5px dashed var(--accent-gold); padding:16px;">
+            🔒 Tomorrow's full Encouraging Word, Quote Of The Day, and 60-second silent Reflection Meditation will unlock tomorrow morning. Rest in today's truth!
           </div>
 
           <section class="encouragement-card" style="filter:blur(5px); opacity:0.4; user-select:none;">
@@ -1286,8 +1464,7 @@
               <div class="dive-deeper-desc">${res.desc}</div>
               <a href="${res.link}" target="_blank" rel="noopener noreferrer" class="dive-deeper-link">View on Amazon ↗</a>
               
-              <!-- Amazon Associate Disclaimer for Past / Saved Recommendation Cards -->
-              <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.8rem; background: rgba(255,255,255,0.65);">
+              <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.8rem; background: rgba(255,255,255,0.7);">
                 As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
               </div>
             </section>
@@ -1297,27 +1474,23 @@
         container.innerHTML = `
           ${topCardHTML}
 
-          <!-- 3. VERSE -->
           <section class="content-card verse-card">
             <div class="verse-label">Today's Living Word Encouragement</div>
             <div class="verse-text">${day.verse}</div>
             <div class="verse-ref">${day.ref}</div>
           </section>
 
-          <!-- 4. PEPTALK -->
           <section class="encouragement-card">
             <p>${day.p1}</p>
             <p>${day.p2}</p>
             <p>${day.p3}</p>
             
-            <!-- 5. QUOTE -->
             <div class="quote-box">
               <div class="quote-text">${day.quote}</div>
               ${day.author ? `<div class="quote-author">— ${day.author}</div>` : ''}
             </div>
           </section>
 
-          <!-- 6. REFLECT -->
           <section class="meditation-section">
             <div class="meditation-heading">
               60 Seconds of Silent Meditation<br>on Today's Scripture
@@ -1339,7 +1512,6 @@
     }
 
     function navigateDay(direction) {
-      // Swiping and arrows strictly locked to devotional view
       if (activeView !== 'today') return;
 
       isReadingSavedEntry = false;
@@ -1363,11 +1535,10 @@
       const views = ['dailyFeedView', 'savedLibraryView', 'bookstoreView', 'wallArtView'];
       views.forEach(v => document.getElementById(v).style.display = 'none');
       
-      // Unconditionally hide saved indicators and breadcrumbs
       document.getElementById('savedEntryPill').style.display = 'none';
       document.getElementById('btnReturnSaved').style.display = 'none';
 
-      // Hide the header date on Saved, Bookstore, and Wall Art
+      // Header date hidden on non-devotional views
       document.getElementById('displayDate').style.display = (viewName === 'today') ? 'block' : 'none';
 
       const arrows = document.querySelectorAll('.nav-arrow');
@@ -1442,7 +1613,6 @@
       const icon = document.getElementById('bookmarkIcon');
       const text = document.getElementById('bookmarkText');
 
-      // Visibly disable Save on Tomorrow's locked preview
       if (day && day.isLocked) {
         bookmarkTab.classList.add('disabled-tab');
         icon.innerText = '🔖';
@@ -1470,7 +1640,7 @@
 
       if (saved.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center; padding:30px 10px; color:var(--text-muted); font-size:0.95rem;">
+          <div style="text-align:center; padding:30px 10px; color:#000000; font-size:0.95rem; font-weight:500;">
             No saved devotions yet. Tap the <strong>🔖 Save</strong> button while reading any daily word to keep it here in your library!
           </div>
         `;
@@ -1510,13 +1680,51 @@
     }
 
     /* =========================================================
+       SETTINGS & INFO MODAL HANDLERS
+       ========================================================= */
+    function openSettingsModal() {
+      document.getElementById('settingsModal').style.display = 'flex';
+    }
+
+    function closeSettingsModal(e) {
+      if (!e || e.target.id === 'settingsModal' || e.target.classList.contains('modal-close-btn')) {
+        document.getElementById('settingsModal').style.display = 'none';
+      }
+    }
+
+    function toggleReminderCheckbox() {
+      const cb = document.getElementById('reminderCheckbox');
+      cb.checked = !cb.checked;
+      alert(cb.checked ? 'Daily reminders enabled for 7:00 AM!' : 'Daily reminders disabled.');
+    }
+
+    function clearSavedDataConfirm() {
+      if (confirm('Are you sure you want to reset your daily reading streak and remove all saved favorites?')) {
+        localStorage.removeItem('speakLife_streak');
+        localStorage.removeItem('speakLife_lastVisit');
+        localStorage.removeItem('speakLife_savedItems');
+        alert('All local data cleared.');
+        location.reload();
+      }
+    }
+
+    // Friendly offline check for external links
+    function openOfflineCheckedLink(url) {
+      if (!navigator.onLine) {
+        alert('You are currently offline. Please connect to Wi-Fi or cellular data to open this external link.');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =========================================================
        NATIVE SHARE SYSTEM
        ========================================================= */
     function shareEntry() {
       const day = DEVOTIONS[currentDayIndex];
       const shareData = {
         title: 'Speak Life Devotional',
-        text: `Today's Word on Speak Life:\n\n${day.verse} (${day.ref})\n\n"${day.quote}" — ${day.author || 'Speak Life'}\n\nRead today's full encouragement here:`,
+        text: `Today's Word on Speak Life:\n\n${day.verse} (${day.ref})\n\n"${day.quote}" — ${day.author || 'Speak Life'}\n\nRead today's encouragement here:`,
         url: window.location.href
       };
 
@@ -1529,7 +1737,7 @@
     }
 
     /* =========================================================
-       TOUCH SWIPING (STRICTLY LOCKED TO DEVOTIONAL VIEW)
+       TOUCH SWIPING (DEVOTIONAL VIEW ONLY)
        ========================================================= */
     let touchStartX = 0;
     let touchEndX = 0;
@@ -1540,7 +1748,6 @@
     }, { passive: true });
 
     swipeZone.addEventListener('touchend', (e) => {
-      // Ignore all swiping unless on devotional view
       if (activeView !== 'today') return;
 
       touchEndX = e.changedTouches[0].screenX;
