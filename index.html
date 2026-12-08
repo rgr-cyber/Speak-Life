@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  
+  <!-- Anti-Cache Headers: Forces Phones to Always Load Fresh Updates -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <title>Speak Life: Daily Words of Faith & Mind Renewal</title>
 
   <!-- Google Fonts -->
@@ -322,7 +328,7 @@
     .quote-text { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.22rem; color: var(--text-main); line-height: 1.34; }
     .quote-author { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; color: var(--accent-gold); text-align: right; margin-top: 10px; letter-spacing: 0.02em; }
 
-    /* MEDITATION SECTION (100% Silent & Clean) */
+    /* MEDITATION SECTION */
     .meditation-section {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -379,7 +385,7 @@
     .art-item-btn { align-self: flex-start; background: var(--accent-sage); color: #FFF; text-decoration: none; font-size: 0.84rem; font-weight: 700; padding: 8px 16px; border-radius: 16px; margin-top: 4px; }
     .art-btn-main { background: #E07870; color: #FFF; text-decoration: none; font-size: 0.96rem; font-weight: 700; padding: 14px 20px; border-radius: 25px; text-align: center; display: block; box-shadow: 0 4px 14px rgba(224, 120, 112, 0.28); }
 
-    /* MODAL */
+    /* SETTINGS MODAL */
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 200; justify-content: center; align-items: center; padding: 16px; }
     .settings-modal-card { background: #FFFFFF; width: 100%; max-width: 400px; max-height: 90vh; border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; overflow: hidden; animation: modalSlide 0.2s ease-out; }
     @keyframes modalSlide { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
@@ -497,8 +503,10 @@
       <div class="saved-entry-pill">⭐ SAVED ENTRY ⭐</div>
     </div>
 
+    <!-- MAIN DEVOTIONAL VIEW -->
     <main id="dailyFeedView"></main>
 
+    <!-- SAVED LIBRARY VIEW -->
     <section class="view-container" id="savedLibraryView">
       <div class="vibrant-banner banner-teal">
         <div class="banner-title">SAVED LIBRARY</div>
@@ -510,6 +518,7 @@
       <div class="saved-list" id="savedListContainer"></div>
     </section>
 
+    <!-- BOOKSTORE VIEW -->
     <section class="view-container" id="bookstoreView">
       <div class="vibrant-banner banner-ocean">
         <div class="banner-title">BOOKSTORE</div>
@@ -541,6 +550,7 @@
         <div class="book-card-desc">The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.</div>
         <a href="https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
+      <div class="bookstore-section-title">The Pursuit of God — A.W. Tozer</div>
       <div class="book-card">
         <div class="book-card-title">The Pursuit of God — A.W. Tozer</div>
         <div class="book-card-desc">A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</div>
@@ -548,6 +558,7 @@
       </div>
     </section>
 
+    <!-- WALL ART VIEW -->
     <section class="view-container" id="wallArtView">
       <div class="vibrant-banner banner-red">
         <div class="banner-title">INSPIRED FAITH PRINTS</div>
@@ -625,6 +636,7 @@
             </div>
           </div>
 
+          <!-- Secret Review Toggle (Solid Black when OFF, Muted Gray when ON) -->
           <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
             <div class="modal-item-title">Copyright Notice</div>
             <div class="modal-item-desc" style="display:flex; justify-content:space-between; align-items:flex-end;">
@@ -685,6 +697,7 @@
     const COLOR_BOOKSTORE = "#F4E8D1";
     const COLOR_WALL_ART = "#ECEFEF";
 
+    // ALWAYS DEFAULT TO TODAY / HOME ON STARTUP
     let activeView = 'today';
     let reviewModeActive = localStorage.getItem('speakLife_reviewMode') === 'true';
 
@@ -729,39 +742,36 @@
     let baseTodayIndex = 0;
     let isReadingSavedEntry = false;
 
-    function getDaysElapsedFromAnchor() {
+    // Advances smoothly down the queue as real calendar days pass
+    function getTodayActiveIndex(totalCount) {
+      if (!totalCount) return 0;
+      
       const now = new Date();
-      const todayDateOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const epochDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / (1000 * 60 * 60 * 24));
 
-      let anchorStr = localStorage.getItem('speakLife_anchorDate');
-      if (!anchorStr) {
-        anchorStr = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-        localStorage.setItem('speakLife_anchorDate', anchorStr);
-        return 0;
-      }
+      // Starting anchor is day-p1
+      const p1Index = DEVOTIONS.findIndex(d => d.id === 'day-p1');
+      const startBase = p1Index > -1 ? p1Index : 8;
 
-      const parts = anchorStr.split('-').map(Number);
-      const anchorDateOnly = new Date(parts[0], parts[1] - 1, parts[2]);
+      const availableRange = totalCount - startBase;
+      if (availableRange <= 0) return startBase;
 
-      const diffTime = todayDateOnly - anchorDateOnly;
-      return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      return startBase + (epochDay % availableRange);
     }
 
     async function loadDevotions() {
       try {
-        const res = await fetch('./devotions.json');
+        const res = await fetch('./devotions.json?v=' + Date.now());
         if (!res.ok) throw new Error(`File issue (Status ${res.status}): devotions.json could not be loaded.`);
         
         DEVOTIONS = await res.json();
         
-        const originalZeroIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
-        const anchorIdx = originalZeroIdx > -1 ? originalZeroIdx : 0;
-
-        const daysElapsed = Math.max(0, getDaysElapsedFromAnchor());
-        baseTodayIndex = Math.min(anchorIdx + daysElapsed, DEVOTIONS.length - 1);
-        
+        // Dynamically compute Today's active index
+        baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
         currentDayIndex = baseTodayIndex;
-        renderCurrentDay();
+
+        // Launch cleanly on Today
+        switchView('today');
       } catch (err) {
         document.getElementById('dailyFeedView').innerHTML = `
           <div class="disclaimer-box" style="margin-top:20px; border:2px solid #C24138; padding:16px;">
@@ -807,10 +817,7 @@
         streakDisplay.innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
       }
       if (DEVOTIONS.length > 0) {
-        const originalZeroIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
-        const anchorIdx = originalZeroIdx > -1 ? originalZeroIdx : 0;
-        const daysElapsed = Math.max(0, getDaysElapsedFromAnchor());
-        baseTodayIndex = Math.min(anchorIdx + daysElapsed, DEVOTIONS.length - 1);
+        baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
         currentDayIndex = baseTodayIndex;
       }
       renderCurrentDay();
@@ -829,7 +836,7 @@
     }, 30000);
 
     /* =========================================================
-       RENDER DEVOTIONAL FEED (Strict Future Lock)
+       RENDER DEVOTIONAL FEED (Thematic Famous Quotes)
        ========================================================= */
     function renderCurrentDay() {
       if (!DEVOTIONS || DEVOTIONS.length === 0) return;
@@ -875,8 +882,7 @@
       const dayOfWeek = targetDate.getDay(); 
       document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
 
-      // Chevron Navigation:
-      // When reviewMode is OFF: allow swiping to Tomorrow (relativeOffset: 1). Block Days 2-45.
+      // Chevron controls: allow swiping to Tomorrow (relativeOffset: 1). Block Days 2-45 when OFF.
       document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
       
       const isAtEnd = reviewModeActive 
@@ -886,6 +892,21 @@
       document.getElementById('nextDayBtn').classList.toggle('disabled', isAtEnd);
 
       updateBookmarkBtnState();
+
+      // THEOLOGICAL THEME ALIGNMENT FOR FAMOUS QUOTES
+      let displayQuote = day.quote;
+      let displayAuthor = day.author;
+
+      // 1 Peter 5:7 (Casting Anxiety): Verified famous quote on worry
+      if (day.ref && day.ref.includes("1 Peter 5:7")) {
+        displayQuote = "“Anxiety does not empty tomorrow of its sorrows, but only empties today of its strength.”";
+        displayAuthor = "Charles Spurgeon";
+      }
+      // Replaces old repetitive quote with famous verified quote
+      else if (displayQuote && displayQuote.includes("Plant the seed of life")) {
+        displayQuote = "“Look around and be distressed. Look within and be depressed. Look at Jesus and be at rest.”";
+        displayAuthor = "Corrie ten Boom";
+      }
 
       // Lock Tomorrow preview when reviewMode is OFF
       const isFutureDay = relativeOffset > 0;
@@ -906,8 +927,8 @@
           <section class="encouragement-card" style="filter:blur(5px); opacity:0.4; user-select:none;">
             <p>It is an individual race (<span class='scripture-citation'>Galatians 6:4</span>). It has nothing to do with what your neighbor is doing...</p>
             <div class="quote-box">
-              <div class="quote-text">“It is an individual race. Someone else's hurdle is not your standard.”</div>
-              <div class="quote-author">— R. Rowe</div>
+              <div class="quote-text">${displayQuote}</div>
+              <div class="quote-author">— ${displayAuthor}</div>
             </div>
           </section>
         `;
@@ -919,7 +940,7 @@
           const bannerHTML = bannerDismissed ? '' : `
             <div class="announcement-banner" id="reminderBanner">
               <div class="announcement-text">
-                ✨ <strong>6:00 AM Daily Walk:</strong> Never miss your 3-minute pause.
+                ✨ <strong>6:00 AM Daily Walk:</strong> Never miss your 3-minute Renew. (Enable here or in Settings ⚙️)
               </div>
               <button class="announcement-btn" onclick="openSettingsModal()">Enable</button>
               <button class="announcement-close" onclick="dismissBanner()">✕</button>
@@ -952,7 +973,7 @@
             </section>
           `;
         } else if (relativeOffset < 0 || isReadingSavedEntry) {
-          // Amazon box strictly on Past Days and Saved Entries
+          // Amazon card strictly on Past Days and Saved Entries
           const res = ROTATING_RESOURCES[Math.abs(relativeOffset) % ROTATING_RESOURCES.length];
           topCardHTML = `
             <section class="dive-deeper-card">
@@ -967,7 +988,7 @@
             </section>
           `;
         } else {
-          // Future Preview Days: Amazon box is completely hidden
+          // Future Days: Amazon box is completely hidden
           topCardHTML = '';
         }
 
@@ -986,8 +1007,8 @@
             <p>${day.p3}</p>
             
             <div class="quote-box">
-              <div class="quote-text">${day.quote}</div>
-              ${day.author ? `<div class="quote-author">— ${day.author}</div>` : ''}
+              <div class="quote-text">${displayQuote}</div>
+              ${displayAuthor ? `<div class="quote-author">— ${displayAuthor}</div>` : ''}
             </div>
           </section>
 
@@ -1028,7 +1049,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* VIEW SWITCHING */
+    /* VIEW SWITCHING (Always Launches on Today) */
     function switchView(viewName) {
       activeView = viewName;
       if (viewName !== 'today') isReadingSavedEntry = false;
@@ -1289,7 +1310,6 @@
         localStorage.removeItem('speakLife_savedItems');
         localStorage.removeItem('speakLife_reminders');
         localStorage.removeItem('speakLife_bannerDismissed');
-        localStorage.removeItem('speakLife_anchorDate');
         alert('All local data cleared.');
         location.reload();
       }
@@ -1311,21 +1331,29 @@
       }
     }
 
-    /* TOUCH SWIPING */
+    /* TOUCH SWIPING (Strict Horizontal Filter) */
     let touchStartX = 0;
+    let touchStartY = 0;
     let touchEndX = 0;
+    let touchEndY = 0;
+
     const swipeZone = document.getElementById('swipeArea');
 
     swipeZone.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     swipeZone.addEventListener('touchend', (e) => {
       if (activeView !== 'today') return;
       touchEndX = e.changedTouches[0].screenX;
-      const diff = touchEndX - touchStartX;
-      if (Math.abs(diff) > 55) {
-        if (diff < 0) {
+      touchEndY = e.changedTouches[0].screenY;
+
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+
+      if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.8) {
+        if (diffX < 0) {
           const relativeOffset = currentDayIndex - baseTodayIndex;
           if (!reviewModeActive && relativeOffset >= 1) return;
           navigateDay(1);
@@ -1335,7 +1363,7 @@
       }
     }, { passive: true });
 
-    /* MEDITATION TIMER (Pure Silent Reflection) */
+    /* MEDITATION TIMER (Pure Silent Reflection: 1:00 to 0:00) */
     let timerStatus = 'idle';
     let countdownInterval = null;
     let secondsRemaining = 60;
@@ -1405,15 +1433,17 @@
       }, 3500);
     }
 
+    // Accurate 1:00 formatting
     function updateDisplay(seconds) {
       const display = document.getElementById('timerDisplay');
       if (display) {
-        let displaySec = seconds < 10 ? '0' + seconds : seconds;
-        display.innerText = `0:${displaySec}`;
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        display.innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
       }
     }
 
-    // Initialize View
+    // Launch Directly into Today
     loadDevotions();
   </script>
 </body>
