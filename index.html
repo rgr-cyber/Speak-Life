@@ -47,7 +47,7 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 110px; /* Room for floating rounded footer */
+      padding-bottom: 110px;
     }
 
     /* HEADER */
@@ -338,7 +338,7 @@
     }
 
     .meditation-heading { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; line-height: 1.3; }
-    .meditation-timer-display { font-size: 2rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; transition: transform 0.2s; }
+    .meditation-timer-display { font-size: 2rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; transition: transform 0.25s ease; }
     .timer-buttons-row { display: flex; gap: 8px; width: 100%; max-width: 320px; }
     .meditation-btn { flex: 1; background: var(--accent-sage); color: #FFF; border: none; padding: 11px 14px; border-radius: 20px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
     .meditation-btn.paused { background: var(--accent-gold); }
@@ -398,41 +398,39 @@
     .modal-item-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
     .modal-item-icon { font-size: 1.1rem; color: var(--text-muted); margin-left: 10px; }
 
-    /* SECRET REVIEW MODE: SOLID TRUE BLACK WHEN OFF, MUTED GRAY WHEN ON */
+    /* SECRET REVIEW MODE */
     .secret-box {
       display: inline-block;
       width: 10px;
       height: 10px;
-      background-color: #000000; /* Solid Black when Review Mode is OFF */
+      background-color: #000000;
       margin-left: 6px;
       vertical-align: middle;
       cursor: pointer;
       border-radius: 1px;
-      opacity: 1.0; /* 100% Solid Black */
+      opacity: 1.0;
       transition: background-color 0.2s ease, opacity 0.2s ease;
       flex-shrink: 0;
     }
     .secret-box.active {
-      background-color: #A0A0A0; /* Muted Gray when Review Mode is ON */
+      background-color: #A0A0A0;
       opacity: 0.35;
     }
 
-    /* =========================================================
-       FLOATING ROUNDED ISLAND FOOTER (Never Cut Off)
-       ========================================================= */
+    /* FLOATING ROUNDED FOOTER */
     .bottom-nav {
       position: fixed;
       bottom: max(10px, env(safe-area-inset-bottom, 10px));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 24px); /* Brought in 12px on left & right */
+      width: calc(100% - 24px);
       max-width: 456px;
       height: 66px;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid var(--border-crisp);
-      border-radius: 24px; /* Fully rounded all 4 corners */
+      border-radius: 24px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       display: flex;
       justify-content: space-around;
@@ -502,10 +500,8 @@
       <div class="saved-entry-pill">⭐ SAVED ENTRY ⭐</div>
     </div>
 
-    <!-- VIEW 1: DEVOTIONAL FEED -->
     <main id="dailyFeedView"></main>
 
-    <!-- VIEW 2: FAVORITES -->
     <section class="view-container" id="savedLibraryView">
       <div class="vibrant-banner banner-teal">
         <div class="banner-title">SAVED LIBRARY</div>
@@ -517,44 +513,37 @@
       <div class="saved-list" id="savedListContainer"></div>
     </section>
 
-    <!-- VIEW 3: BOOKSTORE -->
     <section class="view-container" id="bookstoreView">
       <div class="vibrant-banner banner-ocean">
         <div class="banner-title">BOOKSTORE</div>
         <div class="banner-subtitle">Curated Bibles & Resources To Strengthen Your Walk</div>
       </div>
-
       <div class="disclaimer-box">
         As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
       </div>
-
       <div class="bookstore-section-title">Study Bibles</div>
       <div class="book-card">
         <div class="book-card-title">The ESV Study Bible (Hardcover)</div>
         <div class="book-card-desc">Comprehensive study notes, maps, and commentary designed to help you understand Scripture in deep, accessible detail.</div>
         <a href="https://www.amazon.com/s?k=ESV+Study+Bible" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
-
       <div class="book-card">
         <div class="book-card-title">The MacArthur Study Bible (NKJV)</div>
         <div class="book-card-desc">Uncompromising verse-by-verse theological explanations from one of the most trusted pastors of our generation.</div>
         <a href="https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
-
       <div class="bookstore-section-title">Prayer & Reflection</div>
       <div class="book-card">
         <div class="book-card-title">Daily Faith & Prayer Gratitude Journal</div>
         <div class="book-card-desc">A guided space to record what God is speaking to your heart, track answers to prayer, and renew your thoughts daily.</div>
         <a href="https://www.amazon.com/s?k=Christian+Prayer+Journal" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
-
       <div class="bookstore-section-title">Additional Books</div>
       <div class="book-card">
         <div class="book-card-title">Mere Christianity — C.S. Lewis</div>
         <div class="book-card-desc">The timeless classic laying out the common ground upon which all of those who have borne the name of Christian stand together.</div>
         <a href="https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
-
       <div class="book-card">
         <div class="book-card-title">The Pursuit of God — A.W. Tozer</div>
         <div class="book-card-desc">A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</div>
@@ -562,21 +551,17 @@
       </div>
     </section>
 
-    <!-- VIEW 4: WALL ART -->
     <section class="view-container" id="wallArtView">
       <div class="vibrant-banner banner-red">
         <div class="banner-title">INSPIRED FAITH PRINTS</div>
         <div class="banner-subtitle">Scripture Art & Inspiring Decor For Your Home</div>
       </div>
-
       <p style="font-size:1.02rem; font-weight:700; color:#000000; text-align:center; line-height:1.4;">
         Surround your living room, office, or prayer space with God’s truth. Every print is handcrafted to remind your household of His promises.
       </p>
-
       <div class="disclaimer-box">
         This link goes to an Etsy shop operated by the creator of the Speak Life app.
       </div>
-
       <div class="art-showcase-grid">
         <div class="art-item-card">
           <img src="./art1.jpg" alt="Be Of Good Cheer John 16:33 Art" class="art-img">
@@ -586,7 +571,6 @@
             <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy ↗</a>
           </div>
         </div>
-
         <div class="art-item-card">
           <img src="./art2.jpg" alt="LOVE 1 Corinthians 13 Art" class="art-img">
           <div class="art-item-body">
@@ -596,7 +580,6 @@
           </div>
         </div>
       </div>
-
       <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" rel="noopener noreferrer" class="art-btn-main">
         🛍️ Explore The Entire Wall Art Collection on Etsy ↗
       </a>
@@ -645,7 +628,6 @@
             </div>
           </div>
 
-          <!-- Secret Review Mode (Solid True Black when OFF, Muted Gray when ON) -->
           <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
             <div class="modal-item-title">Copyright Notice</div>
             <div class="modal-item-desc" style="display:flex; justify-content:space-between; align-items:flex-end;">
@@ -669,7 +651,7 @@
       </div>
     </div>
 
-    <!-- FLOATING ROUNDED ISLAND FOOTER (Never Cut Off) -->
+    <!-- FLOATING ROUNDED FOOTER -->
     <nav class="bottom-nav">
       <button class="nav-item active" id="tabToday" onclick="switchView('today')">
         <span class="nav-icon">📖</span>
@@ -746,11 +728,31 @@
     ];
 
     /* =========================================================
-       DATA LOADER
+       DYNAMIC ADVANCING DEVOTIONS ENGINE
        ========================================================= */
     let DEVOTIONS = [];
     let currentDayIndex = 0;
+    let baseTodayIndex = 0;
     let isReadingSavedEntry = false;
+
+    // Calculates real calendar days elapsed from initial anchor date
+    function getDaysElapsedFromAnchor() {
+      const now = new Date();
+      const todayDateOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      let anchorStr = localStorage.getItem('speakLife_anchorDate');
+      if (!anchorStr) {
+        anchorStr = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        localStorage.setItem('speakLife_anchorDate', anchorStr);
+        return 0;
+      }
+
+      const parts = anchorStr.split('-').map(Number);
+      const anchorDateOnly = new Date(parts[0], parts[1] - 1, parts[2]);
+
+      const diffTime = todayDateOnly - anchorDateOnly;
+      return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    }
 
     async function loadDevotions() {
       try {
@@ -759,8 +761,15 @@
         
         DEVOTIONS = await res.json();
         
-        const todayIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
-        currentDayIndex = todayIdx > -1 ? todayIdx : 0;
+        // Find default original Day 0 index in file
+        const originalZeroIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
+        const anchorIdx = originalZeroIdx > -1 ? originalZeroIdx : 0;
+
+        // Daily progression: advance Today index forward as real calendar days pass
+        const daysElapsed = Math.max(0, getDaysElapsedFromAnchor());
+        baseTodayIndex = Math.min(anchorIdx + daysElapsed, DEVOTIONS.length - 1);
+        
+        currentDayIndex = baseTodayIndex;
         renderCurrentDay();
       } catch (err) {
         document.getElementById('dailyFeedView').innerHTML = `
@@ -772,7 +781,7 @@
       }
     }
 
-    /* STREAK ENGINE WITH AUTOMATIC MIDNIGHT ROLLOVER */
+    /* STREAK ENGINE */
     function updateAndGetStreak() {
       const now = new Date();
       const localDateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -800,12 +809,19 @@
       return streak;
     }
 
-    // Auto-update calendar and streak on phone wake-up or midnight crossover
     function refreshOnWake() {
       const streak = updateAndGetStreak();
       const streakDisplay = document.getElementById('streakCount');
       if (streakDisplay) {
         streakDisplay.innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
+      }
+      // Re-anchor Today when midnight crossed
+      if (DEVOTIONS.length > 0) {
+        const originalZeroIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
+        const anchorIdx = originalZeroIdx > -1 ? originalZeroIdx : 0;
+        const daysElapsed = Math.max(0, getDaysElapsedFromAnchor());
+        baseTodayIndex = Math.min(anchorIdx + daysElapsed, DEVOTIONS.length - 1);
+        currentDayIndex = baseTodayIndex;
       }
       renderCurrentDay();
     }
@@ -815,7 +831,6 @@
     });
     window.addEventListener('focus', refreshOnWake);
 
-    // Periodic check for phone screens left on past 12:00 midnight
     setInterval(() => {
       const now = new Date();
       if (now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() < 35) {
@@ -824,7 +839,7 @@
     }, 30000);
 
     /* =========================================================
-       MOBILE-READY AUDIO & HAPTICS (Start = 1, End = 3)
+       AUDIO CHIMES & HAPTICS (Optimized for iPhone & Mobile)
        ========================================================= */
     function isSoundEnabled() { return localStorage.getItem('speakLife_sound') === 'true'; }
     function isVibrateEnabled() { return localStorage.getItem('speakLife_vibrate') === 'true'; }
@@ -844,31 +859,34 @@
       if (cb) cb.checked = !cur;
     }
 
-    // Warms up and unlocks mobile browser audio engine on first tap
     function unlockMobileAudio() {
       try {
         if (!mobileAudioCtx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          mobileAudioCtx = new AudioCtx();
+          if (AudioCtx) mobileAudioCtx = new AudioCtx();
         }
-        if (mobileAudioCtx.state === 'suspended') {
+        if (mobileAudioCtx && mobileAudioCtx.state === 'suspended') {
           mobileAudioCtx.resume();
         }
       } catch (e) {}
     }
 
-    function triggerSingleTone(ctx, time, freq) {
+    // Smooth linear ramp prevents iOS Safari audio dropouts
+    function triggerSingleTone(ctx, startTime, freq, duration) {
       try {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, time);
-        gain.gain.setValueAtTime(0.15, time);
-        gain.gain.exponentialRampToValueAtTime(0.0001, time + 1.2);
+        osc.frequency.setValueAtTime(freq, startTime);
+        
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.2, startTime + 0.05);
+        gain.gain.linearRampToValueAtTime(0.0001, startTime + duration);
+
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(time);
-        osc.stop(time + 1.2);
+        osc.start(startTime);
+        osc.stop(startTime + duration);
       } catch (e) {}
     }
 
@@ -880,39 +898,36 @@
       const now = mobileAudioCtx.currentTime;
       if (pattern === 'start') {
         // 1 Chime at start
-        triggerSingleTone(mobileAudioCtx, now, 528);
+        triggerSingleTone(mobileAudioCtx, now, 528, 1.2);
       } else if (pattern === 'end') {
         // 3 Chimes at finish
-        triggerSingleTone(mobileAudioCtx, now, 660);
-        triggerSingleTone(mobileAudioCtx, now + 0.65, 660);
-        triggerSingleTone(mobileAudioCtx, now + 1.30, 880);
+        triggerSingleTone(mobileAudioCtx, now, 660, 0.7);
+        triggerSingleTone(mobileAudioCtx, now + 0.65, 660, 0.7);
+        triggerSingleTone(mobileAudioCtx, now + 1.30, 880, 1.4);
       }
     }
 
     function triggerVibration(pattern) {
       if (!isVibrateEnabled()) return;
       
-      // Haptic vibration (Android & supported hardware)
+      // Android & supported devices
       if ("vibrate" in navigator) {
         try {
-          if (pattern === 'start') {
-            navigator.vibrate(150);
-          } else if (pattern === 'end') {
-            navigator.vibrate([200, 150, 200, 150, 200]);
-          }
+          if (pattern === 'start') navigator.vibrate(150);
+          else if (pattern === 'end') navigator.vibrate([200, 150, 200, 150, 200]);
         } catch (e) {}
       }
 
-      // Visual pulse fallback (ensures iPhone users also feel/see completion)
+      // Visual pulse fallback (ensures iPhone users get clear feedback)
       const display = document.getElementById('timerDisplay');
       if (display && pattern === 'end') {
-        display.style.transform = 'scale(1.25)';
-        setTimeout(() => { display.style.transform = 'scale(1)'; }, 300);
+        display.style.transform = 'scale(1.28)';
+        setTimeout(() => { display.style.transform = 'scale(1)'; }, 350);
       }
     }
 
     /* =========================================================
-       DEVOTIONAL CAROUSEL & SMART LOCK
+       DEVOTIONAL CAROUSEL & SMART FUTURE LOCK
        ========================================================= */
     function renderCurrentDay() {
       if (!DEVOTIONS || DEVOTIONS.length === 0) return;
@@ -924,14 +939,17 @@
       const btnReturnSaved = document.getElementById('btnReturnSaved');
       const savedEntryPill = document.getElementById('savedEntryPill');
 
+      // Relative offset from current active Today index
+      const relativeOffset = currentDayIndex - baseTodayIndex;
+
       const targetDate = new Date();
-      targetDate.setDate(targetDate.getDate() + day.dayOffset);
+      targetDate.setDate(targetDate.getDate() + relativeOffset);
       const dateOptions = { weekday: 'long', month: 'short', day: 'numeric' };
       const formattedDate = targetDate.toLocaleDateString('en-US', dateOptions);
 
-      if (day.dayOffset === 0) {
+      if (relativeOffset === 0) {
         dateDisplay.innerText = `Today • ${formattedDate}`;
-      } else if (day.dayOffset === 1) {
+      } else if (relativeOffset === 1) {
         dateDisplay.innerText = `Tomorrow • ${formattedDate}`;
       } else {
         dateDisplay.innerText = formattedDate;
@@ -944,7 +962,7 @@
       } else {
         btnReturnSaved.style.display = 'none';
         savedEntryPill.style.display = 'none';
-        if (day.dayOffset === 0) {
+        if (relativeOffset === 0) {
           streakBadge.style.display = 'inline-flex';
           const streak = updateAndGetStreak();
           document.getElementById('streakCount').innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
@@ -956,20 +974,20 @@
       const dayOfWeek = targetDate.getDay(); 
       document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
 
-      // Navigation Buttons State:
-      // When reviewMode is OFF: allow swiping up to Tomorrow (dayOffset: 1). Block Days 2-45.
+      // Navigation Chevron States
+      // When reviewMode is OFF: allow swiping to Tomorrow (relativeOffset: 1). Block Days 2-45.
       document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
       
       const isAtEnd = reviewModeActive 
         ? (currentDayIndex === DEVOTIONS.length - 1)
-        : (day.dayOffset >= 1 || currentDayIndex === DEVOTIONS.length - 1);
+        : (relativeOffset >= 1 || currentDayIndex === DEVOTIONS.length - 1);
       
       document.getElementById('nextDayBtn').classList.toggle('disabled', isAtEnd);
 
       updateBookmarkBtnState();
 
-      // Lock Tomorrow's devotional card when review mode is OFF
-      const isFutureDay = (day.dayOffset > 0) || day.isLocked;
+      // Lock Tomorrow preview when reviewMode is OFF
+      const isFutureDay = relativeOffset > 0;
       const shouldLock = isFutureDay && !reviewModeActive;
 
       if (shouldLock) {
@@ -995,7 +1013,8 @@
       } else {
         let topCardHTML = '';
 
-        if (day.dayOffset === 0 && !isReadingSavedEntry) {
+        if (relativeOffset === 0 && !isReadingSavedEntry) {
+          // Today: Routine card + 6 AM Banner
           const bannerDismissed = localStorage.getItem('speakLife_bannerDismissed') === 'true';
           const bannerHTML = bannerDismissed ? '' : `
             <div class="announcement-banner" id="reminderBanner">
@@ -1032,8 +1051,9 @@
               </div>
             </section>
           `;
-        } else {
-          const res = ROTATING_RESOURCES[Math.abs(day.dayOffset) % ROTATING_RESOURCES.length];
+        } else if (relativeOffset < 0 || isReadingSavedEntry) {
+          // Past Days & Saved Entries: Rotating Amazon Book Card
+          const res = ROTATING_RESOURCES[Math.abs(relativeOffset) % ROTATING_RESOURCES.length];
           topCardHTML = `
             <section class="dive-deeper-card">
               <div class="dive-deeper-tag">${res.tag}</div>
@@ -1046,6 +1066,9 @@
               </div>
             </section>
           `;
+        } else {
+          // Future Preview Days: Amazon box is completely hidden!
+          topCardHTML = '';
         }
 
         container.innerHTML = `
@@ -1106,10 +1129,10 @@
       
       if (newIndex < 0 || newIndex >= DEVOTIONS.length) return;
 
-      const targetDay = DEVOTIONS[newIndex];
+      const targetRelativeOffset = newIndex - baseTodayIndex;
       
-      // Strict rule: When Review Mode is OFF, stop strictly at Tomorrow (dayOffset: 1)
-      if (!reviewModeActive && targetDay.dayOffset > 1) return;
+      // Strict rule: When Review Mode is OFF, stop strictly at Tomorrow (relativeOffset: 1)
+      if (!reviewModeActive && targetRelativeOffset > 1) return;
 
       currentDayIndex = newIndex;
       renderCurrentDay();
@@ -1170,8 +1193,8 @@
 
     function toggleSaveCurrentDay() {
       const day = DEVOTIONS[currentDayIndex];
-      const isFutureDay = (day.dayOffset > 0) || day.isLocked;
-      if (isFutureDay && !reviewModeActive) return;
+      const relativeOffset = currentDayIndex - baseTodayIndex;
+      if (relativeOffset > 0 && !reviewModeActive) return;
 
       let saved = getSavedItems();
       const existingIndex = saved.findIndex(item => item.id === day.id);
@@ -1185,7 +1208,7 @@
           ref: day.ref,
           quote: day.quote,
           author: day.author,
-          dayOffset: day.dayOffset
+          dayOffset: relativeOffset
         });
       }
 
@@ -1199,9 +1222,9 @@
       const icon = document.getElementById('bookmarkIcon');
       const text = document.getElementById('bookmarkText');
 
-      const isFutureDay = (day && ((day.dayOffset > 0) || day.isLocked));
+      const relativeOffset = currentDayIndex - baseTodayIndex;
 
-      if (isFutureDay && !reviewModeActive) {
+      if (relativeOffset > 0 && !reviewModeActive) {
         bookmarkTab.classList.add('disabled-tab');
         icon.innerText = '🔖';
         text.innerText = 'Save';
@@ -1243,7 +1266,7 @@
             ${item.quote} ${item.author ? `— ${item.author}` : ''}
           </div>
           <div class="saved-item-actions">
-            <button class="btn-text btn-read" onclick="jumpToSavedDay(${item.dayOffset})">Read Full Day ↗</button>
+            <button class="btn-text btn-read" onclick="jumpToSavedDay('${item.id}')">Read Full Day ↗</button>
             <button class="btn-text btn-delete" onclick="removeSavedItem(${idx})">Remove</button>
           </div>
         </div>
@@ -1258,8 +1281,8 @@
       updateBookmarkBtnState();
     }
 
-    function jumpToSavedDay(dayOffset) {
-      const targetIndex = DEVOTIONS.findIndex(d => d.dayOffset === dayOffset);
+    function jumpToSavedDay(dayId) {
+      const targetIndex = DEVOTIONS.findIndex(d => d.id === dayId);
       if (targetIndex > -1) {
         currentDayIndex = targetIndex;
         isReadingSavedEntry = true;
@@ -1313,14 +1336,12 @@
       }
     }
 
-    // Background 6:00 AM Notification Checker
     setInterval(() => {
       if (localStorage.getItem('speakLife_reminders') === 'true' && 'Notification' in window && Notification.permission === 'granted') {
         const now = new Date();
         const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
         const lastNotified = localStorage.getItem('speakLife_notifiedDate');
 
-        // Fires at 6:00 AM local time once per day
         if (now.getHours() === 6 && now.getMinutes() === 0 && lastNotified !== dateKey) {
           localStorage.setItem('speakLife_notifiedDate', dateKey);
           new Notification('Speak Life', {
@@ -1331,7 +1352,7 @@
       }
     }, 45000);
 
-    /* SECRET REVIEW MODE: SOLID BLACK WHEN OFF, MUTED GRAY WHEN ON */
+    /* SECRET REVIEW MODE */
     function updateSecretBoxUI() {
       const box = document.getElementById('reviewModeSecretBox');
       if (box) {
@@ -1346,12 +1367,11 @@
       
       updateSecretBoxUI();
 
-      // If turning OFF while on any future day beyond tomorrow, snap safely back to Today
+      // If turning OFF while viewing past Tomorrow, snap safely back to Today
       if (!reviewModeActive) {
-        const currentDay = DEVOTIONS[currentDayIndex];
-        if (currentDay && currentDay.dayOffset > 1) {
-          const todayIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
-          currentDayIndex = todayIdx > -1 ? todayIdx : 0;
+        const relativeOffset = currentDayIndex - baseTodayIndex;
+        if (relativeOffset > 1) {
+          currentDayIndex = baseTodayIndex;
         }
       }
 
@@ -1381,6 +1401,7 @@
         localStorage.removeItem('speakLife_savedItems');
         localStorage.removeItem('speakLife_reminders');
         localStorage.removeItem('speakLife_bannerDismissed');
+        localStorage.removeItem('speakLife_anchorDate');
         alert('All local data cleared.');
         location.reload();
       }
@@ -1418,8 +1439,8 @@
       if (Math.abs(diff) > 55) {
         if (diff < 0) {
           // Swiping forward: stopped at Tomorrow if review mode is OFF
-          const currentDay = DEVOTIONS[currentDayIndex];
-          if (!reviewModeActive && currentDay && currentDay.dayOffset >= 1) return;
+          const relativeOffset = currentDayIndex - baseTodayIndex;
+          if (!reviewModeActive && relativeOffset >= 1) return;
           navigateDay(1);
         } else {
           navigateDay(-1);
@@ -1427,7 +1448,7 @@
       }
     }, { passive: true });
 
-    /* MEDITATION TIMER (Mobile Unlocked, 1 Start, 3 End) */
+    /* MEDITATION TIMER */
     let timerStatus = 'idle';
     let countdownInterval = null;
     let secondsRemaining = 60;
