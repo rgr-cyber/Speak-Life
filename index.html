@@ -322,30 +322,27 @@
     .quote-text { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.22rem; color: var(--text-main); line-height: 1.34; }
     .quote-author { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; color: var(--accent-gold); text-align: right; margin-top: 10px; letter-spacing: 0.02em; }
 
-    /* MEDITATION SECTION */
+    /* MEDITATION SECTION (100% Silent & Clean) */
     .meditation-section {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 18px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       box-shadow: var(--shadow-soft);
       margin-top: 4px;
     }
 
     .meditation-heading { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; line-height: 1.3; }
-    .meditation-timer-display { font-size: 2rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; transition: transform 0.25s ease; }
+    .meditation-timer-display { font-size: 2.1rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; }
     .timer-buttons-row { display: flex; gap: 8px; width: 100%; max-width: 320px; }
     .meditation-btn { flex: 1; background: var(--accent-sage); color: #FFF; border: none; padding: 11px 14px; border-radius: 20px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
     .meditation-btn.paused { background: var(--accent-gold); }
     .reset-btn { background: #DEE9E2; color: var(--text-muted); border: 1px solid var(--border-crisp); padding: 11px 14px; border-radius: 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: none; }
-
-    .timer-options-row { display: flex; justify-content: center; gap: 20px; margin-top: 6px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
-    .timer-option-label { display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
 
     /* VIEWS */
     .view-container { display: none; padding: 20px 18px; flex-direction: column; gap: 18px; }
@@ -691,9 +688,6 @@
     let activeView = 'today';
     let reviewModeActive = localStorage.getItem('speakLife_reviewMode') === 'true';
 
-    // Global persistent AudioContext for mobile browsers
-    let mobileAudioCtx = null;
-
     const ROTATING_RESOURCES = [
       {
         tag: "📖 Dive Deeper Into God's Word",
@@ -735,7 +729,6 @@
     let baseTodayIndex = 0;
     let isReadingSavedEntry = false;
 
-    // Calculates real calendar days elapsed from initial anchor date
     function getDaysElapsedFromAnchor() {
       const now = new Date();
       const todayDateOnly = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -761,11 +754,9 @@
         
         DEVOTIONS = await res.json();
         
-        // Find default original Day 0 index in file
         const originalZeroIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
         const anchorIdx = originalZeroIdx > -1 ? originalZeroIdx : 0;
 
-        // Daily progression: advance Today index forward as real calendar days pass
         const daysElapsed = Math.max(0, getDaysElapsedFromAnchor());
         baseTodayIndex = Math.min(anchorIdx + daysElapsed, DEVOTIONS.length - 1);
         
@@ -815,7 +806,6 @@
       if (streakDisplay) {
         streakDisplay.innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
       }
-      // Re-anchor Today when midnight crossed
       if (DEVOTIONS.length > 0) {
         const originalZeroIdx = DEVOTIONS.findIndex(d => d.dayOffset === 0);
         const anchorIdx = originalZeroIdx > -1 ? originalZeroIdx : 0;
@@ -839,95 +829,7 @@
     }, 30000);
 
     /* =========================================================
-       AUDIO CHIMES & HAPTICS (Optimized for iPhone & Mobile)
-       ========================================================= */
-    function isSoundEnabled() { return localStorage.getItem('speakLife_sound') === 'true'; }
-    function isVibrateEnabled() { return localStorage.getItem('speakLife_vibrate') === 'true'; }
-
-    function toggleSoundOption() {
-      const cur = isSoundEnabled();
-      localStorage.setItem('speakLife_sound', !cur);
-      const cb = document.getElementById('optSound');
-      if (cb) cb.checked = !cur;
-      if (!cur) unlockMobileAudio();
-    }
-
-    function toggleVibrateOption() {
-      const cur = isVibrateEnabled();
-      localStorage.setItem('speakLife_vibrate', !cur);
-      const cb = document.getElementById('optVibrate');
-      if (cb) cb.checked = !cur;
-    }
-
-    function unlockMobileAudio() {
-      try {
-        if (!mobileAudioCtx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) mobileAudioCtx = new AudioCtx();
-        }
-        if (mobileAudioCtx && mobileAudioCtx.state === 'suspended') {
-          mobileAudioCtx.resume();
-        }
-      } catch (e) {}
-    }
-
-    // Smooth linear ramp prevents iOS Safari audio dropouts
-    function triggerSingleTone(ctx, startTime, freq, duration) {
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, startTime);
-        
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.linearRampToValueAtTime(0.2, startTime + 0.05);
-        gain.gain.linearRampToValueAtTime(0.0001, startTime + duration);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + duration);
-      } catch (e) {}
-    }
-
-    function playChimes(pattern) {
-      if (!isSoundEnabled()) return;
-      unlockMobileAudio();
-      if (!mobileAudioCtx) return;
-
-      const now = mobileAudioCtx.currentTime;
-      if (pattern === 'start') {
-        // 1 Chime at start
-        triggerSingleTone(mobileAudioCtx, now, 528, 1.2);
-      } else if (pattern === 'end') {
-        // 3 Chimes at finish
-        triggerSingleTone(mobileAudioCtx, now, 660, 0.7);
-        triggerSingleTone(mobileAudioCtx, now + 0.65, 660, 0.7);
-        triggerSingleTone(mobileAudioCtx, now + 1.30, 880, 1.4);
-      }
-    }
-
-    function triggerVibration(pattern) {
-      if (!isVibrateEnabled()) return;
-      
-      // Android & supported devices
-      if ("vibrate" in navigator) {
-        try {
-          if (pattern === 'start') navigator.vibrate(150);
-          else if (pattern === 'end') navigator.vibrate([200, 150, 200, 150, 200]);
-        } catch (e) {}
-      }
-
-      // Visual pulse fallback (ensures iPhone users get clear feedback)
-      const display = document.getElementById('timerDisplay');
-      if (display && pattern === 'end') {
-        display.style.transform = 'scale(1.28)';
-        setTimeout(() => { display.style.transform = 'scale(1)'; }, 350);
-      }
-    }
-
-    /* =========================================================
-       DEVOTIONAL CAROUSEL & SMART FUTURE LOCK
+       RENDER DEVOTIONAL FEED (Strict Future Lock)
        ========================================================= */
     function renderCurrentDay() {
       if (!DEVOTIONS || DEVOTIONS.length === 0) return;
@@ -939,7 +841,6 @@
       const btnReturnSaved = document.getElementById('btnReturnSaved');
       const savedEntryPill = document.getElementById('savedEntryPill');
 
-      // Relative offset from current active Today index
       const relativeOffset = currentDayIndex - baseTodayIndex;
 
       const targetDate = new Date();
@@ -974,7 +875,7 @@
       const dayOfWeek = targetDate.getDay(); 
       document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
 
-      // Navigation Chevron States
+      // Chevron Navigation:
       // When reviewMode is OFF: allow swiping to Tomorrow (relativeOffset: 1). Block Days 2-45.
       document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
       
@@ -1014,7 +915,6 @@
         let topCardHTML = '';
 
         if (relativeOffset === 0 && !isReadingSavedEntry) {
-          // Today: Routine card + 6 AM Banner
           const bannerDismissed = localStorage.getItem('speakLife_bannerDismissed') === 'true';
           const bannerHTML = bannerDismissed ? '' : `
             <div class="announcement-banner" id="reminderBanner">
@@ -1052,7 +952,7 @@
             </section>
           `;
         } else if (relativeOffset < 0 || isReadingSavedEntry) {
-          // Past Days & Saved Entries: Rotating Amazon Book Card
+          // Amazon box strictly on Past Days and Saved Entries
           const res = ROTATING_RESOURCES[Math.abs(relativeOffset) % ROTATING_RESOURCES.length];
           topCardHTML = `
             <section class="dive-deeper-card">
@@ -1067,7 +967,7 @@
             </section>
           `;
         } else {
-          // Future Preview Days: Amazon box is completely hidden!
+          // Future Preview Days: Amazon box is completely hidden
           topCardHTML = '';
         }
 
@@ -1104,17 +1004,6 @@
               <button class="reset-btn" id="resetBtn" onclick="resetTimer()">
                 Reset
               </button>
-            </div>
-
-            <div class="timer-options-row">
-              <label class="timer-option-label" onclick="toggleSoundOption()">
-                <input type="checkbox" id="optSound" ${isSoundEnabled() ? 'checked' : ''} style="cursor:pointer;">
-                <span>End Chime</span>
-              </label>
-              <label class="timer-option-label" onclick="toggleVibrateOption()">
-                <input type="checkbox" id="optVibrate" ${isVibrateEnabled() ? 'checked' : ''} style="cursor:pointer;">
-                <span>End Vibration</span>
-              </label>
             </div>
           </section>
         `;
@@ -1367,7 +1256,6 @@
       
       updateSecretBoxUI();
 
-      // If turning OFF while viewing past Tomorrow, snap safely back to Today
       if (!reviewModeActive) {
         const relativeOffset = currentDayIndex - baseTodayIndex;
         if (relativeOffset > 1) {
@@ -1438,7 +1326,6 @@
       const diff = touchEndX - touchStartX;
       if (Math.abs(diff) > 55) {
         if (diff < 0) {
-          // Swiping forward: stopped at Tomorrow if review mode is OFF
           const relativeOffset = currentDayIndex - baseTodayIndex;
           if (!reviewModeActive && relativeOffset >= 1) return;
           navigateDay(1);
@@ -1448,13 +1335,12 @@
       }
     }, { passive: true });
 
-    /* MEDITATION TIMER */
+    /* MEDITATION TIMER (Pure Silent Reflection) */
     let timerStatus = 'idle';
     let countdownInterval = null;
     let secondsRemaining = 60;
 
     function toggleTimer() {
-      unlockMobileAudio();
       if (timerStatus === 'idle' || timerStatus === 'paused') startTimer();
       else if (timerStatus === 'running') pauseTimer();
     }
@@ -1463,11 +1349,6 @@
       const btn = document.getElementById('meditationBtn');
       const reset = document.getElementById('resetBtn');
       if (!btn) return;
-
-      if (timerStatus === 'idle') {
-        playChimes('start');
-        triggerVibration('start');
-      }
 
       timerStatus = 'running';
       btn.innerText = 'Pause Timer';
@@ -1511,9 +1392,6 @@
     }
 
     function finishTimer() {
-      playChimes('end');
-      triggerVibration('end');
-
       const display = document.getElementById('timerDisplay');
       const btn = document.getElementById('meditationBtn');
       if (display) display.innerText = "Amen";
