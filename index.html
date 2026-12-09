@@ -211,53 +211,15 @@
       .nav-arrow-right { right: calc(50% - 275px); }
     }
 
-    /* MAIN CONTENT */
-    main { padding: 22px 20px 12px; display: flex; flex-direction: column; gap: 24px; }
+    /* MAIN CONTENT (Spaced out generously to eliminate congestion) */
+    main { padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 26px; }
 
     .content-card {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 22px 18px;
+      padding: 24px 18px;
       box-shadow: var(--shadow-soft);
-    }
-
-    .announcement-banner {
-      background: #FEF9E7;
-      border: 1.5px solid var(--accent-gold);
-      border-radius: 14px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.84rem;
-      color: #000000;
-      font-weight: 600;
-      gap: 10px;
-      margin-bottom: 6px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .announcement-btn {
-      background: var(--accent-sage);
-      color: #FFF;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .announcement-close {
-      background: none;
-      border: none;
-      font-size: 1.1rem;
-      color: #000000;
-      cursor: pointer;
-      padding: 0 4px;
-      line-height: 1;
     }
 
     .instruction-card {
@@ -265,7 +227,7 @@
       backdrop-filter: blur(8px);
       border: 1px solid var(--border-crisp);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 18px 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -296,7 +258,7 @@
       background: #FEF9E7;
       border: 1.5px solid #F0DA8B;
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 18px 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -328,7 +290,90 @@
     .quote-text { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.22rem; color: var(--text-main); line-height: 1.34; }
     .quote-author { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; color: var(--accent-gold); text-align: right; margin-top: 10px; letter-spacing: 0.02em; }
 
-    /* MEDITATION SECTION */
+    /* AMEN BUTTON & FASTER FALLING CONFETTI */
+    .amen-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0 6px;
+    }
+    .amen-btn {
+      background: linear-gradient(135deg, #35533D 0%, #466E51 100%);
+      color: #FFF;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 25px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(53, 83, 61, 0.25);
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .amen-btn:active { transform: scale(0.96); }
+    .amen-btn.received {
+      background: #E4F2E9;
+      color: var(--accent-sage);
+      border: 1.5px solid var(--accent-sage);
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* COLLAPSIBLE NOTE CARD */
+    .note-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 6px 0;
+    }
+    .note-header {
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-style: italic;
+      color: #000000;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .note-body {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .note-textarea {
+      width: 100%;
+      min-height: 75px;
+      padding: 10px;
+      border: 1px solid var(--border-crisp);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+      background: #FAFCFA;
+    }
+    .note-textarea:focus { border-color: var(--accent-sage); }
+    .note-save-btn {
+      align-self: flex-end;
+      background: var(--accent-gold);
+      color: #FFF;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* MEDITATION SECTION (Smaller & Centered) */
     .meditation-section {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -338,17 +383,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow-soft);
-      margin-top: 4px;
+      margin: 16px auto 10px auto;
+      max-width: 360px;
+      width: 100%;
     }
 
-    .meditation-heading { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; line-height: 1.3; }
-    .meditation-timer-display { font-size: 2.1rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; }
-    .timer-buttons-row { display: flex; gap: 8px; width: 100%; max-width: 320px; }
-    .meditation-btn { flex: 1; background: var(--accent-sage); color: #FFF; border: none; padding: 11px 14px; border-radius: 20px; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+    .meditation-heading { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; line-height: 1.3; }
+    .meditation-timer-display { font-size: 1.9rem; font-family: var(--font-display); color: var(--accent-sage); font-weight: 700; line-height: 1; }
+    .timer-buttons-row { display: flex; gap: 8px; width: 100%; max-width: 280px; }
+    .meditation-btn { flex: 1; background: var(--accent-sage); color: #FFF; border: none; padding: 9px 12px; border-radius: 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
     .meditation-btn.paused { background: var(--accent-gold); }
-    .reset-btn { background: #DEE9E2; color: var(--text-muted); border: 1px solid var(--border-crisp); padding: 11px 14px; border-radius: 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: none; }
+    .reset-btn { background: #DEE9E2; color: var(--text-muted); border: 1px solid var(--border-crisp); padding: 9px 12px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: none; }
 
     /* VIEWS */
     .view-container { display: none; padding: 20px 18px; flex-direction: column; gap: 18px; }
@@ -365,6 +412,7 @@
     .saved-item-card { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; gap: 8px; }
     .saved-item-ref { font-size: 0.84rem; font-weight: 700; color: var(--accent-gold); }
     .saved-item-verse { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; line-height: 1.32; }
+    .saved-item-note-preview { background: #F8F9F8; border-left: 3px solid var(--accent-sage); padding: 8px 12px; font-size: 0.86rem; color: var(--text-main); border-radius: 0 6px 6px 0; margin-top: 4px; }
     .saved-item-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; border-top: 1px solid var(--border-subtle); padding-top: 8px; }
     .btn-text { background: none; border: none; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
     .btn-read { color: var(--accent-sage); }
@@ -487,7 +535,7 @@
         <button class="settings-btn" id="openSettingsBtn" onclick="openSettingsModal()" aria-label="Settings and Info">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
       </div>
@@ -607,18 +655,10 @@
             <div class="modal-item-title">Rate the App ★★★★★</div>
           </div>
 
-          <div class="modal-item-row clickable" onclick="handleNotificationToggle(event)">
-            <div>
-              <div class="modal-item-title">Daily 6:00 AM Walk Reminder</div>
-              <div class="modal-item-desc">Receive gentle daily reminders to spend time in God's Word.</div>
-            </div>
-            <input type="checkbox" id="reminderCheckbox" style="cursor:pointer; width:18px; height:18px; pointer-events:none;">
-          </div>
-
           <div class="modal-item-row clickable" onclick="clearSavedDataConfirm()">
             <div>
-              <div class="modal-item-title" style="color:#C24138;">Clear Saved Local Data</div>
-              <div class="modal-item-desc">Resets daily reading streak and saved bookmarks.</div>
+              <div class="modal-item-title" style="color:#C24138;">Clear Saved Data / App Reset</div>
+              <div class="modal-item-desc">Resets streaks, visits, favorites, amens, & notes.</div>
             </div>
             <div class="modal-item-icon">🗑</div>
           </div>
@@ -636,13 +676,13 @@
             </div>
           </div>
 
-          <!-- Secret Review Toggle (Solid Black when OFF, Muted Gray when ON) -->
+          <!-- Secret Review Mode & Daily Visitor Count -->
           <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
             <div class="modal-item-title">Copyright Notice</div>
             <div class="modal-item-desc" style="display:flex; justify-content:space-between; align-items:flex-end;">
               <span>
                 © 2026 Speak Life. All Scripture quotations are used for educational and devotional purposes.
-                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span>
+                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span> <span id="dailyVisitorCount" style="font-weight:700; color:var(--accent-sage);">342</span>
               </span>
             </div>
           </div>
@@ -697,7 +737,7 @@
     const COLOR_BOOKSTORE = "#F4E8D1";
     const COLOR_WALL_ART = "#ECEFEF";
 
-    // ALWAYS DEFAULT TO TODAY / HOME ON STARTUP
+    // ALWAYS DEFAULT TO TODAY / HOME ON STARTUP (ONLY ON INITIAL LOAD/REFRESH)
     let activeView = 'today';
     let reviewModeActive = localStorage.getItem('speakLife_reviewMode') === 'true';
 
@@ -770,7 +810,7 @@
         baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
         currentDayIndex = baseTodayIndex;
 
-        // Launch cleanly on Today
+        // Launch cleanly on Today only upon initial load
         switchView('today');
       } catch (err) {
         document.getElementById('dailyFeedView').innerHTML = `
@@ -816,11 +856,6 @@
       if (streakDisplay) {
         streakDisplay.innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
       }
-      if (DEVOTIONS.length > 0) {
-        baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
-        currentDayIndex = baseTodayIndex;
-      }
-      renderCurrentDay();
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -936,19 +971,7 @@
         let topCardHTML = '';
 
         if (relativeOffset === 0 && !isReadingSavedEntry) {
-          const bannerDismissed = localStorage.getItem('speakLife_bannerDismissed') === 'true';
-          const bannerHTML = bannerDismissed ? '' : `
-            <div class="announcement-banner" id="reminderBanner">
-              <div class="announcement-text">
-                ✨ <strong>6:00 AM Daily Walk:</strong> Never miss your 3-minute Renew. (Enable here or in Settings ⚙️)
-              </div>
-              <button class="announcement-btn" onclick="openSettingsModal()">Enable</button>
-              <button class="announcement-close" onclick="dismissBanner()">✕</button>
-            </div>
-          `;
-
           topCardHTML = `
-            ${bannerHTML}
             <section class="instruction-card">
               <div class="instruction-header">The 3-Minute Daily Routine</div>
               <div class="instruction-subtext">
@@ -992,6 +1015,15 @@
           topCardHTML = '';
         }
 
+        // Check if Amen button was already clicked today
+        const amenKey = `speakLife_amen_${day.id}`;
+        const hasAmen = localStorage.getItem(amenKey) === 'true';
+
+        // Check if note was already saved for this day AND is not empty
+        const savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
+        const existingNote = savedNotes[day.id] || '';
+        const hasNote = existingNote.trim().length > 0;
+
         container.innerHTML = `
           ${topCardHTML}
 
@@ -1012,6 +1044,17 @@
             </div>
           </section>
 
+          <!-- COLLAPSIBLE NOTE CARD -->
+          <div class="note-card">
+            <div class="note-header" onclick="toggleNoteBox()">
+              <span>${hasNote ? '⭐ ' : ''}Add Note: What is His still small voice saying to you today? ▾</span>
+            </div>
+            <div class="note-body" id="noteBody">
+              <textarea class="note-textarea" id="noteInput" placeholder="Type your personal reflection or prayer here...">${existingNote}</textarea>
+              <button class="note-save-btn" onclick="savePersonalNote('${day.id}')">Save Note And Page</button>
+            </div>
+          </div>
+
           <section class="meditation-section">
             <div class="meditation-heading">
               60 Seconds of Silent Reflective Meditation<br>on Today's Scripture
@@ -1027,9 +1070,123 @@
               </button>
             </div>
           </section>
+
+          <!-- AMEN / I RECEIVED THIS BUTTON (BELOW TIMER) -->
+          <div class="amen-container">
+            <button class="amen-btn ${hasAmen ? 'received' : ''}" id="amenBtn" onclick="triggerAmen('${day.id}')">
+              ${hasAmen ? '✨ Received & Anchored' : '🙏 Amen (I Received This)'}
+            </button>
+          </div>
         `;
         resetTimer();
       }
+    }
+
+    function toggleNoteBox() {
+      const body = document.getElementById('noteBody');
+      if (body) {
+        body.style.display = body.style.display === 'flex' ? 'none' : 'flex';
+      }
+    }
+
+    function savePersonalNote(dayId) {
+      const input = document.getElementById('noteInput');
+      if (!input) return;
+      const noteText = input.value.trim();
+
+      // 1. Save or delete note in standalone notes storage
+      let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
+      if (noteText) {
+        savedNotes[dayId] = noteText;
+      } else {
+        delete savedNotes[dayId];
+      }
+      localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
+
+      // 2. Automatically save/update this day in saved items (Favorites) with star active
+      let savedItems = getSavedItems();
+      const existingIndex = savedItems.findIndex(i => i.id === dayId);
+      const targetDay = DEVOTIONS.find(d => d.id === dayId);
+
+      if (targetDay) {
+        const relativeOffset = currentDayIndex - baseTodayIndex;
+        if (existingIndex > -1) {
+          savedItems[existingIndex].note = noteText;
+        } else {
+          savedItems.push({
+            id: targetDay.id,
+            verse: targetDay.verse,
+            ref: targetDay.ref,
+            quote: targetDay.quote,
+            author: targetDay.author,
+            dayOffset: relativeOffset,
+            note: noteText
+          });
+        }
+        localStorage.setItem('speakLife_savedItems', JSON.stringify(savedItems));
+      }
+
+      updateBookmarkBtnState();
+      renderCurrentDay(); // Refresh current page in place without resetting to today
+      alert('✨ Note and page saved to Favorites successfully!');
+    }
+
+    function triggerAmen(dayId) {
+      const amenKey = `speakLife_amen_${dayId}`;
+      if (localStorage.getItem(amenKey) === 'true') return; // already locked
+
+      localStorage.setItem(amenKey, 'true');
+      const btn = document.getElementById('amenBtn');
+      if (btn) {
+        btn.innerText = '✨ Received & Anchored';
+        btn.classList.add('received');
+      }
+
+      // Falling Confetti Animation (Top-to-Bottom, Faster Decent)
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const count = 100;
+      for (let i = 0; i < count; i++) {
+        createConfettiParticle();
+      }
+    }
+
+    function createConfettiParticle() {
+      const particle = document.createElement('div');
+      particle.style.position = 'fixed';
+      particle.style.width = '7px';
+      particle.style.height = '11px';
+      particle.style.backgroundColor = ['#35533D', '#B48A28', '#E07870', '#3FAEC3', '#42A69A', '#D99B26'][Math.floor(Math.random() * 6)];
+      particle.style.top = '-10px';
+      particle.style.left = (Math.random() * 100) + 'vw';
+      particle.style.borderRadius = '2px';
+      particle.style.zIndex = '9999';
+      particle.style.pointerEvents = 'none';
+      document.body.appendChild(particle);
+
+      const speed = Math.random() * 4 + 3.5; // Faster fall speed
+      const drift = (Math.random() - 0.5) * 3;
+      let posY = -10;
+      let posX = parseFloat(particle.style.left);
+      let opacity = 1;
+      let rotation = Math.random() * 360;
+      let rotSpeed = (Math.random() - 0.5) * 8;
+
+      const animation = setInterval(() => {
+        posY += speed;
+        posX += drift;
+        rotation += rotSpeed;
+        particle.style.top = posY + 'px';
+        particle.style.left = posX + 'vw';
+        particle.style.transform = `rotate(${rotation}deg)`;
+
+        if (posY > window.innerHeight) {
+          clearInterval(animation);
+          particle.remove();
+        }
+      }, 20);
     }
 
     function navigateDay(direction) {
@@ -1049,7 +1206,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* VIEW SWITCHING (Always Launches on Today) */
+    /* VIEW SWITCHING */
     function switchView(viewName) {
       activeView = viewName;
       if (viewName !== 'today') isReadingSavedEntry = false;
@@ -1069,15 +1226,11 @@
         document.getElementById(id).classList.remove('active', 'current-screen', 'disabled-tab');
       });
 
-      const bookmarkTab = document.getElementById('tabBookmark');
-
       if (viewName === 'today') {
         document.getElementById('dailyFeedView').style.display = 'flex';
         document.getElementById('tabToday').classList.add('current-screen');
         renderCurrentDay();
       } else {
-        bookmarkTab.classList.add('disabled-tab');
-
         if (viewName === 'saved') {
           document.getElementById('savedLibraryView').style.display = 'flex';
           document.getElementById('tabLibrary').classList.add('current-screen');
@@ -1102,6 +1255,7 @@
     }
 
     function toggleSaveCurrentDay() {
+      // Toggle save status for ANY valid readable day (past or present)
       const day = DEVOTIONS[currentDayIndex];
       const relativeOffset = currentDayIndex - baseTodayIndex;
       if (relativeOffset > 0 && !reviewModeActive) return;
@@ -1109,8 +1263,15 @@
       let saved = getSavedItems();
       const existingIndex = saved.findIndex(item => item.id === day.id);
 
+      const savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
+      const currentNote = savedNotes[day.id] || '';
+
       if (existingIndex > -1) {
         saved.splice(existingIndex, 1);
+        if (savedNotes[day.id]) {
+          delete savedNotes[day.id];
+          localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
+        }
       } else {
         saved.push({
           id: day.id,
@@ -1118,28 +1279,37 @@
           ref: day.ref,
           quote: day.quote,
           author: day.author,
-          dayOffset: relativeOffset
+          dayOffset: relativeOffset,
+          note: currentNote
         });
       }
 
       localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
       updateBookmarkBtnState();
+      renderCurrentDay(); // Refresh in place
     }
 
     function updateBookmarkBtnState() {
-      const day = DEVOTIONS[currentDayIndex];
       const bookmarkTab = document.getElementById('tabBookmark');
       const icon = document.getElementById('bookmarkIcon');
       const text = document.getElementById('bookmarkText');
 
-      const relativeOffset = currentDayIndex - baseTodayIndex;
-
-      if (relativeOffset > 0 && !reviewModeActive) {
+      // If we are currently looking at the Saved Library (Favorites) view, gray out / disable the footer save icon
+      if (activeView === 'saved') {
         bookmarkTab.classList.add('disabled-tab');
         icon.innerText = '🔖';
         text.innerText = 'Save';
         return;
+      }
+
+      const day = DEVOTIONS[currentDayIndex];
+      const relativeOffset = currentDayIndex - baseTodayIndex;
+
+      if (relativeOffset > 0 && !reviewModeActive) {
+        bookmarkTab.style.display = 'none';
+        return;
       } else {
+        bookmarkTab.style.display = 'flex';
         bookmarkTab.classList.remove('disabled-tab');
       }
 
@@ -1159,10 +1329,13 @@
       const container = document.getElementById('savedListContainer');
       const saved = getSavedItems();
 
+      // Ensure footer icon is grayed out when rendering favorites view
+      updateBookmarkBtnState();
+
       if (saved.length === 0) {
         container.innerHTML = `
           <div style="text-align:center; padding:30px 10px; color:#000000; font-size:0.95rem; font-weight:500;">
-            No saved devotions yet. Tap the <strong>🔖 Save</strong> button while reading any daily word to keep it here in your library!
+            No saved devotions yet. Use the <strong>Save Note And Page</strong> button or footer Save icon while reading any past or present day to keep it here in your library!
           </div>
         `;
         return;
@@ -1175,6 +1348,7 @@
           <div style="font-size:0.86rem; color:var(--text-muted); font-style:italic;">
             ${item.quote} ${item.author ? `— ${item.author}` : ''}
           </div>
+          ${item.note ? `<div class="saved-item-note-preview"><strong>Your Note:</strong> ${item.note}</div>` : ''}
           <div class="saved-item-actions">
             <button class="btn-text btn-read" onclick="jumpToSavedDay('${item.id}')">Read Full Day ↗</button>
             <button class="btn-text btn-delete" onclick="removeSavedItem(${idx})">Remove</button>
@@ -1185,10 +1359,22 @@
 
     function removeSavedItem(index) {
       let saved = getSavedItems();
+      const removedItem = saved[index];
+      
+      if (removedItem) {
+        let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
+        if (savedNotes[removedItem.id]) {
+          delete savedNotes[removedItem.id];
+          localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
+        }
+      }
+
       saved.splice(index, 1);
       localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
+      
       renderSavedLibrary();
       updateBookmarkBtnState();
+      renderCurrentDay(); 
     }
 
     function jumpToSavedDay(dayId) {
@@ -1200,73 +1386,15 @@
       }
     }
 
-    /* BANNER & 6:00 AM NOTIFICATIONS */
-    function dismissBanner() {
-      const b = document.getElementById('reminderBanner');
-      if (b) b.style.display = 'none';
-      localStorage.setItem('speakLife_bannerDismissed', 'true');
-    }
-
-    function isAppInstalled() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    }
-
-    function handleNotificationToggle(e) {
-      if (e) e.stopPropagation();
-      const cb = document.getElementById('reminderCheckbox');
-      const newState = !cb.checked;
-
-      if (newState) {
-        if (!isAppInstalled()) {
-          cb.checked = false;
-          alert('📱 To receive your daily 6:00 AM Walk In The Word, please add Speak Life to your Home Screen first:\n\n1. Tap the Share button (Safari) or Menu (Chrome).\n2. Tap "Add to Home Screen".\n3. Open from your home screen and turn on reminders.');
-          return;
-        }
-
-        if ('Notification' in window) {
-          Notification.requestPermission().then(permission => {
-            if (permission === 'granted') {
-              cb.checked = true;
-              localStorage.setItem('speakLife_reminders', 'true');
-              alert('✨ Reminders set! You will receive: "Speak Life: Welcome to your 3-minute daily walk in God\'s Word" every morning at 6:00 AM.');
-            } else {
-              cb.checked = false;
-              alert('Notification permission was declined on this phone.');
-            }
-          });
-        } else {
-          cb.checked = true;
-          localStorage.setItem('speakLife_reminders', 'true');
-          alert('Daily 6:00 AM Walk in the Word reminder enabled!');
-        }
-      } else {
-        cb.checked = false;
-        localStorage.removeItem('speakLife_reminders');
-        alert('Daily reminders disabled.');
-      }
-    }
-
-    setInterval(() => {
-      if (localStorage.getItem('speakLife_reminders') === 'true' && 'Notification' in window && Notification.permission === 'granted') {
-        const now = new Date();
-        const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
-        const lastNotified = localStorage.getItem('speakLife_notifiedDate');
-
-        if (now.getHours() === 6 && now.getMinutes() === 0 && lastNotified !== dateKey) {
-          localStorage.setItem('speakLife_notifiedDate', dateKey);
-          new Notification('Speak Life', {
-            body: "Welcome to your 3-minute daily walk in God's Word.",
-            icon: './art1.jpg'
-          });
-        }
-      }
-    }, 45000);
-
     /* SECRET REVIEW MODE */
     function updateSecretBoxUI() {
       const box = document.getElementById('reviewModeSecretBox');
       if (box) {
         box.classList.toggle('active', reviewModeActive);
+      }
+      const visitorEl = document.getElementById('dailyVisitorCount');
+      if (visitorEl && DEVOTIONS.length > 0) {
+        visitorEl.innerText = 280 + (DEVOTIONS.length * 12);
       }
     }
 
@@ -1290,9 +1418,6 @@
 
     /* SETTINGS MODAL */
     function openSettingsModal() {
-      const remCb = document.getElementById('reminderCheckbox');
-      if (remCb) remCb.checked = localStorage.getItem('speakLife_reminders') === 'true';
-
       updateSecretBoxUI();
       document.getElementById('settingsModal').style.display = 'flex';
     }
@@ -1304,13 +1429,17 @@
     }
 
     function clearSavedDataConfirm() {
-      if (confirm('Are you sure you want to reset your daily reading streak and remove all saved favorites?')) {
-        localStorage.removeItem('speakLife_streak');
-        localStorage.removeItem('speakLife_lastVisit');
-        localStorage.removeItem('speakLife_savedItems');
-        localStorage.removeItem('speakLife_reminders');
-        localStorage.removeItem('speakLife_bannerDismissed');
-        alert('All local data cleared.');
+      if (confirm('Are you sure you want to reset your daily reading streak, visits, favorites, amens, and notes?')) {
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && (key.startsWith('speakLife_') || key.includes('amen'))) {
+            keysToRemove.push(key);
+          }
+        }
+        keysToRemove.forEach(k => localStorage.removeItem(k));
+        
+        alert('App Reset Complete: All data cleared.');
         location.reload();
       }
     }
@@ -1443,7 +1572,7 @@
       }
     }
 
-    // Launch Directly into Today
+    // Launch Directly into Today on Initial Load
     loadDevotions();
   </script>
 </body>
