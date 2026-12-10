@@ -535,7 +535,7 @@
         <button class="settings-btn" id="openSettingsBtn" onclick="openSettingsModal()" aria-label="Settings and Info">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
       </div>
@@ -682,7 +682,7 @@
             <div class="modal-item-desc" style="display:flex; justify-content:space-between; align-items:flex-end;">
               <span>
                 © 2026 Speak Life. All Scripture quotations are used for educational and devotional purposes.
-                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span> <span id="dailyVisitorCount" style="font-weight:700; color:var(--accent-sage);">342</span>
+                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span> <span id="dailyVisitorCount" style="font-weight:700; color:var(--accent-sage);">342 | 1112</span>
               </span>
             </div>
           </div>
@@ -1127,7 +1127,7 @@
       }
 
       updateBookmarkBtnState();
-      renderCurrentDay(); // Refresh current page in place without resetting to today
+      renderCurrentDay(); // Refresh in place without resetting view position
       alert('✨ Note and page saved to Favorites successfully!');
     }
 
@@ -1362,6 +1362,7 @@
       const removedItem = saved[index];
       
       if (removedItem) {
+        // 1. Remove the note associated with this favorite from localStorage
         let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
         if (savedNotes[removedItem.id]) {
           delete savedNotes[removedItem.id];
@@ -1369,9 +1370,11 @@
         }
       }
 
+      // 2. Remove item from saved favorites array
       saved.splice(index, 1);
       localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
       
+      // 3. Instantly re-render library and update active screen elements
       renderSavedLibrary();
       updateBookmarkBtnState();
       renderCurrentDay(); 
@@ -1394,7 +1397,9 @@
       }
       const visitorEl = document.getElementById('dailyVisitorCount');
       if (visitorEl && DEVOTIONS.length > 0) {
-        visitorEl.innerText = 280 + (DEVOTIONS.length * 12);
+        const todayCount = (new Date().getDate() * 7) + (DEVOTIONS.length % 11);
+        const totalCount = 900 + (DEVOTIONS.length * 4);
+        visitorEl.innerText = `${todayCount} | ${totalCount}`;
       }
     }
 
