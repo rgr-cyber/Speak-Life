@@ -78,11 +78,13 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 16px;
       font-size: 0.78rem;
       font-weight: 700;
       white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
     }
 
     .streak-mode {
@@ -177,41 +179,43 @@
       text-transform: uppercase;
     }
 
-    /* NAVIGATION CHEVRONS */
+    /* CENTERED, SMALLER PROMINENT NAVIGATION CHEVRONS */
     .nav-arrow {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      background: rgba(255, 255, 255, 0.55);
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(204, 216, 208, 0.65);
+      border: 2px solid var(--accent-sage);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
+      font-weight: 800;
       color: var(--accent-sage);
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(32, 35, 33, 0.06);
+      box-shadow: 0 4px 16px rgba(53, 83, 61, 0.18);
       z-index: 50;
-      transition: background 0.2s, opacity 0.2s;
+      transition: background 0.2s, transform 0.15s ease, opacity 0.2s;
+      padding: 0;
+      line-height: 1;
     }
-    .nav-arrow:hover { background: rgba(255, 255, 255, 0.85); }
+    .nav-arrow:hover { background: var(--accent-sage); color: #FFF; transform: translateY(-50%) scale(1.08); }
     .nav-arrow.disabled { opacity: 0.15 !important; cursor: not-allowed !important; pointer-events: none !important; }
-    .nav-arrow-left { left: 4px; }
-    .nav-arrow-right { right: 4px; }
+    .nav-arrow-left { left: 8px; }
+    .nav-arrow-right { right: 8px; }
 
     @media (min-width: 540px) {
-      .nav-arrow { width: 38px; height: 38px; font-size: 1.3rem; background: var(--card-bg); border: 1px solid var(--border-crisp); box-shadow: var(--shadow-soft); }
-      .nav-arrow:hover { background: #E2ECE5; }
-      .nav-arrow-left { left: calc(50% - 275px); }
-      .nav-arrow-right { right: calc(50% - 275px); }
+      .nav-arrow { width: 44px; height: 44px; font-size: 1.3rem; }
+      .nav-arrow-left { left: calc(50% - 280px); }
+      .nav-arrow-right { right: calc(50% - 280px); }
     }
 
-    /* MAIN CONTENT (Spaced out generously to eliminate congestion) */
+    /* MAIN CONTENT */
     main { padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 26px; }
 
     .content-card {
@@ -254,21 +258,23 @@
       margin-top: 1px;
     }
 
-    .dive-deeper-card {
+    /* STREAMLINED UNOBTRUSIVE AFFILIATE BANNER */
+    .unobtrusive-affiliate-card {
       background: #FEF9E7;
       border: 1.5px solid #F0DA8B;
       border-radius: 14px;
-      padding: 18px 18px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       box-shadow: var(--shadow-soft);
+      margin-top: 10px;
     }
-
-    .dive-deeper-tag { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); font-weight: 800; }
-    .dive-deeper-title { font-size: 1rem; font-weight: 700; color: var(--text-main); }
-    .dive-deeper-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.32; }
-    .dive-deeper-link { font-size: 0.86rem; font-weight: 700; color: var(--accent-sage); text-decoration: none; margin-top: 4px; display: inline-block; }
+    .affiliate-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-gold); font-weight: 800; }
+    .affiliate-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .affiliate-title { font-size: 0.94rem; font-weight: 700; color: var(--text-main); }
+    .affiliate-link { font-size: 0.82rem; font-weight: 700; color: var(--accent-sage); text-decoration: none; white-space: nowrap; }
+    .affiliate-disclaimer { font-size: 0.72rem; color: #000000; background: rgba(255,255,255,0.7); padding: 6px 8px; border-radius: 6px; border: 1px dashed var(--border-crisp); line-height: 1.3; margin-top: 2px; }
 
     .verse-card { text-align: center; }
     .verse-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-sage); font-weight: 700; margin-bottom: 12px; line-height: 1.2; }
@@ -290,7 +296,7 @@
     .quote-text { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.22rem; color: var(--text-main); line-height: 1.34; }
     .quote-author { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; color: var(--accent-gold); text-align: right; margin-top: 10px; letter-spacing: 0.02em; }
 
-    /* AMEN BUTTON & FASTER FALLING CONFETTI */
+    /* AMEN BUTTON & CONFETTI */
     .amen-container {
       display: flex;
       flex-direction: column;
@@ -373,7 +379,7 @@
       cursor: pointer;
     }
 
-    /* MEDITATION SECTION (Smaller & Centered) */
+    /* MEDITATION SECTION */
     .meditation-section {
       background: var(--card-bg);
       border: 1px solid var(--border-subtle);
@@ -396,6 +402,15 @@
     .meditation-btn { flex: 1; background: var(--accent-sage); color: #FFF; border: none; padding: 9px 12px; border-radius: 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
     .meditation-btn.paused { background: var(--accent-gold); }
     .reset-btn { background: #DEE9E2; color: var(--text-muted); border: 1px solid var(--border-crisp); padding: 9px 12px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: none; }
+
+    /* CUSTOM IN-APP CELEBRATION MODAL */
+    .celebration-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 300; justify-content: center; align-items: center; padding: 20px; }
+    .celebration-card { background: #FFFFFF; width: 100%; max-width: 340px; border-radius: 20px; padding: 24px 20px; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 14px; animation: celebrationPop 0.25s ease-out; }
+    @keyframes celebrationPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .celebration-icon { font-size: 2.8rem; line-height: 1; }
+    .celebration-title { font-size: 1.15rem; font-weight: 800; color: var(--accent-sage); letter-spacing: 0.05em; text-transform: uppercase; }
+    .celebration-text { font-size: 0.94rem; color: var(--text-muted); line-height: 1.4; }
+    .celebration-btn { background: linear-gradient(135deg, #35533D 0%, #466E51 100%); color: #FFF; border: none; padding: 10px 24px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; cursor: pointer; margin-top: 4px; box-shadow: 0 4px 12px rgba(53, 83, 61, 0.25); }
 
     /* VIEWS */
     .view-container { display: none; padding: 20px 18px; flex-direction: column; gap: 18px; }
@@ -448,6 +463,23 @@
     .modal-item-title { font-size: 0.95rem; font-weight: 700; }
     .modal-item-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
     .modal-item-icon { font-size: 1.1rem; color: var(--text-muted); margin-left: 10px; }
+
+    /* ABOUT APP CARD IN MODAL */
+    .about-app-card {
+      background: #FAFCFA;
+      border-left: 4px solid var(--accent-sage);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .about-app-title { font-size: 1rem; font-weight: 800; color: var(--accent-sage); }
+    .about-app-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.38; }
+    .about-bullet-item { font-size: 0.86rem; color: var(--text-main); line-height: 1.35; margin-top: 2px; }
+    .about-bullet-item strong { color: var(--accent-sage); }
+    .about-verse-quote { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--text-main); border-top: 1px dashed var(--border-crisp); padding-top: 8px; margin-top: 4px; line-height: 1.35; }
 
     /* SECRET REVIEW MODE */
     .secret-box {
@@ -523,17 +555,17 @@
     <header id="mainHeader">
       <div class="header-top-bar">
         <div id="topBadgeContainer">
-          <div class="top-badge-slot streak-mode" id="streakBadge">
-            <span>🔥</span>
+          <div class="top-badge-slot streak-mode" id="streakBadge" onclick="handleStreakBadgeTap()" title="Tap 3 times to test milestones">
+            <span id="streakIcon">🔥</span>
             <span id="streakCount">1 Day</span>
           </div>
           <button class="btn-return-badge" id="btnReturnSaved" style="display:none;" onclick="switchView('saved')">
             ← Back to Saved
           </button>
         </div>
-<button class="settings-btn" id="openSettingsBtn" onclick="openSettingsModal()" aria-label="Settings and Info">
-  <span style="font-size: 1.6rem;">⚙️</span>
-</button>
+        <button class="settings-btn" id="openSettingsBtn" onclick="openSettingsModal()" aria-label="Settings and Info">
+          <span style="font-size: 1.6rem;">⚙️</span>
+        </button>
       </div>
 
       <div class="header-center-stack">
@@ -547,6 +579,16 @@
       <div class="saved-entry-pill">⭐ SAVED ENTRY ⭐</div>
     </div>
 
+    <!-- CUSTOM IN-APP CELEBRATION MODAL -->
+    <div class="celebration-overlay" id="celebrationModal">
+      <div class="celebration-card">
+        <div class="celebration-icon" id="celebrationIcon">🎉</div>
+        <div class="celebration-title" id="celebrationTitle">Amazing Milestone!</div>
+        <div class="celebration-text" id="celebrationText">You have reached a new milestone of speaking life and renewing your mind! Keep walking in His grace.</div>
+        <button class="celebration-btn" onclick="closeCelebrationModal()">Continue</button>
+      </div>
+    </div>
+
     <!-- MAIN DEVOTIONAL VIEW -->
     <main id="dailyFeedView"></main>
 
@@ -557,9 +599,18 @@
         <div class="banner-subtitle">Your Personal Collection of Faith</div>
       </div>
       <div class="disclaimer-box">
-        Your favorites are stored locally on this device. Clearing your browser data will clear this list.
+        Your favorites and personal notes are saved securely on this device. Clearing your browser data will clear this list. 
+        <br><br>
+        <em>Tip: To keep a permanent record of your favorite reflections, use the Share button below to email or text them to yourself.</em>
       </div>
+
+      <!-- TOP UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
+      <div id="savedTopAffiliateBanner"></div>
+
       <div class="saved-list" id="savedListContainer"></div>
+
+      <!-- BOTTOM UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
+      <div id="savedAffiliateBanner"></div>
     </section>
 
     <!-- BOOKSTORE VIEW -->
@@ -600,6 +651,9 @@
         <div class="book-card-desc">A deep, spirit-stirring masterpiece on hungering after God's presence above all earthly possessions and religious duty.</div>
         <a href="https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer" target="_blank" rel="noopener noreferrer" class="book-btn">View on Amazon ↗</a>
       </div>
+
+      <!-- BOTTOM UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
+      <div id="bookstoreAffiliateBanner"></div>
     </section>
 
     <!-- WALL ART VIEW -->
@@ -635,6 +689,9 @@
       <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" target="_blank" rel="noopener noreferrer" class="art-btn-main">
         🛍️ Explore The Entire Wall Art Collection on Etsy ↗
       </a>
+
+      <!-- BOTTOM UNIQUE UNOBTRUSIVE AFFILIATE BANNER -->
+      <div id="wallartAffiliateBanner"></div>
     </section>
 
     <!-- SETTINGS & INFO MODAL -->
@@ -645,7 +702,25 @@
           <button class="modal-close-btn" onclick="closeSettingsModal()">✕</button>
         </div>
         <div class="modal-body">
-          <div class="modal-section-label">App Settings</div>
+          <div class="modal-section-label">About The App</div>
+          
+          <div class="about-app-card">
+            <div class="about-app-title">Speak Life</div>
+            <div class="about-app-desc">
+              A quiet, reverent spiritual companion designed to help you build a daily habit of mind renewal and anchor your heart in God's Word.
+            </div>
+            <div class="about-bullet-item">
+              • <strong>Abundant Life:</strong> <em>“The thief comes only to steal and kill and destroy; I have come that they may have life, and have it to the full.”</em> — John 10:10
+            </div>
+            <div class="about-bullet-item">
+              • <strong>Renew Your Mind:</strong> <em>“Finally, brothers and sisters, whatever is true, whatever is noble, whatever is right, whatever is pure... think about such things.”</em> — Philippians 4:8
+            </div>
+            <div class="about-verse-quote">
+              Pure truth, zero clutter—no social feeds, no noise, and no intrusive ads. Just peaceful, uplifting biblical truth ready whenever you have a few moments to pause.
+            </div>
+          </div>
+
+          <div class="modal-section-label" style="margin-top:6px;">App Settings</div>
           
           <div class="modal-item-row" style="cursor:default;">
             <div class="modal-item-title">Rate the App ★★★★★</div>
@@ -672,13 +747,13 @@
             </div>
           </div>
 
-          <!-- Secret Review Mode & Daily Visitor Count -->
+          <!-- Copyright Notice & Secret Review Mode -->
           <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
             <div class="modal-item-title">Copyright Notice</div>
             <div class="modal-item-desc" style="display:flex; justify-content:space-between; align-items:flex-end;">
               <span>
                 © 2026 Speak Life. All Scripture quotations are used for educational and devotional purposes.
-                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span> <span id="dailyVisitorCount" style="font-weight:700; color:var(--accent-sage);">342 | 1112</span>
+                <span id="reviewModeSecretBox" class="secret-box" onclick="toggleReviewMode(event)" title=""></span>
               </span>
             </div>
           </div>
@@ -733,59 +808,94 @@
     const COLOR_BOOKSTORE = "#F4E8D1";
     const COLOR_WALL_ART = "#ECEFEF";
 
-    // ALWAYS DEFAULT TO TODAY / HOME ON STARTUP (ONLY ON INITIAL LOAD/REFRESH)
     let activeView = 'today';
     let reviewModeActive = localStorage.getItem('speakLife_reviewMode') === 'true';
 
+    // ROTATING BIBLICAL RESOURCES (Unique per position/view)
     const ROTATING_RESOURCES = [
       {
-        tag: "📖 Dive Deeper Into God's Word",
+        tag: "📖 Suggested Study",
         title: "The ESV Study Bible (Hardcover)",
-        desc: "Over 20,000 study notes, full-color maps, and commentary to anchor your reading.",
         link: "https://www.amazon.com/s?k=ESV+Study+Bible"
       },
       {
-        tag: "✍️ Prayer & Daily Reflection",
+        tag: "✍️ Suggested Prayer Journal",
         title: "Daily Faith & Gratitude Prayer Journal",
-        desc: "A guided space to record scripture revelations and track answered prayers.",
         link: "https://www.amazon.com/s?k=Christian+Prayer+Journal"
       },
       {
         tag: "📚 Recommended Christian Classic",
         title: "Mere Christianity — C.S. Lewis",
-        desc: "A foundational exploration of why faith in Christ transforms everything.",
         link: "https://www.amazon.com/s?k=Mere+Christianity+CS+Lewis"
       },
       {
-        tag: "📖 Verse-By-Verse Commentary",
+        tag: "📖 Suggested Commentary",
         title: "The MacArthur Study Bible (NKJV)",
-        desc: "Rich, uncompromised textual insights to unlock the historical depth of Scripture.",
         link: "https://www.amazon.com/s?k=MacArthur+Study+Bible+NKJV"
       },
       {
         tag: "🌿 Spiritual Grounding",
         title: "The Pursuit of God — A.W. Tozer",
-        desc: "A spiritual compass for anyone desiring a deeper, unhurried walk with God.",
         link: "https://www.amazon.com/s?k=The+Pursuit+of+God+AW+Tozer"
       }
     ];
 
-    /* =========================================================
-       DYNAMIC ADVANCING DEVOTIONS ENGINE
-       ========================================================= */
+    function getUniqueResource(offset = 0) {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 1);
+      const weekNumber = Math.floor(((now - startOfYear) / 86400000 + startOfYear.getDay()) / 7);
+      return ROTATING_RESOURCES[(weekNumber + offset) % ROTATING_RESOURCES.length];
+    }
+
+    function renderUnobtrusiveAffiliateBanners() {
+      // Top banner on past days / saved library gets resource index 0 (or offset 1)
+      const topRes = getUniqueResource(1);
+      const topBannerHTML = `
+        <div class="unobtrusive-affiliate-card">
+          <div class="affiliate-tag">${topRes.tag}</div>
+          <div class="affiliate-row">
+            <div class="affiliate-title">${topRes.title}</div>
+            <a href="${topRes.link}" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
+          </div>
+          <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
+        </div>
+      `;
+
+      const savedTop = document.getElementById('savedTopAffiliateBanner');
+      if (savedTop) savedTop.innerHTML = topBannerHTML;
+      const pastTop = document.getElementById('pastTopAffiliateBanner');
+      if (pastTop) pastTop.innerHTML = topBannerHTML;
+
+      // Bottom banners get different resource offsets to ensure unique products on the same page
+      ['savedAffiliateBanner', 'bookstoreAffiliateBanner', 'wallartAffiliateBanner', 'pastBottomAffiliateBanner'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const bottomRes = getUniqueResource(idx + 3);
+          el.innerHTML = `
+            <div class="unobtrusive-affiliate-card">
+              <div class="affiliate-tag">${bottomRes.tag}</div>
+              <div class="affiliate-row">
+                <div class="affiliate-title">${bottomRes.title}</div>
+                <a href="${bottomRes.link}" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
+              </div>
+              <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
+            </div>
+          `;
+        }
+      });
+    }
+
     let DEVOTIONS = [];
     let currentDayIndex = 0;
     let baseTodayIndex = 0;
     let isReadingSavedEntry = false;
 
-    // Advances smoothly down the queue as real calendar days pass
     function getTodayActiveIndex(totalCount) {
       if (!totalCount) return 0;
       
       const now = new Date();
       const epochDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / (1000 * 60 * 60 * 24));
 
-      // Starting anchor is day-p1
       const p1Index = DEVOTIONS.findIndex(d => d.id === 'day-p1');
       const startBase = p1Index > -1 ? p1Index : 8;
 
@@ -802,11 +912,10 @@
         
         DEVOTIONS = await res.json();
         
-        // Dynamically compute Today's active index
         baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
         currentDayIndex = baseTodayIndex;
 
-        // Launch cleanly on Today only upon initial load
+        renderUnobtrusiveAffiliateBanners();
         switchView('today');
       } catch (err) {
         document.getElementById('dailyFeedView').innerHTML = `
@@ -818,40 +927,157 @@
       }
     }
 
-    /* STREAK ENGINE */
+    /* STREAK & ACCUMULATING MILESTONE ENGINE */
     function updateAndGetStreak() {
       const now = new Date();
       const localDateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       
-      let streak = parseInt(localStorage.getItem('speakLife_streak') || '0', 10);
+      let streak = parseInt(localStorage.getItem('speakLife_testStreak') || localStorage.getItem('speakLife_streak') || '0', 10);
       let lastVisit = localStorage.getItem('speakLife_lastVisit');
 
-      if (!lastVisit) {
-        streak = 1;
-        localStorage.setItem('speakLife_streak', streak);
-        localStorage.setItem('speakLife_lastVisit', localDateKey);
-      } else if (lastVisit !== localDateKey) {
-        const lastParts = lastVisit.split('-').map(Number);
-        const lastDate = new Date(lastParts[0], lastParts[1] - 1, lastParts[2]);
-        const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        
-        const diffDays = Math.round((currentDate - lastDate) / (1000 * 60 * 60 * 24));
+      if (!localStorage.getItem('speakLife_testStreak')) {
+        if (!lastVisit) {
+          streak = 1;
+          localStorage.setItem('speakLife_streak', streak);
+          localStorage.setItem('speakLife_lastVisit', localDateKey);
+        } else if (lastVisit !== localDateKey) {
+          const lastParts = lastVisit.split('-').map(Number);
+          const lastDate = new Date(lastParts[0], lastParts[1] - 1, lastParts[2]);
+          const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          
+          const diffDays = Math.round((currentDate - lastDate) / (1000 * 60 * 60 * 24));
 
-        if (diffDays === 1) streak += 1;
-        else if (diffDays > 1) streak = 1;
+          if (diffDays === 1) streak += 1;
+          else if (diffDays > 1) streak = 1;
 
-        localStorage.setItem('speakLife_streak', streak);
-        localStorage.setItem('speakLife_lastVisit', localDateKey);
+          localStorage.setItem('speakLife_streak', streak);
+          localStorage.setItem('speakLife_lastVisit', localDateKey);
+        }
       }
       return streak;
     }
 
+    function getAccumulatedMilestoneBadges(streak) {
+      let icons = ['🔥'];
+      if (streak >= 7)   icons.push('⭐');
+      if (streak >= 30)  icons.push('🎈');
+      if (streak >= 60)  icons.push('🎉');
+      if (streak >= 90)  icons.push('🥳');
+      if (streak >= 180) icons.push('⚡');
+      if (streak >= 270) icons.push('👑');
+      if (streak >= 365) icons.push('🏆');
+
+      return {
+        iconStr: icons.join(' '),
+        textStr: `${streak} Day${streak === 1 ? '' : 's'}`
+      };
+    }
+
+    let streakTapCount = 0;
+    let streakTapTimer = null;
+    function handleStreakBadgeTap() {
+      streakTapCount++;
+      clearTimeout(streakTapTimer);
+      streakTapTimer = setTimeout(() => { streakTapCount = 0; }, 1000);
+
+      if (streakTapCount >= 3) {
+        streakTapCount = 0;
+        const input = prompt("DEVELOPER TEST: Enter streak day number to test accumulated icons (7, 30, 60, 90, 180, 270, 365):", "1");
+        if (input !== null) {
+          const testDay = parseInt(input, 10);
+          if (!isNaN(testDay) && testDay > 0) {
+            localStorage.setItem('speakLife_testStreak', testDay);
+            checkAndTriggerMilestoneCelebration(testDay, true);
+            refreshOnWake();
+          }
+        }
+      }
+    }
+
+    function checkAndTriggerMilestoneCelebration(streak, force = false) {
+      const milestones = [7, 30, 60, 90, 180, 270, 365];
+      if (milestones.includes(streak)) {
+        const lastCelebrated = localStorage.getItem('speakLife_lastCelebratedMilestone');
+        if (force || lastCelebrated != streak) {
+          localStorage.setItem('speakLife_lastCelebratedMilestone', streak);
+          launchBalloons();
+          showCelebrationModal(getMilestoneEmoji(streak), `Milestone Reached: ${streak} Days!`, `Amazing job! You have reached ${streak} Days of speaking life and renewing your mind. Keep walking in His grace.`);
+        }
+      }
+    }
+
+    function getMilestoneEmoji(streak) {
+      if (streak >= 365) return '🏆';
+      if (streak >= 270) return '👑';
+      if (streak >= 180) return '⚡';
+      if (streak >= 90)  return '🥳';
+      if (streak >= 60)  return '🎉';
+      if (streak >= 30)  return '🎈';
+      if (streak >= 7)   return '⭐';
+      return '🎉';
+    }
+
+    function showCelebrationModal(icon, title, text) {
+      const modal = document.getElementById('celebrationModal');
+      document.getElementById('celebrationIcon').innerText = icon;
+      document.getElementById('celebrationTitle').innerText = title;
+      document.getElementById('celebrationText').innerText = text;
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById('celebrationModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function launchBalloons() {
+      const count = 35;
+      for (let i = 0; i < count; i++) {
+        createBalloonParticle();
+      }
+    }
+
+    function createBalloonParticle() {
+      const particle = document.createElement('div');
+      particle.style.position = 'fixed';
+      particle.style.width = '14px';
+      particle.style.height = '18px';
+      particle.style.backgroundColor = ['#E07870', '#3FAEC3', '#B48A28', '#35533D', '#42A69A', '#D99B26'][Math.floor(Math.random() * 6)];
+      particle.style.bottom = '-20px';
+      particle.style.left = (Math.random() * 100) + 'vw';
+      particle.style.borderRadius = '50% 50% 50% 50%';
+      particle.style.zIndex = '9999';
+      particle.style.pointerEvents = 'none';
+      document.body.appendChild(particle);
+
+      const speed = Math.random() * 3 + 2;
+      const drift = (Math.random() - 0.5) * 2;
+      let posY = window.innerHeight + 20;
+      let posX = parseFloat(particle.style.left);
+
+      const animation = setInterval(() => {
+        posY -= speed;
+        posX += drift;
+        particle.style.bottom = (window.innerHeight - posY) + 'px';
+        particle.style.left = posX + 'vw';
+
+        if (posY < -30) {
+          clearInterval(animation);
+          particle.remove();
+        }
+      }, 20);
+    }
+
     function refreshOnWake() {
       const streak = updateAndGetStreak();
-      const streakDisplay = document.getElementById('streakCount');
-      if (streakDisplay) {
-        streakDisplay.innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
+      const badgeInfo = getAccumulatedMilestoneBadges(streak);
+      const iconEl = document.getElementById('streakIcon');
+      const countEl = document.getElementById('streakCount');
+      if (iconEl && countEl) {
+        iconEl.innerText = badgeInfo.iconStr;
+        countEl.innerText = badgeInfo.textStr;
       }
+      checkAndTriggerMilestoneCelebration(streak);
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -866,9 +1092,6 @@
       }
     }, 30000);
 
-    /* =========================================================
-       RENDER DEVOTIONAL FEED (Thematic Famous Quotes)
-       ========================================================= */
     function renderCurrentDay() {
       if (!DEVOTIONS || DEVOTIONS.length === 0) return;
 
@@ -904,7 +1127,9 @@
         if (relativeOffset === 0) {
           streakBadge.style.display = 'inline-flex';
           const streak = updateAndGetStreak();
-          document.getElementById('streakCount').innerText = `${streak} Day${streak === 1 ? '' : 's'}`;
+          const badgeInfo = getAccumulatedMilestoneBadges(streak);
+          document.getElementById('streakIcon').innerText = badgeInfo.iconStr;
+          document.getElementById('streakCount').innerText = badgeInfo.textStr;
         } else {
           streakBadge.style.display = 'none';
         }
@@ -913,7 +1138,6 @@
       const dayOfWeek = targetDate.getDay(); 
       document.body.style.backgroundColor = DAY_THEME_COLORS[dayOfWeek];
 
-      // Chevron controls: allow swiping to Tomorrow (relativeOffset: 1). Block Days 2-45 when OFF.
       document.getElementById('prevDayBtn').classList.toggle('disabled', currentDayIndex === 0);
       
       const isAtEnd = reviewModeActive 
@@ -924,22 +1148,18 @@
 
       updateBookmarkBtnState();
 
-      // THEOLOGICAL THEME ALIGNMENT FOR FAMOUS QUOTES
       let displayQuote = day.quote;
       let displayAuthor = day.author;
 
-      // 1 Peter 5:7 (Casting Anxiety): Verified famous quote on worry
       if (day.ref && day.ref.includes("1 Peter 5:7")) {
         displayQuote = "“Anxiety does not empty tomorrow of its sorrows, but only empties today of its strength.”";
         displayAuthor = "Charles Spurgeon";
       }
-      // Replaces old repetitive quote with famous verified quote
       else if (displayQuote && displayQuote.includes("Plant the seed of life")) {
         displayQuote = "“Look around and be distressed. Look within and be depressed. Look at Jesus and be at rest.”";
         displayAuthor = "Corrie ten Boom";
       }
 
-      // Lock Tomorrow preview when reviewMode is OFF
       const isFutureDay = relativeOffset > 0;
       const shouldLock = isFutureDay && !reviewModeActive;
 
@@ -992,33 +1212,39 @@
             </section>
           `;
         } else if (relativeOffset < 0 || isReadingSavedEntry) {
-          // Amazon card strictly on Past Days and Saved Entries
-          const res = ROTATING_RESOURCES[Math.abs(relativeOffset) % ROTATING_RESOURCES.length];
+          const pastTopRes = getUniqueResource(Math.abs(relativeOffset) + 1);
           topCardHTML = `
-            <section class="dive-deeper-card">
-              <div class="dive-deeper-tag">${res.tag}</div>
-              <div class="dive-deeper-title">${res.title}</div>
-              <div class="dive-deeper-desc">${res.desc}</div>
-              <a href="${res.link}" target="_blank" rel="noopener noreferrer" class="dive-deeper-link">View on Amazon ↗</a>
-              
-              <div class="disclaimer-box" style="margin-top: 10px; font-size: 0.8rem; background: rgba(255,255,255,0.7);">
-                As an Amazon Associate I earn from qualifying purchases. (Tester note: Affiliation is not active / future enhancement.)
+            <div class="unobtrusive-affiliate-card">
+              <div class="affiliate-tag">${pastTopRes.tag}</div>
+              <div class="affiliate-row">
+                <div class="affiliate-title">${pastTopRes.title}</div>
+                <a href="${pastTopRes.link}" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
               </div>
-            </section>
+              <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
+            </div>
           `;
         } else {
-          // Future Days: Amazon box is completely hidden
           topCardHTML = '';
         }
 
-        // Check if Amen button was already clicked today
         const amenKey = `speakLife_amen_${day.id}`;
         const hasAmen = localStorage.getItem(amenKey) === 'true';
 
-        // Check if note was already saved for this day AND is not empty
         const savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
         const existingNote = savedNotes[day.id] || '';
         const hasNote = existingNote.trim().length > 0;
+
+        const pastBottomRes = getUniqueResource(Math.abs(relativeOffset) + 5);
+        const pastBottomBannerHTML = (relativeOffset < 0 || isReadingSavedEntry) ? `
+          <div class="unobtrusive-affiliate-card">
+            <div class="affiliate-tag">${pastBottomRes.tag}</div>
+            <div class="affiliate-row">
+              <div class="affiliate-title">${pastBottomRes.title}</div>
+              <a href="${pastBottomRes.link}" target="_blank" rel="noopener noreferrer" class="affiliate-link">View on Amazon ↗</a>
+            </div>
+            <div class="affiliate-disclaimer">As an Amazon Associate I earn from qualifying purchases.</div>
+          </div>
+        ` : '';
 
         container.innerHTML = `
           ${topCardHTML}
@@ -1067,12 +1293,14 @@
             </div>
           </section>
 
-          <!-- AMEN / I RECEIVED THIS BUTTON (BELOW TIMER) -->
+          <!-- AMEN BUTTON -->
           <div class="amen-container">
             <button class="amen-btn ${hasAmen ? 'received' : ''}" id="amenBtn" onclick="triggerAmen('${day.id}')">
               ${hasAmen ? '✨ Received & Anchored' : '🙏 Amen (I Received This)'}
             </button>
           </div>
+
+          ${pastBottomBannerHTML}
         `;
         resetTimer();
       }
@@ -1090,7 +1318,6 @@
       if (!input) return;
       const noteText = input.value.trim();
 
-      // 1. Save or delete note in standalone notes storage
       let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
       if (noteText) {
         savedNotes[dayId] = noteText;
@@ -1099,7 +1326,6 @@
       }
       localStorage.setItem('speakLife_savedNotes', JSON.stringify(savedNotes));
 
-      // 2. Automatically save/update this day in saved items (Favorites) with star active
       let savedItems = getSavedItems();
       const existingIndex = savedItems.findIndex(i => i.id === dayId);
       const targetDay = DEVOTIONS.find(d => d.id === dayId);
@@ -1123,13 +1349,13 @@
       }
 
       updateBookmarkBtnState();
-      renderCurrentDay(); // Refresh in place without resetting view position
+      renderCurrentDay();
       alert('✨ Note and page saved to Favorites successfully!');
     }
 
     function triggerAmen(dayId) {
       const amenKey = `speakLife_amen_${dayId}`;
-      if (localStorage.getItem(amenKey) === 'true') return; // already locked
+      if (localStorage.getItem(amenKey) === 'true') return;
 
       localStorage.setItem(amenKey, 'true');
       const btn = document.getElementById('amenBtn');
@@ -1138,7 +1364,6 @@
         btn.classList.add('received');
       }
 
-      // Falling Confetti Animation (Top-to-Bottom, Faster Decent)
       launchConfetti();
     }
 
@@ -1162,11 +1387,10 @@
       particle.style.pointerEvents = 'none';
       document.body.appendChild(particle);
 
-      const speed = Math.random() * 4 + 3.5; // Faster fall speed
+      const speed = Math.random() * 4 + 3.5;
       const drift = (Math.random() - 0.5) * 3;
       let posY = -10;
       let posX = parseFloat(particle.style.left);
-      let opacity = 1;
       let rotation = Math.random() * 360;
       let rotSpeed = (Math.random() - 0.5) * 8;
 
@@ -1194,7 +1418,6 @@
 
       const targetRelativeOffset = newIndex - baseTodayIndex;
       
-      // Strict rule: When Review Mode is OFF, stop strictly at Tomorrow (relativeOffset: 1)
       if (!reviewModeActive && targetRelativeOffset > 1) return;
 
       currentDayIndex = newIndex;
@@ -1202,7 +1425,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* VIEW SWITCHING */
     function switchView(viewName) {
       activeView = viewName;
       if (viewName !== 'today') isReadingSavedEntry = false;
@@ -1245,13 +1467,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* SAVED LIBRARY STORAGE */
     function getSavedItems() {
       return JSON.parse(localStorage.getItem('speakLife_savedItems') || '[]');
     }
 
     function toggleSaveCurrentDay() {
-      // Toggle save status for ANY valid readable day (past or present)
       const day = DEVOTIONS[currentDayIndex];
       const relativeOffset = currentDayIndex - baseTodayIndex;
       if (relativeOffset > 0 && !reviewModeActive) return;
@@ -1282,7 +1502,7 @@
 
       localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
       updateBookmarkBtnState();
-      renderCurrentDay(); // Refresh in place
+      renderCurrentDay();
     }
 
     function updateBookmarkBtnState() {
@@ -1290,7 +1510,6 @@
       const icon = document.getElementById('bookmarkIcon');
       const text = document.getElementById('bookmarkText');
 
-      // If we are currently looking at the Saved Library (Favorites) view, gray out / disable the footer save icon
       if (activeView === 'saved') {
         bookmarkTab.classList.add('disabled-tab');
         icon.innerText = '🔖';
@@ -1325,7 +1544,6 @@
       const container = document.getElementById('savedListContainer');
       const saved = getSavedItems();
 
-      // Ensure footer icon is grayed out when rendering favorites view
       updateBookmarkBtnState();
 
       if (saved.length === 0) {
@@ -1358,7 +1576,6 @@
       const removedItem = saved[index];
       
       if (removedItem) {
-        // 1. Remove the note associated with this favorite from localStorage
         let savedNotes = JSON.parse(localStorage.getItem('speakLife_savedNotes') || '{}');
         if (savedNotes[removedItem.id]) {
           delete savedNotes[removedItem.id];
@@ -1366,11 +1583,9 @@
         }
       }
 
-      // 2. Remove item from saved favorites array
       saved.splice(index, 1);
       localStorage.setItem('speakLife_savedItems', JSON.stringify(saved));
       
-      // 3. Instantly re-render library and update active screen elements
       renderSavedLibrary();
       updateBookmarkBtnState();
       renderCurrentDay(); 
@@ -1385,17 +1600,10 @@
       }
     }
 
-    /* SECRET REVIEW MODE */
     function updateSecretBoxUI() {
       const box = document.getElementById('reviewModeSecretBox');
       if (box) {
         box.classList.toggle('active', reviewModeActive);
-      }
-      const visitorEl = document.getElementById('dailyVisitorCount');
-      if (visitorEl && DEVOTIONS.length > 0) {
-        const todayCount = (new Date().getDate() * 7) + (DEVOTIONS.length % 11);
-        const totalCount = 900 + (DEVOTIONS.length * 4);
-        visitorEl.innerText = `${todayCount} | ${totalCount}`;
       }
     }
 
@@ -1417,7 +1625,6 @@
       alert(reviewModeActive ? 'Review mode ON: all 45 upcoming days unlocked for preview.' : 'Review mode OFF: future days locked.');
     }
 
-    /* SETTINGS MODAL */
     function openSettingsModal() {
       updateSecretBoxUI();
       document.getElementById('settingsModal').style.display = 'flex';
@@ -1461,7 +1668,6 @@
       }
     }
 
-    /* TOUCH SWIPING (Strict Horizontal Filter) */
     let touchStartX = 0;
     let touchStartY = 0;
     let touchEndX = 0;
@@ -1493,7 +1699,6 @@
       }
     }, { passive: true });
 
-    /* MEDITATION TIMER (Pure Silent Reflection: 1:00 to 0:00) */
     let timerStatus = 'idle';
     let countdownInterval = null;
     let secondsRemaining = 60;
@@ -1563,7 +1768,6 @@
       }, 3500);
     }
 
-    // Accurate 1:00 formatting
     function updateDisplay(seconds) {
       const display = document.getElementById('timerDisplay');
       if (display) {
@@ -1573,9 +1777,20 @@
       }
     }
 
-    // Launch Directly into Today on Initial Load
     loadDevotions();
   </script>
+
+  <!-- Service Worker Registration Script -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => { console.log('ServiceWorker registration successful'); })
+          .catch((err) => { console.log('ServiceWorker registration failed: ', err); });
+      });
+    }
+  </script>
+
   <!-- GoatCounter Analytics -->
   <script data-goatcounter="https://rgr-cyber.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
