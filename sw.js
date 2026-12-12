@@ -1,4 +1,4 @@
-const CACHE_NAME = 'speaklife-cache-v5.5.7';
+const CACHE_NAME = 'speaklife-cache-v5.5.9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

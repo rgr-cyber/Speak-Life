@@ -1282,7 +1282,6 @@
         const existingNote = savedNotes[day.id] || '';
         const hasNote = existingNote.trim().length > 0;
 
-        // Automatically open the note box if reviewing a saved entry
         const noteBoxDisplay = isReadingSavedEntry ? 'display: flex;' : 'display: none;';
 
         container.innerHTML = `
@@ -1843,21 +1842,21 @@
     loadDevotions();
   </script>
 
-  <!-- Service Worker Registration Script with BST's Immediate Update Engine -->
+  <!-- Service Worker Registration with Safe Single-Reload on Update -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
           .then(reg => {
             console.log('Service Worker registered successfully:', reg.scope);
-            reg.update(); // Forces browser to check sw.js immediately
+            reg.update(); // Forces background check on start
           })
           .catch(err => console.log('Service Worker registration failed:', err));
 
-        let refreshing = false;
+        // When a new service worker takes over, reload ONCE safely to activate new files
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!refreshing) {
-            refreshing = true;
+          if (!sessionStorage.getItem('speakLife_updatedReload')) {
+            sessionStorage.setItem('speakLife_updatedReload', 'true');
             window.location.reload();
           }
         });
