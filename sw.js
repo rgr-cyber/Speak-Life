@@ -1,13 +1,17 @@
-const CACHE_NAME = 'speaklife-cache-v5.5.9';
+const CACHE_NAME = 'speaklife-cache-v6.4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './devotions.json',
+  './manifest.json',
   './art1.jpg',
-  './art2.jpg'
+  './art2.jpg',
+  './art3.jpg',
+  './art4.jpg',
+  './art5.jpg'
 ];
 
-/* Install Event: Pre-cache App Shell and Devotions */
+/* Install Event: Pre-cache App Shell, Devotions, and Art Assets */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -37,7 +41,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Let external scripts (like GoatCounter, Google Forms, or Etsy) bypass cache
+  // Let external requests (GoatCounter, Etsy, Google Forms) bypass cache
   if (!event.request.url.startsWith(self.location.origin)) {
     return;
   }
@@ -64,7 +68,7 @@ self.addEventListener('fetch', (event) => {
         })
     );
   } else {
-    // Cache-First strategy for static files (devotions.json, art1.jpg, art2.jpg)
+    // Cache-First strategy for static assets (devotions.json, images, manifest)
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
         if (cachedResponse) {

@@ -1,0 +1,25 @@
+{
+  "name": "Speak Life: Daily Words of Faith & Encouragement",
+  "short_name": "Speak Life",
+  "description": "Daily 3-minute mind renewal routine with living scripture, encouragement, and silent reflection.",
+  "start_url": "/Speak-Life/index.html",
+  "scope": "/Speak-Life/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E6F0EA",
+  "theme_color": "#35533D",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

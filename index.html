@@ -9,6 +9,14 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
+  <!-- PWA Manifest & Mobile Web App Meta Tags -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#35533D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Speak Life">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
   <title>Speak Life: Daily Words of Faith & Encouragement</title>
 
   <!-- Google Fonts -->
@@ -171,7 +179,7 @@
       font-weight: 600;
       color: var(--text-muted);
       letter-spacing: 0.02em;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .saved-entry-indicator {
@@ -192,7 +200,7 @@
       text-transform: uppercase;
     }
 
-    /* STANDALONE 26px NAVIGATION ARROWS */
+    /* NAVIGATION ARROWS */
     #prevDayBtn, #nextDayBtn {
       position: fixed;
       top: 50%;
@@ -242,6 +250,49 @@
       border-radius: 16px;
       padding: 24px 18px;
       box-shadow: var(--shadow-soft);
+    }
+
+    /* COMPACT SHARE APP CARD (WARM YELLOW, BALANCED PROPORTIONS) */
+    .share-app-card {
+      background: #FEEC85;
+      border: 1.5px solid #D4A017;
+      border-radius: 14px;
+      padding: 12px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .share-app-card:active { transform: scale(0.98); }
+    .share-app-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #734502;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .share-app-text {
+      font-size: 0.84rem;
+      color: #332605;
+      line-height: 1.34;
+      font-weight: 600;
+    }
+    .share-app-btn {
+      background: var(--accent-sage);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      margin-top: 2px;
+      box-shadow: 0 2px 6px rgba(53, 83, 61, 0.2);
     }
 
     /* BETA TESTER BANNER */
@@ -311,6 +362,57 @@
     .quote-text { font-family: var(--font-serif); font-style: italic; font-weight: 700; font-size: 1.22rem; color: var(--text-main); line-height: 1.34; }
     .quote-author { font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700; color: var(--accent-gold); text-align: right; margin-top: 10px; letter-spacing: 0.02em; }
 
+    /* ROTATING PERSUASIVE FAITH ADS */
+    .faith-ad-card {
+      background: #FDFBF5;
+      border: 1.5px solid #DEC8A3;
+      border-radius: 16px;
+      padding: 18px 18px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-soft);
+      margin: 2px 0;
+    }
+    .faith-ad-headline {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent-sage);
+      line-height: 1.3;
+    }
+    .faith-ad-body {
+      font-size: 0.90rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .faith-ad-btn {
+      background: linear-gradient(135deg, #35533D 0%, #466E51 100%);
+      color: #FFF !important;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 2px;
+      box-shadow: 0 3px 12px rgba(53, 83, 61, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .faith-ad-btn:active { transform: scale(0.97); }
+
+    /* ETSY CREATOR DISCLAIMER */
+    .etsy-creator-disclaimer {
+      font-size: 0.74rem;
+      color: #555555;
+      font-style: italic;
+      text-align: center;
+      margin-top: 5px;
+      line-height: 1.35;
+      width: 100%;
+    }
+
     /* AMEN BUTTON */
     .amen-container {
       display: flex;
@@ -349,7 +451,7 @@
       color: #F8F9F8;
       padding: 16px 26px;
       border-radius: 16px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       box-shadow: 0 10px 30px rgba(0,0,0,0.3);
       border: 1.5px solid #B48A28;
@@ -358,13 +460,14 @@
       z-index: 999;
       pointer-events: none;
       text-align: center;
+      max-width: 85%;
     }
     .toast-notification.show {
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
     }
 
-    /* CLEAN NOTE CARD (Warm Parchment, Clean Uniform Border) */
+    /* COLLAPSIBLE NOTE CARD */
     .note-card {
       background: #FBF8EE;
       border: 1.5px solid #E5DEC6;
@@ -462,7 +565,7 @@
     .meditation-btn.paused { background: var(--accent-gold); }
     .reset-btn { background: #DEE9E2; color: var(--text-muted); border: 1px solid var(--border-crisp); padding: 9px 12px; border-radius: 20px; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: none; }
 
-    /* CUSTOM IN-APP CELEBRATION MODAL */
+    /* CELEBRATION MODAL */
     .celebration-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 300; justify-content: center; align-items: center; padding: 20px; }
     .celebration-card { background: #FFFFFF; width: 100%; max-width: 340px; border-radius: 20px; padding: 24px 20px; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 14px; animation: celebrationPop 0.25s ease-out; }
     @keyframes celebrationPop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -480,7 +583,6 @@
     .banner-teal .banner-title { color: #FFFFFF; }
     .banner-teal .banner-subtitle { color: #FFE680 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.25); }
     
-    /* VIBRANT RASPBERRY-ROSE WALL ART BANNER */
     .banner-red { 
       background: linear-gradient(135deg, #C2335A 0%, #D8436D 100%); 
       box-shadow: 0 6px 18px rgba(194, 51, 90, 0.25); 
@@ -489,7 +591,6 @@
 
     .disclaimer-box { font-size: 0.88rem; color: #000000 !important; font-weight: 500; background: rgba(255, 255, 255, 0.85); border: 1px dashed var(--border-crisp); padding: 12px 14px; border-radius: 12px; text-align: center; line-height: 1.4; }
 
-    /* WARM TAN INTRO BOX */
     .tan-intro-box {
       background: #F4E8D1;
       border: 1.5px solid #DEC8A3;
@@ -503,7 +604,6 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* PURE WHITE CREATOR DISCLAIMER BOX */
     .white-creator-box {
       background: #FFFFFF;
       border: 1.5px solid var(--border-crisp);
@@ -523,7 +623,6 @@
     .saved-item-ref { font-size: 0.84rem; font-weight: 700; color: var(--accent-gold); }
     .saved-item-verse { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; line-height: 1.32; }
     
-    /* READABLE YELLOW/GOLD NOTE PREVIEW */
     .saved-item-note-preview { 
       background: #2D3A30; 
       border-left: 3px solid var(--accent-gold); 
@@ -541,6 +640,7 @@
     .btn-read { color: var(--accent-sage); }
     .btn-delete { color: #A84242; }
 
+    /* WALL ART SHOWCASE GRID */
     .art-showcase-grid { display: flex; flex-direction: column; gap: 18px; margin-top: 2px; }
     .art-item-card { background: var(--card-bg); border: 1px solid var(--border-crisp); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; }
     .art-img { width: 100%; height: auto; max-height: 360px; object-fit: contain; background: #FFFFFF; display: block; border-bottom: 1px solid var(--border-subtle); }
@@ -579,7 +679,6 @@
     .modal-item-desc { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
     .modal-item-icon { font-size: 1.1rem; color: var(--text-muted); margin-left: 10px; }
 
-    /* ABOUT APP CARD IN MODAL */
     .about-app-card {
       background: #FAFCFA;
       border-left: 4px solid var(--accent-sage);
@@ -594,7 +693,6 @@
     .about-app-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.42; }
     .about-verse-quote { font-family: var(--font-sans); font-size: 0.88rem; color: var(--text-main); line-height: 1.4; margin-top: 2px; margin-bottom: 2px; }
 
-    /* QUICK NAVIGATION GUIDE IN SETTINGS */
     .guide-card {
       background: #F8FBF9;
       border: 1px solid var(--border-crisp);
@@ -632,7 +730,7 @@
     .offline-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 400; justify-content: center; align-items: center; padding: 20px; }
     .offline-modal-card { background: #FFFFFF; width: 100%; max-width: 320px; border-radius: 18px; padding: 22px 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 12px; }
 
-    /* TALLER FLOATING ROUNDED FOOTER */
+    /* FLOATING ROUNDED FOOTER */
     .bottom-nav {
       position: fixed;
       bottom: max(10px, env(safe-area-inset-bottom, 10px));
@@ -715,7 +813,7 @@
     <!-- TOAST NOTIFICATION -->
     <div class="toast-notification" id="toastNotification">✨ Note and page saved successfully!</div>
 
-    <!-- CUSTOM IN-APP CELEBRATION MODAL -->
+    <!-- CELEBRATION MODAL -->
     <div class="celebration-overlay" id="celebrationModal">
       <div class="celebration-card">
         <div class="celebration-icon" id="celebrationIcon">🎉</div>
@@ -750,6 +848,9 @@
         <em>Tip: To keep a permanent record of your favorite reflections, use the Share button below to email or text them to yourself.</em>
       </div>
 
+      <!-- ROTATING FAITH AD IN FAVORITES VIEW -->
+      <div id="favoritesAdSlot"></div>
+
       <div class="saved-list" id="savedListContainer"></div>
     </section>
 
@@ -761,7 +862,7 @@
       </div>
       
       <div class="tan-intro-box">
-        Transform your living room, office, or prayer space into a sanctuary of faith. Explore our complete collection featuring 37 Biblical Inspiration pieces to uplift your spirit, plus 156 Inspiring Photographs curated to bring peace and beauty to your surroundings.
+        Transform your living room, office, or prayer space into a sanctuary of faith. Explore our complete collection featuring 37 Biblical Inspiration pieces to uplift your spirit, plus 156 Inspiring Photographs curated to bring peace and beauty to your surroundings. Enjoy 25% off automatically with coupon code <strong>APP25</strong>.
       </div>
 
       <div class="white-creator-box">
@@ -769,27 +870,68 @@
       </div>
 
       <div class="art-showcase-grid">
+        <!-- ITEM 1 -->
         <div class="art-item-card">
           <img src="./art1.jpg" alt="Be Of Good Cheer John 16:33 Art" class="art-img">
           <div class="art-item-body">
             <div class="art-item-title">Be Of Good Cheer — John 16:33</div>
             <div class="art-item-desc">Floral geometric watercolor printable scripture decor declaring Christ's victory over the world.</div>
-            <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy ↗</a>
+            <a href="https://www.etsy.com/listing/1402816450/digital-download-print-christian-wall?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy (25% Off) ↗</a>
+            <div class="etsy-creator-disclaimer">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
           </div>
         </div>
+
+        <!-- ITEM 2 -->
         <div class="art-item-card">
           <img src="./art2.jpg" alt="LOVE 1 Corinthians 13 Art" class="art-img">
           <div class="art-item-body">
             <div class="art-item-title">"LOVE" — 1 Corinthians 13:4-8</div>
             <div class="art-item-desc">Serene botanical wall art print with the timeless scripture declaration that love never fails.</div>
-            <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy ↗</a>
+            <a href="https://www.etsy.com/listing/1378153574/download-print-hang-love-faith-based?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy (25% Off) ↗</a>
+            <div class="etsy-creator-disclaimer">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="art-item-card">
+          <img src="./art3.jpg" alt="Printable Scripture Decor" class="art-img">
+          <div class="art-item-body">
+            <div class="art-item-title">Faith & Grace — Scripture Decor</div>
+            <div class="art-item-desc">Instant-delivery printable scripture art designed to bring peaceful truth and comfort into your home.</div>
+            <a href="https://www.etsy.com/listing/1416857403/instant-delivery-printable-scripture?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy (25% Off) ↗</a>
+            <div class="etsy-creator-disclaimer">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="art-item-card">
+          <img src="./art4.jpg" alt="Printable Home Decor Christian Gift" class="art-img">
+          <div class="art-item-body">
+            <div class="art-item-title">Walk By Faith — Christian Home Decor</div>
+            <div class="art-item-desc">Beautiful uplifting scripture wall decor, styled gracefully for living rooms, hallways, or prayer nooks.</div>
+            <a href="https://www.etsy.com/listing/1402810180/printable-home-decor-christian-gift?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy (25% Off) ↗</a>
+            <div class="etsy-creator-disclaimer">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
+          </div>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="art-item-card">
+          <img src="./art5.jpg" alt="Inspirational Bible Verses Decor" class="art-img">
+          <div class="art-item-body">
+            <div class="art-item-title">Trust In The Lord — Inspirational Verse</div>
+            <div class="art-item-desc">Serene botanical faith-based wall print serving as a daily visual reminder of God's steadfast promises.</div>
+            <a href="https://www.etsy.com/listing/1406625393/inspirational-bible-verses-decor?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-item-btn">🖼️ View on Etsy (25% Off) ↗</a>
+            <div class="etsy-creator-disclaimer">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
           </div>
         </div>
       </div>
       
-      <a href="https://www.etsy.com/shop/InspiredFaithPrints?section_id=50429090" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-btn-main">
-        Surround your household with life-giving truth. Explore our full Etsy collection of inspiring scripture decor and find your favorite verse framed in beautiful design today—featuring 37 Christian prints and 156 other captivating photographs ↗
-      </a>
+      <div>
+        <a href="https://inspiredfaithprints.etsy.com?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="art-btn-main">
+          Surround your household with life-giving truth. Explore our full Etsy collection of inspiring scripture decor and find your favorite verse framed in beautiful design today—enjoy 25% off with code APP25 ↗
+        </a>
+        <div class="etsy-creator-disclaimer" style="margin-top:8px;">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
+      </div>
     </section>
 
     <!-- SETTINGS & INFO MODAL -->
@@ -828,15 +970,15 @@
             <div class="guide-item"><strong>📖 Devotional:</strong> Daily 3-minute mind renewal routine with living scripture, encouragement, and a 60-second reflection timer. Swipe or tap arrows to navigate past days; you can also preview 1 day into the future.</div>
             <div class="guide-item"><strong>🔖 Save & Notes:</strong> Add your personal prayer or reflection in the note box and tap "Save Note And Page" to store it securely on this device.</div>
             <div class="guide-item"><strong>📂 Favorites:</strong> Revisit your saved scriptures and read past personal notes anytime.</div>
-            <div class="guide-item"><strong>🖼️ Wall Art:</strong> Handcrafted printable scripture decor and photography to surround your space with truth.</div>
-            <div class="guide-item"><strong>📤 Share:</strong> Send today's verse, quote, and encouragement directly to friends and family.</div>
+            <div class="guide-item"><strong>🖼️ Wall Art:</strong> Handcrafted printable scripture decor and photography to surround your space with truth (save 25% with code APP25).</div>
+            <div class="guide-item"><strong>📤 Share:</strong> Send the full devotional (Scripture, Encouraging Word, and Quote) directly to friends and family.</div>
           </div>
 
-          <!-- SEND FEEDBACK DIRECTLY UNDER INSTRUCTIONS -->
+          <!-- SEND FEEDBACK -->
           <a href="https://forms.gle/JhfPuYQEkZefRKqt9" target="_blank" rel="noopener noreferrer" class="modal-item-row clickable" style="border-top:1px solid #F0F4F2; margin-top:2px;">
             <div>
               <div class="modal-item-title" style="color:var(--accent-sage);">Send Feedback / Bug Report ↗</div>
-              <div class="modal-item-desc">Help us improve Speak Life with your quick 5-minute feedback!</div>
+              <div class="modal-item-desc">Help us improve Speak Life with your quick feedback!</div>
             </div>
             <div class="modal-item-icon">📝</div>
           </a>
@@ -857,8 +999,12 @@
 
           <div class="modal-section-label" style="margin-top:10px;">Policies & Disclosures</div>
 
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Privacy Policy</div>
+          <!-- COMPLETE PRIVACY POLICY -->
+          <div style="padding: 10px 0; border-bottom: 1px solid #F0F4F2;">
+            <div class="modal-item-title" style="color:var(--accent-sage); margin-bottom:4px;">Privacy Policy</div>
+            <div class="modal-item-desc" style="line-height:1.45; font-size:0.84rem;">
+              Speak Life does not collect, sell, or store personal data on external servers; all streaks, visit history, saved favorites, and personal prayer notes are stored locally on the user's device using browser storage and can be cleared anytime via "Clear Saved Data / App Reset".
+            </div>
           </div>
 
           <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
@@ -888,7 +1034,7 @@
       </div>
     </div>
 
-    <!-- ENHANCED FLOATING ROUNDED FOOTER (5 Core Tabs) -->
+    <!-- FLOATING ROUNDED FOOTER (5 Core Tabs) -->
     <nav class="bottom-nav">
       <button class="nav-item active" id="tabToday" onclick="switchView('today')">
         <span class="nav-icon">📖</span>
@@ -919,6 +1065,53 @@
       "#F8F1E2", "#E4F2E9", "#E2EEF7", "#E5EFE2", "#F8EFE0", "#F1E6F1", "#EAEAEA"
     ];
     const COLOR_WALL_ART = "#ECEFEF";
+
+    /* ROTATING PERSUASIVE FAITH ADS (4 VARIATIONS) */
+    const FAITH_ADS = [
+      {
+        id: 1,
+        headline: "🖼 Keep God’s Word in Your Heart & Home",
+        body: "Bring timeless scripture into your living room, office, or prayer corner with printable wall art—enjoy 25% off automatically with code APP25.",
+        buttonText: "Browse Scripture Wall Art ↗"
+      },
+      {
+        id: 2,
+        headline: "✨ Encouraged by Today’s Reflection?",
+        body: "Frame your favorite Biblical promises or gift uplifting wall prints to someone you love—save 25% today with code APP25.",
+        buttonText: "Explore Printable Faith Art ↗"
+      },
+      {
+        id: 3,
+        headline: "💛 Grateful This App Is 100% Free & Ad-Free?",
+        body: "Support the creator behind Speak Life by exploring our instant-download scripture & nature wall prints—25% off with code APP25.",
+        buttonText: "Visit the Creator’s Print Shop ↗"
+      },
+      {
+        id: 4,
+        headline: "🏡 Turn Any Room Into a Sanctuary of Peace",
+        body: "Print and frame high-resolution scripture and scenic photography in minutes—claim 25% off your order with code APP25.",
+        buttonText: "Shop Printable Wall Prints ↗"
+      }
+    ];
+
+    let lastAdId = -1;
+    function getNextFaithAd() {
+      const candidates = FAITH_ADS.filter(ad => ad.id !== lastAdId);
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)] || FAITH_ADS[0];
+      lastAdId = chosen.id;
+      return chosen;
+    }
+
+    function buildFaithAdHTML(ad) {
+      return `
+        <div class="faith-ad-card">
+          <div class="faith-ad-headline">${ad.headline}</div>
+          <div class="faith-ad-body">${ad.body}</div>
+          <a href="https://inspiredfaithprints.etsy.com?coupon=APP25" onclick="handleExternalLink(event, this.href)" target="_blank" rel="noopener noreferrer" class="faith-ad-btn">${ad.buttonText}</a>
+          <div class="etsy-creator-disclaimer">This link goes to an Etsy shop operated by the creator of the Speak Life app.</div>
+        </div>
+      `;
+    }
 
     let activeView = 'today';
     let reviewModeActive = localStorage.getItem('speakLife_reviewMode') === 'true';
@@ -968,6 +1161,9 @@
         baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
         currentDayIndex = baseTodayIndex;
 
+        // Ensure daily visit streak is updated on app load
+        updateDailyVisitStreak();
+
         switchView('today');
       } catch (err) {
         document.getElementById('dailyFeedView').innerHTML = `
@@ -979,34 +1175,59 @@
       }
     }
 
-    /* STREAK & ACCUMULATING MILESTONE ENGINE */
-    function updateAndGetStreak() {
-      const now = new Date();
-      const localDateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-      
-      let streak = parseInt(localStorage.getItem('speakLife_testStreak') || localStorage.getItem('speakLife_streak') || '0', 10);
-      let lastVisit = localStorage.getItem('speakLife_lastVisit');
+    /* RELIABLE LOCAL STREAK ENGINE (LOCAL TIMEZONE ONLY) */
+    function getLocalDateString(dateObj = new Date()) {
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
 
-      if (!localStorage.getItem('speakLife_testStreak')) {
-        if (!lastVisit) {
-          streak = 1;
-          localStorage.setItem('speakLife_streak', streak);
-          localStorage.setItem('speakLife_lastVisit', localDateKey);
-        } else if (lastVisit !== localDateKey) {
-          const lastParts = lastVisit.split('-').map(Number);
-          const lastDate = new Date(lastParts[0], lastParts[1] - 1, lastParts[2]);
-          const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          
-          const diffDays = Math.round((currentDate - lastDate) / (1000 * 60 * 60 * 24));
+    function getYesterdayDateString() {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      return getLocalDateString(yesterday);
+    }
 
-          if (diffDays === 1) streak += 1;
-          else if (diffDays > 1) streak = 1;
-
-          localStorage.setItem('speakLife_streak', streak);
-          localStorage.setItem('speakLife_lastVisit', localDateKey);
-        }
+    function updateDailyVisitStreak() {
+      const testStreak = localStorage.getItem('speakLife_testStreak');
+      if (testStreak) {
+        const parsed = parseInt(testStreak, 10);
+        if (!isNaN(parsed) && parsed > 0) return parsed;
       }
-      return streak;
+
+      const todayStr = getLocalDateString();
+      const yesterdayStr = getYesterdayDateString();
+      const lastVisitDate = localStorage.getItem('speakLife_lastVisitDate');
+      let currentStreak = parseInt(localStorage.getItem('speakLife_streak') || '0', 10);
+
+      if (!lastVisitDate || isNaN(currentStreak) || currentStreak < 1) {
+        currentStreak = 1;
+        localStorage.setItem('speakLife_streak', '1');
+        localStorage.setItem('speakLife_lastVisitDate', todayStr);
+      } else if (lastVisitDate === todayStr) {
+        // Same day: streak stays unchanged
+      } else if (lastVisitDate === yesterdayStr) {
+        currentStreak += 1;
+        localStorage.setItem('speakLife_streak', String(currentStreak));
+        localStorage.setItem('speakLife_lastVisitDate', todayStr);
+      } else {
+        currentStreak = 1;
+        localStorage.setItem('speakLife_streak', '1');
+        localStorage.setItem('speakLife_lastVisitDate', todayStr);
+      }
+
+      return currentStreak;
+    }
+
+    function getCurrentStreakValue() {
+      const testStreak = localStorage.getItem('speakLife_testStreak');
+      if (testStreak) {
+        const parsed = parseInt(testStreak, 10);
+        if (!isNaN(parsed) && parsed > 0) return parsed;
+      }
+      const streak = parseInt(localStorage.getItem('speakLife_streak') || '1', 10);
+      return isNaN(streak) || streak < 1 ? 1 : streak;
     }
 
     function getAccumulatedMilestoneBadges(streak) {
@@ -1034,14 +1255,20 @@
 
       if (streakTapCount >= 3) {
         streakTapCount = 0;
-        const input = prompt("DEVELOPER TEST: Enter streak day number to test accumulated icons (7, 30, 60, 90, 180, 270, 365):", "1");
+        const input = prompt("DEVELOPER TEST: Enter streak day number (or 0 / 'clear' to resume real tracking):", "1");
         if (input !== null) {
-          const testDay = parseInt(input, 10);
-          if (!isNaN(testDay) && testDay > 0) {
-            localStorage.setItem('speakLife_testStreak', testDay);
-            checkAndTriggerMilestoneCelebration(testDay, true);
-            refreshOnWake();
+          const trimmed = input.trim().toLowerCase();
+          if (trimmed === '0' || trimmed === 'clear' || trimmed === '') {
+            localStorage.removeItem('speakLife_testStreak');
+            updateDailyVisitStreak();
+          } else {
+            const testDay = parseInt(trimmed, 10);
+            if (!isNaN(testDay) && testDay > 0) {
+              localStorage.setItem('speakLife_testStreak', String(testDay));
+              checkAndTriggerMilestoneCelebration(testDay, true);
+            }
           }
+          refreshOnWake();
         }
       }
     }
@@ -1051,7 +1278,7 @@
       if (milestones.includes(streak)) {
         const lastCelebrated = localStorage.getItem('speakLife_lastCelebratedMilestone');
         if (force || lastCelebrated != streak) {
-          localStorage.setItem('speakLife_lastCelebratedMilestone', streak);
+          localStorage.setItem('speakLife_lastCelebratedMilestone', String(streak));
           launchBalloons();
           showCelebrationModal(getMilestoneEmoji(streak), `Milestone Reached: ${streak} Days!`, `Amazing job! You have reached ${streak} Days of speaking life and renewing your mind. Keep walking in His grace.`);
         }
@@ -1121,7 +1348,8 @@
     }
 
     function refreshOnWake() {
-      const streak = updateAndGetStreak();
+      updateDailyVisitStreak();
+      const streak = getCurrentStreakValue();
       const badgeInfo = getAccumulatedMilestoneBadges(streak);
       const iconEl = document.getElementById('streakIcon');
       const countEl = document.getElementById('streakCount');
@@ -1140,7 +1368,9 @@
     setInterval(() => {
       const now = new Date();
       if (now.getHours() === 0 && now.getMinutes() === 0 && now.getSeconds() < 35) {
+        baseTodayIndex = getTodayActiveIndex(DEVOTIONS.length);
         refreshOnWake();
+        if (activeView === 'today') renderCurrentDay();
       }
     }, 30000);
 
@@ -1178,7 +1408,7 @@
         savedEntryPill.style.display = 'none';
         if (relativeOffset === 0) {
           streakBadge.style.display = 'inline-flex';
-          const streak = updateAndGetStreak();
+          const streak = getCurrentStreakValue();
           const badgeInfo = getAccumulatedMilestoneBadges(streak);
           document.getElementById('streakIcon').innerText = badgeInfo.iconStr;
           document.getElementById('streakCount').innerText = badgeInfo.textStr;
@@ -1200,17 +1430,9 @@
 
       updateBookmarkBtnState();
 
-      let displayQuote = day.quote;
-      let displayAuthor = day.author;
-
-      if (day.ref && day.ref.includes("1 Peter 5:7")) {
-        displayQuote = "“Anxiety does not empty tomorrow of its sorrows, but only empties today of its strength.”";
-        displayAuthor = "Charles Spurgeon";
-      }
-      else if (displayQuote && displayQuote.includes("Plant the seed of life")) {
-        displayQuote = "“Look around and be distressed. Look within and be depressed. Look at Jesus and be at rest.”";
-        displayAuthor = "Corrie ten Boom";
-      }
+      // STRICT VERBATIM ATTRIBUTION RULE
+      const displayQuote = day.quote;
+      const displayAuthor = day.author;
 
       const isFutureDay = relativeOffset > 0;
       const shouldLock = isFutureDay && !reviewModeActive;
@@ -1231,15 +1453,25 @@
             <p>It is an individual race (<span class='scripture-citation'>Galatians 6:4</span>). It has nothing to do with what your neighbor is doing...</p>
             <div class="quote-box">
               <div class="quote-text">${displayQuote}</div>
-              <div class="quote-author">— ${displayAuthor}</div>
+              <div class="quote-author">${displayAuthor ? `— ${displayAuthor}` : ''}</div>
             </div>
           </section>
         `;
       } else {
+        let topShareHTML = '';
         let topBetaHTML = '';
         let topRoutineHTML = '';
 
         if (relativeOffset === 0 && !isReadingSavedEntry) {
+          // COMPACT SHARE APP BOX (Placed above Help Us Test)
+          topShareHTML = `
+            <div class="share-app-card" onclick="shareAppDirectly()">
+              <div class="share-app-title">📤 Share Speak Life With Friends & Family</div>
+              <div class="share-app-text">Bless someone with daily words of faith and living scripture.</div>
+              <button class="share-app-btn">Share App ↗</button>
+            </div>
+          `;
+
           topBetaHTML = `
             <div class="beta-tester-card">
               <div class="beta-tester-title">Help Us Test Speak Life</div>
@@ -1284,7 +1516,15 @@
 
         const noteBoxDisplay = isReadingSavedEntry ? 'display: flex;' : 'display: none;';
 
+        // ROTATING ETSY FAITH AD: Strictly on PAST days only (relativeOffset < 0)
+        let middleAdHTML = '';
+        if (relativeOffset < 0) {
+          const middleFaithAd = getNextFaithAd();
+          middleAdHTML = buildFaithAdHTML(middleFaithAd);
+        }
+
         container.innerHTML = `
+          ${topShareHTML}
           ${topBetaHTML}
           ${topRoutineHTML}
 
@@ -1305,7 +1545,10 @@
             </div>
           </section>
 
-          <!-- COLLAPSIBLE NOTE CARD (Flipped Order, Clean Border, Auto-Open on Saved) -->
+          <!-- ROTATING AD CARD (Strictly shown on Past Days) -->
+          ${middleAdHTML}
+
+          <!-- COLLAPSIBLE NOTE CARD -->
           <div class="note-card">
             <div class="note-header" onclick="toggleNoteBox()">
               <div class="note-prompt-line">
@@ -1394,13 +1637,7 @@
 
       updateBookmarkBtnState();
       renderCurrentDay();
-
-      const toast = document.getElementById('toastNotification');
-      if (toast) {
-        toast.innerText = '✨ Note and page saved successfully!';
-        toast.classList.add('show');
-        setTimeout(() => { toast.classList.remove('show'); }, 3000);
-      }
+      showToast('✨ Note and page saved successfully!');
     }
 
     function triggerAmen(dayId) {
@@ -1459,6 +1696,7 @@
       }, 20);
     }
 
+    /* NAVIGATION (DOES NOT OVERWRITE VISIT STREAK) */
     function navigateDay(direction) {
       if (activeView !== 'today') return;
       isReadingSavedEntry = false;
@@ -1586,9 +1824,27 @@
       }
     }
 
+    /* SECURITY ESCAPING HELPER FOR USER NOTES */
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
     function renderSavedLibrary() {
       const container = document.getElementById('savedListContainer');
+      const adSlot = document.getElementById('favoritesAdSlot');
       const saved = getSavedItems();
+
+      // Render rotating faith ad in Favorites view
+      if (adSlot) {
+        const ad = getNextFaithAd();
+        adSlot.innerHTML = buildFaithAdHTML(ad);
+      }
 
       updateBookmarkBtnState();
 
@@ -1608,7 +1864,7 @@
           <div style="font-size:0.86rem; color:var(--text-muted); font-style:italic;">
             ${item.quote} ${item.author ? `— ${item.author}` : ''}
           </div>
-          ${item.note ? `<div class="saved-item-note-preview"><strong>Your Note:</strong> ${item.note}</div>` : ''}
+          ${item.note ? `<div class="saved-item-note-preview"><strong>Your Note:</strong> ${escapeHtml(item.note)}</div>` : ''}
           <div class="saved-item-actions">
             <button class="btn-text btn-read" onclick="jumpToSavedDay('${item.id}')">Read Full Day ↗</button>
             <button class="btn-text btn-delete" onclick="removeSavedItem(${idx})">Remove</button>
@@ -1656,7 +1912,7 @@
     function toggleReviewMode(e) {
       if (e) e.stopPropagation();
       reviewModeActive = !reviewModeActive;
-      localStorage.setItem('speakLife_reviewMode', reviewModeActive);
+      localStorage.setItem('speakLife_reviewMode', String(reviewModeActive));
       
       updateSecretBoxUI();
 
@@ -1668,13 +1924,7 @@
       }
 
       renderCurrentDay();
-      
-      const toast = document.getElementById('toastNotification');
-      if (toast) {
-        toast.innerText = reviewModeActive ? 'Review mode ON: all days unlocked.' : 'Review mode OFF: future days locked.';
-        toast.classList.add('show');
-        setTimeout(() => { toast.classList.remove('show'); }, 3000);
-      }
+      showToast(reviewModeActive ? 'Review mode ON: all days unlocked.' : 'Review mode OFF: future days locked.');
     }
 
     function openSettingsModal() {
@@ -1698,38 +1948,74 @@
           }
         }
         keysToRemove.forEach(k => localStorage.removeItem(k));
-        
-        const toast = document.getElementById('toastNotification');
-        if (toast) {
-          toast.innerText = 'App Reset Complete: All data cleared.';
-          toast.classList.add('show');
-          setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
+        showToast('App Reset Complete: All data cleared.');
         setTimeout(() => { location.reload(); }, 600);
       }
     }
 
+    /* DYNAMIC SHARE FUNCTIONALITY */
+    function stripHtmlTags(str) {
+      return (str || '').replace(/<[^>]*>/g, '').trim();
+    }
+
     function shareEntry() {
       const day = DEVOTIONS[currentDayIndex];
+      let shareTitle = "Speak Life Devotional";
+      let shareText = "";
+
+      if (activeView === 'today' && day) {
+        const p1Clean = stripHtmlTags(day.p1);
+        const p2Clean = stripHtmlTags(day.p2);
+        const p3Clean = stripHtmlTags(day.p3);
+        const quotePart = day.quote ? `\n\n"${day.quote}" ${day.author ? `— ${day.author}` : ''}` : '';
+
+        shareTitle = `Speak Life: ${day.ref}`;
+        shareText = `📖 ${day.ref}\n\n${day.verse}\n\n${p1Clean}\n\n${p2Clean}\n\n${p3Clean}${quotePart}\n\nRead more & dwell in God's Word: https://rgr-cyber.github.io/Speak-Life/`;
+      } else {
+        shareTitle = "Speak Life: Daily Words of Faith & Encouragement";
+        shareText = `Dwell in God's Word daily with a 3-minute pause. Build faith, peace, and spiritual strength with Speak Life:\n\nRead more & dwell in God's Word: https://rgr-cyber.github.io/Speak-Life/`;
+      }
+
+      if (navigator.share) {
+        navigator.share({
+          title: shareTitle,
+          text: shareText
+        }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareText).then(() => {
+          showToast("Devotional copied to clipboard!");
+        }).catch(() => {
+          showToast("Unable to copy to clipboard.");
+        });
+      }
+    }
+
+    function shareAppDirectly() {
       const shareData = {
-        title: 'Speak Life Devotional',
-        text: `Today's Word on Speak Life:\n\n${day.verse} (${day.ref})\n\n"${day.quote}" — ${day.author || 'Speak Life'}\n\nRead today's encouragement here:`,
-        url: window.location.href
+        title: "Speak Life: Daily Words of Faith & Encouragement",
+        text: "Dwell in God's Word daily with a 3-minute pause. Build your faith with Speak Life: https://rgr-cyber.github.io/Speak-Life/",
+        url: "https://rgr-cyber.github.io/Speak-Life/"
       };
 
       if (navigator.share) {
         navigator.share(shareData).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
-        const toast = document.getElementById('toastNotification');
-        if (toast) {
-          toast.innerText = 'Copied to clipboard!';
-          toast.classList.add('show');
-          setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${shareData.text}`).then(() => {
+          showToast("App link copied to clipboard!");
+        });
       }
     }
 
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      if (toast) {
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => { toast.classList.remove('show'); }, 3000);
+      }
+    }
+
+    /* TOUCH-SWIPE ENGINE */
     let touchStartX = 0;
     let touchStartY = 0;
     let touchEndX = 0;
@@ -1761,6 +2047,7 @@
       }
     }, { passive: true });
 
+    /* 60-SECOND SILENT MEDITATION TIMER */
     let timerStatus = 'idle';
     let countdownInterval = null;
     let secondsRemaining = 60;
@@ -1842,18 +2129,17 @@
     loadDevotions();
   </script>
 
-  <!-- Service Worker Registration with Safe Single-Reload on Update -->
+  <!-- Service Worker Registration -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
           .then(reg => {
             console.log('Service Worker registered successfully:', reg.scope);
-            reg.update(); // Forces background check on start
+            reg.update();
           })
           .catch(err => console.log('Service Worker registration failed:', err));
 
-        // When a new service worker takes over, reload ONCE safely to activate new files
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (!sessionStorage.getItem('speakLife_updatedReload')) {
             sessionStorage.setItem('speakLife_updatedReload', 'true');
