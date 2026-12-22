@@ -200,7 +200,7 @@
       text-transform: uppercase;
     }
 
-    /* NAVIGATION ARROWS */
+    /* STANDALONE NAVIGATION ARROWS */
     #prevDayBtn, #nextDayBtn {
       position: fixed;
       top: 50%;
@@ -252,7 +252,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* COMPACT SHARE APP CARD (WARM YELLOW, BALANCED PROPORTIONS) */
+    /* COMPACT SHARE APP CARD (WARM YELLOW) */
     .share-app-card {
       background: #FEEC85;
       border: 1.5px solid #D4A017;
@@ -294,21 +294,6 @@
       margin-top: 2px;
       box-shadow: 0 2px 6px rgba(53, 83, 61, 0.2);
     }
-
-    /* BETA TESTER BANNER */
-    .beta-tester-card {
-      background: #FFF8D6;
-      border: 1.5px dashed var(--accent-gold);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      box-shadow: var(--shadow-soft);
-    }
-    .beta-tester-title { font-size: 0.85rem; font-weight: 800; color: #8A6412; text-transform: uppercase; letter-spacing: 0.06em; }
-    .beta-tester-text { font-size: 0.88rem; color: var(--text-main); line-height: 1.38; }
 
     .instruction-card {
       background: rgba(255, 255, 255, 0.9);
@@ -974,20 +959,7 @@
             <div class="guide-item"><strong>📤 Share:</strong> Send the full devotional (Scripture, Encouraging Word, and Quote) directly to friends and family.</div>
           </div>
 
-          <!-- SEND FEEDBACK -->
-          <a href="https://forms.gle/JhfPuYQEkZefRKqt9" target="_blank" rel="noopener noreferrer" class="modal-item-row clickable" style="border-top:1px solid #F0F4F2; margin-top:2px;">
-            <div>
-              <div class="modal-item-title" style="color:var(--accent-sage);">Send Feedback / Bug Report ↗</div>
-              <div class="modal-item-desc">Help us improve Speak Life with your quick feedback!</div>
-            </div>
-            <div class="modal-item-icon">📝</div>
-          </a>
-
           <div class="modal-section-label" style="margin-top:8px;">App Settings</div>
-          
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Rate the App ★★★★★</div>
-          </div>
 
           <div class="modal-item-row clickable" onclick="clearSavedDataConfirm()">
             <div>
@@ -999,13 +971,14 @@
 
           <div class="modal-section-label" style="margin-top:10px;">Policies & Disclosures</div>
 
-          <!-- COMPLETE PRIVACY POLICY -->
-          <div style="padding: 10px 0; border-bottom: 1px solid #F0F4F2;">
-            <div class="modal-item-title" style="color:var(--accent-sage); margin-bottom:4px;">Privacy Policy</div>
-            <div class="modal-item-desc" style="line-height:1.45; font-size:0.84rem;">
-              Speak Life does not collect, sell, or store personal data on external servers; all streaks, visit history, saved favorites, and personal prayer notes are stored locally on the user's device using browser storage and can be cleared anytime via "Clear Saved Data / App Reset".
+          <!-- PRIVACY POLICY & TERMS EXTERNAL LINK -->
+          <a href="https://rgr-cyber.github.io/privacy-policy/" target="_blank" rel="noopener noreferrer" class="modal-item-row clickable" style="text-decoration:none;">
+            <div>
+              <div class="modal-item-title" style="color:var(--accent-sage);">Privacy Policy & Terms ↗</div>
+              <div class="modal-item-desc">View our complete privacy policy and terms of service.</div>
             </div>
-          </div>
+            <div class="modal-item-icon">📄</div>
+          </a>
 
           <div style="padding: 8px 0; border-bottom: 1px solid #F0F4F2;">
             <div class="modal-item-title">Etsy Shop Disclosure</div>
@@ -1027,9 +1000,13 @@
 
           <div class="modal-section-label" style="margin-top:10px;">Support</div>
 
-          <div class="modal-item-row" style="cursor:default;">
-            <div class="modal-item-title">Support Email</div>
-          </div>
+          <a href="mailto:rr.appsupport@gmail.com" class="modal-item-row clickable" style="text-decoration:none;">
+            <div>
+              <div class="modal-item-title">Support Email</div>
+              <div class="modal-item-desc">rr.appsupport@gmail.com</div>
+            </div>
+            <div class="modal-item-icon">✉️</div>
+          </a>
         </div>
       </div>
     </div>
@@ -1459,25 +1436,15 @@
         `;
       } else {
         let topShareHTML = '';
-        let topBetaHTML = '';
         let topRoutineHTML = '';
 
         if (relativeOffset === 0 && !isReadingSavedEntry) {
-          // COMPACT SHARE APP BOX (Placed above Help Us Test)
+          // COMPACT SHARE APP BOX
           topShareHTML = `
             <div class="share-app-card" onclick="shareAppDirectly()">
               <div class="share-app-title">📤 Share Speak Life With Friends & Family</div>
               <div class="share-app-text">Bless someone with daily words of faith and living scripture.</div>
               <button class="share-app-btn">Share App ↗</button>
-            </div>
-          `;
-
-          topBetaHTML = `
-            <div class="beta-tester-card">
-              <div class="beta-tester-title">Help Us Test Speak Life</div>
-              <div class="beta-tester-text">
-                We would greatly appreciate your help testing Speak Life before our App Store launch! Please tap the ⚙️ gear at the top and select <strong>Send Feedback</strong> to share your thoughts. Thank you!
-              </div>
             </div>
           `;
 
@@ -1525,7 +1492,6 @@
 
         container.innerHTML = `
           ${topShareHTML}
-          ${topBetaHTML}
           ${topRoutineHTML}
 
           <section class="content-card verse-card">
